@@ -1,0 +1,423 @@
+﻿species,gene,type,detail,support
+Sl,Solyc01g108240.3,no_start_M,YFITQHSQTYKKNKIKRKIS,
+Sl,Solyc01g065980.4,no_start_M,ISSLSITFTQKTKRKKKELE,
+Sl,Solyc01g090560.4,no_start_M,PPLYITRKKKIKITMEDHNE,
+Sl,Solyc02g030210.4,no_start_M,TLGIDGLVVMKLIFGIKVPG,
+Sl,Solyc08g080290.4,no_start_M,ADSQNSTKSTQIIQPPNQSS,
+Sl,Solyc01g090310.3,no_start_M,PSDFSLLQSIQHHLLNDSDF,
+Sl,Solyc08g081650.3,fusion,ERF;ERF;ERF;ERF;ERF @124-165;280-321;435-476;586-629;692-740,
+Sl,Solyc08g007835.1,no_start_M,SHTSGQLVPNILVDNLKIAR,
+Sl,Solyc04g007000.2,no_start_M,EVSCIDQEISTTSDSPSTIS,
+Sl,Solyc08g078190.2,no_start_M,WNMLMNFFALEKIRTHLLGE,
+Sl,Solyc01g090340.3,no_start_M,YSSKTRMSIVIDDDEIFSLP,
+St,PGSC0003DMG400010135,no_start_M,PSVEKSYRGVRNRPWGRWSA,
+St,PGSC0003DMG400012178,fusion,ERF;ERF;ERF;ERF @36-77;216-257;349-390;449-499,
+St,PGSC0003DMG400012179,fusion,ERF;ERF;ERF @42-87;219-260;319-368,
+St,PGSC0003DMG400012181,fusion,ERF;ERF;ERF;ERF;ERF;ERF @137-178;281-337;434-475;590-631;741-793;845-895,
+St,PGSC0003DMG400014598,domain_count_anomaly,AP2-R1;AP2-R2;AP2-R2 @52-99;133-170;173-212,
+St,PGSC0003DMG402009171+PGSC0003DMG401009171,split_model,gap 313 bp; PGSC0003DMT400023711 C말단 ...GRYEAHLWDNSCRKEGQTRKGRQGV | PGSC0003DMT400023709 N말단 MYRGVTRHHQHGRWQARIGRVAGNK...,
+St,PGSC0003DMG402013782+PGSC0003DMG401013782,split_model,gap 140 bp; PGSC0003DMT400035808 C말단 ...GRYEAHLWDNSCRRQGQSRKGRQGI | PGSC0003DMT400035806 N말단 MIVALDELNHHCGISVYLGGYDKEE...,
+St,PGSC0003DMG402021429+PGSC0003DMG401021429,split_model,gap 106 bp; PGSC0003DMT400055211 C말단 ...SCKKEGQSRKGRQGSCQTYYIFNIF | PGSC0003DMT400055210 N말단 MEDKAARSYDLAALKYWGPSTHINF...,
+St,PGSC0003DMG400016197+PGSC0003DMG400016196,split_model,gap 1797 bp; PGSC0003DMT400041761 C말단 ...NSCRREGQARKGRQGSTKDVTLIYF | PGSC0003DMT400041758 N말단 MAGSRFLAIIQSTVYLGGYDKEDKA...,
+Ca,T459_00212,fusion,ERF;ERF;ERF;ERF @17-56;86-133;160-201;260-308,
+Ca,T459_00211,fusion,ERF;ERF;ERF;ERF;ERF @26-67;92-150;216-262;309-352;403-451,
+Ca,T459_00185,fusion,ERF;ERF;ERF;ERF;ERF @32-74;218-259;309-350;399-437;490-540,
+Ca,T459_00215,fusion,ERF;ERF;ERF;ERF;ERF;ERF @126-172;278-326;559-608;710-751;866-908;973-1023,
+Ca,T459_00214,fusion,ERF;ERF;ERF;ERF;ERF;ERF;ERF;ERF @45-93;169-210;228-277;354-399;467-507;600-641;720-760;803-853,
+Ca,T459_00213,fusion,ERF;ERF;ERF;ERF @81-123;161-210;388-428;486-535,
+Ca,T459_05579,no_start_M,IKVSKKKIRVSLGTFDTPEE,
+Ca,T459_11255,no_start_M,ATAIEKEVHYRGVRKRPWGR,
+Ca,T459_14623,no_start_M,ENENCTYKGARKSPVGKWIA,
+Sm,Smechr0802424,fusion,ERF;ERF;ERF;ERF;ERF;ERF;ERF @152-198;294-335;437-478;580-624;731-772;883-936;988-1042,
+Sm,Smechr0802425,fusion,ERF;ERF;ERF;ERF @34-75;204-246;339-379;426-476,
+Sm,Smechr1102735,fusion,ERF;ERF;ERF @45-99;186-227;274-323,
+Na,A4A49_58784,no_start_M,RGIRKRKWGKWVAEIREPNK,
+Na,A4A49_17427,no_start_M,VRQRTWGKWVAEIREPVYNS,
+Na,A4A49_64911,no_start_M,NMCKIQENMSYNYDEAAQIR,
+Na,A4A49_13807,fusion,ERF;ERF;ERF @64-111;163-205;264-314,
+Na,A4A49_32641,fusion,ERF;ERF;ERF;ERF;ERF @105-146;260-301;415-457;570-612;676-725,
+Na,A4A49_12899,fusion,ERF;ERF;ERF;ERF @105-147;359-406;444-485;544-591,
+Sp,LOC107001635,no_start_M,YNSDMSGSGSGSESGRHPVY,
+Sp,LOC114078472,fusion,ERF;ERF;ERF;ERF @36-77;216-257;342-385;443-491,
+Sl,Solyc08g076380.3,domain_partial,St:186-280(0.45);Sp:186-280(0.45);Ca:186-280(0.45);Sm:180-280(0.42),4/4
+Sl,Solyc02g030210.4,N_truncation,Sp(질의 1-25 비정렬);Na(질의 1-25 비정렬);Sm(질의 1-33 비정렬);At(질의 1-25 비정렬),4/5
+Sl,Solyc02g030210.4,C_truncation,At(질의 335-350 비정렬),1/5
+Sl,Solyc01g008890.4,C_truncation,Na(질의 262-346 비정렬),1/5
+Sl,Solyc01g008890.4,domain_missing_C,Na(질의 262-346 비정렬),1/5
+Sl,Solyc12g044390.3,C_truncation,Sp;St,2/3
+Sl,Solyc08g078410.2,N_truncation,Sp;St;Sm;Ca;Na,5/6
+Sl,Solyc08g078410.2,C_truncation,Sp;St;Sm;Ca;Na(질의 111-147 비정렬);At(질의 91-147 비정렬),6/6
+Sl,Solyc05g051380.4,C_truncation,Ca(질의 489-501 비정렬);St,2/4
+Sl,Solyc08g007820.1,N_truncation,Sm,1/5
+Sl,Solyc08g007820.1,C_truncation,Sm,1/5
+Sl,Solyc02g090790.1,N_truncation,Sp,1/5
+Sl,Solyc02g090790.1,domain_missing_N,Sp,1/5
+Sl,Solyc12g038450.1,N_truncation,St,1/1
+Sl,Solyc10g076380.2,C_truncation,Sp;Ca,2/2
+Sl,Solyc10g076380.2,N_truncation,Ca,1/2
+Sl,Solyc02g067020.1,C_truncation,St;Sm(질의 283-300 비정렬);Na(질의 286-300 비정렬),3/5
+Sl,Solyc02g067020.1,N_truncation,Na(질의 1-17 비정렬),1/5
+Sl,Solyc02g090800.1,C_truncation,Sp;St,2/2
+Sl,Solyc02g090800.1,domain_missing_C,Sp,1/2
+Sl,Solyc10g080310.3,C_truncation,Na;St;Sm;Sp;Ca;At,6/6
+Sl,Solyc06g068570.4,N_truncation,Sp;Sm,2/3
+Sl,Solyc06g068570.4,domain_missing_N,Sp;Sm,2/3
+Sl,Solyc03g093610.1,N_truncation,At(질의 1-17 비정렬),1/4
+Sl,Solyc01g005630.3,N_truncation,Ca,1/5
+Sl,Solyc08g081650.3,N_truncation,St(질의 1-95 비정렬);Sm(질의 1-104 비정렬);Ca(질의 1-186 비정렬),3/4
+Sl,Solyc08g081650.3,domain_missing_N,St(질의 1-95 비정렬);Sm(질의 1-104 비정렬);Ca(질의 1-186 비정렬),3/4
+Sl,Solyc04g049800.3,domain_undetected,Na:205-242,1/3
+Sl,Solyc08g007835.1,C_truncation,St;Sp;Sm;Na,4/4
+Sl,Solyc03g114440.1,C_truncation,Na,1/5
+Sl,Solyc07g049490.3,N_truncation,Sm,1/5
+Sl,Solyc03g119800.3,N_truncation,Ca,1/6
+Sl,Solyc03g119800.3,C_truncation,Sp(질의 82-340 비정렬),1/6
+Sl,Solyc04g007000.2,N_truncation,Sp,1/4
+Sl,Solyc08g078420.2,N_truncation,St;Sm;Ca;Na,4/4
+Sl,Solyc08g078420.2,C_truncation,St;Sm;Ca;Na(질의 111-147 비정렬),4/4
+Sl,Solyc03g044300.3,C_truncation,Sp(질의 349-401 비정렬);St(질의 347-401 비정렬),2/5
+Sl,Solyc12g056590.2,N_truncation,Sp;St;Sm,3/4
+Sl,Solyc12g042210.2,N_truncation,Sm,1/4
+Sl,Solyc12g049560.2,N_truncation,Ca(질의 1-16 비정렬),1/4
+Sl,Solyc04g014530.1,N_truncation,Sp,1/4
+Sl,Solyc02g077360.1,C_truncation,At(질의 186-258 비정렬),1/6
+Sl,Solyc03g117230.1,N_truncation,St(질의 1-61 비정렬),1/6
+Sl,Solyc03g117230.1,C_truncation,St(질의 223-252 비정렬),1/6
+Sl,Solyc12g005960.3,C_truncation,At(질의 86-193 비정렬),1/5
+Sl,Solyc04g080910.1,C_truncation,Sm,1/6
+Sl,Solyc04g080910.1,N_truncation,Ca,1/6
+Sl,Solyc04g009450.1,domain_undetected,Sm:53-107,1/2
+Sl,Solyc04g009450.1,N_truncation,Ca(질의 1-16 비정렬),1/2
+Sl,Solyc04g009450.1,C_truncation,Ca(질의 293-599 비정렬),1/2
+Sl,Solyc04g009450.1,domain_missing_C,Ca(질의 293-599 비정렬),1/2
+Sl,Solyc10g078610.1,C_truncation,Ca,1/5
+Sl,Solyc10g080650.3,C_truncation,Sp(질의 188-249 비정렬);Ca(질의 171-249 비정렬),2/4
+Sl,Solyc07g018290.4,N_truncation,At(질의 1-34 비정렬),1/6
+Sl,Solyc07g018290.4,C_truncation,Ca(질의 303-468 비정렬),1/6
+Sl,Solyc03g123430.4,C_truncation,Sp(질의 336-353 비정렬);Sm(질의 336-353 비정렬);Na(질의 336-353 비정렬);Ca(질의 307-353 비정렬),4/4
+Sl,Solyc03g123430.4,domain_missing_C,Sp(질의 336-353 비정렬);Sm(질의 336-353 비정렬);Na(질의 336-353 비정렬),3/4
+Sl,Solyc10g076370.3,C_truncation,Sm,1/5
+Sl,Solyc06g035700.1,N_truncation,At(질의 1-18 비정렬),1/5
+Sl,Solyc04g072900.1,N_truncation,Sp;St;Sm;Na;Ca;At,6/6
+Sl,Solyc04g051360.3,C_truncation,Sm(질의 271-303 비정렬),1/5
+Sl,Solyc02g093130.3,N_truncation,Sp;St;Sm;Ca;Na,5/5
+Sl,Solyc02g093130.3,C_truncation,Na,1/5
+Sl,Solyc03g124110.2,N_truncation,Sm,1/2
+Sl,Solyc09g059510.3,C_truncation,Sp(질의 151-238 비정렬),1/6
+Sl,Solyc09g059510.3,N_truncation,At(질의 1-100 비정렬),1/6
+Sl,Solyc02g077840.2,C_truncation,Sm(질의 67-99 비정렬);Sp(질의 66-99 비정렬);St(질의 66-99 비정렬);Na(질의 66-99 비정렬);At(질의 66-99 비정렬);Ca(질의 67-99 비정렬),6/6
+Sl,Solyc01g090370.3,C_truncation,Ca(질의 210-221 비정렬),1/5
+Sl,Solyc01g090370.3,domain_missing_C,Ca(질의 210-221 비정렬),1/5
+Sl,Solyc04g054910.4,N_truncation,Sp(질의 1-32 비정렬);St(질의 1-59 비정렬);Sm(질의 1-59 비정렬);Na(질의 1-59 비정렬),4/5
+Sl,Solyc04g072300.1,C_truncation,At(질의 85-160 비정렬),1/6
+Sl,Solyc08g081670.3,C_truncation,Sp;St;Sm,3/3
+Sl,Solyc08g081670.3,domain_missing_C,Sp;St;Sm,3/3
+St,PGSC0003DMG400043801,C_truncation,Sm;Sp(질의 114-124 비정렬),2/3
+St,PGSC0003DMG400044919,C_truncation,Sm,1/2
+St,PGSC0003DMG400044919,domain_missing_C,Sm,1/2
+St,PGSC0003DMG400036385,N_truncation,Sp;Na(질의 1-16 비정렬),2/3
+St,PGSC0003DMG400036385,C_truncation,Sm,1/3
+St,PGSC0003DMG400037316,N_truncation,Sp;Sl(질의 1-12 비정렬);Sm;Ca,4/4
+St,PGSC0003DMG400040222,N_truncation,Na;Sl;Sm,3/4
+St,PGSC0003DMG400040856,N_truncation,Sp,1/2
+St,PGSC0003DMG400041562,N_truncation,At(질의 1-99 비정렬),1/2
+St,PGSC0003DMG400028700,C_truncation,At(질의 89-161 비정렬),1/6
+St,PGSC0003DMG400028853,N_truncation,Ca(질의 1-13 비정렬),1/4
+St,PGSC0003DMG400028913,N_truncation,Sp;Sm,2/3
+St,PGSC0003DMG400028913,domain_missing_N,Sp;Sm,2/3
+St,PGSC0003DMG400005621,N_truncation,Ca,1/4
+St,PGSC0003DMG400031294,N_truncation,Sp;Sl;Sm;Na;At(질의 1-23 비정렬),5/6
+St,PGSC0003DMG400006604,N_truncation,Sl;Sp;Ca;Sm;Na,5/5
+St,PGSC0003DMG400006604,domain_missing_N,Sl;Sp;Ca;Sm;Na,5/5
+St,PGSC0003DMG400017134,C_truncation,Sl;Sp,2/2
+St,PGSC0003DMG400007458,N_truncation,Sp,1/4
+St,PGSC0003DMG400017485,C_truncation,Sp(질의 151-237 비정렬),1/6
+St,PGSC0003DMG400017485,N_truncation,At(질의 1-100 비정렬),1/6
+St,PGSC0003DMG400008248,N_truncation,Sl;Sp,2/2
+St,PGSC0003DMG400008263,C_truncation,Sp,1/1
+St,PGSC0003DMG400008264,N_truncation,Sm;Sl,2/2
+St,PGSC0003DMG400008352,C_truncation,Ca,1/6
+St,PGSC0003DMG401009171,N_truncation,Sm;Sp;Ca,3/3
+St,PGSC0003DMG401009171,domain_missing_N,Sm;Sp;Ca,3/3
+St,PGSC0003DMG400010135,N_truncation,Sp;Sl;Sm,3/3
+St,PGSC0003DMG400011046,N_truncation,Sp;Sl;Sm,3/3
+St,PGSC0003DMG401021429,N_truncation,Sl;Sp;Ca;Sm,4/4
+St,PGSC0003DMG402021429,C_truncation,Sl(질의 350-361 비정렬);Sp(질의 350-361 비정렬);Ca(질의 351-361 비정렬);Sm(질의 350-361 비정렬),4/4
+St,PGSC0003DMG402021429,domain_missing_C,Sl(질의 350-361 비정렬);Sp(질의 350-361 비정렬);Ca(질의 351-361 비정렬);Sm(질의 350-361 비정렬),4/4
+St,PGSC0003DMG400022695,N_truncation,Na,1/5
+St,PGSC0003DMG400023295,C_truncation,At(질의 113-160 비정렬),1/5
+St,PGSC0003DMG400000681,N_truncation,Sm,1/5
+St,PGSC0003DMG400023593,N_truncation,Sp;Sl;Ca;Na,4/5
+St,PGSC0003DMG400023619,N_truncation,Sp,1/5
+St,PGSC0003DMG400023701,C_truncation,Ca(질의 185-276 비정렬),1/5
+St,PGSC0003DMG400012038,domain_undetected,Na:201-239,1/3
+St,PGSC0003DMG400012180,N_truncation,Na(질의 1-20 비정렬);Sm,2/2
+St,PGSC0003DMG400012180,domain_missing_N,Na(질의 1-20 비정렬);Sm,2/2
+St,PGSC0003DMG400012180,C_truncation,Sm(질의 85-141 비정렬),1/2
+St,PGSC0003DMG400012181,N_truncation,Sm(질의 1-95 비정렬);Ca(질의 1-111 비정렬),2/4
+St,PGSC0003DMG400012181,domain_missing_N,Sm(질의 1-95 비정렬);Ca(질의 1-111 비정렬),2/4
+St,PGSC0003DMG400024606,C_truncation,Na,1/5
+St,PGSC0003DMG400002191,C_truncation,Sp;Ca;Sm;Na,4/4
+St,PGSC0003DMG400012524,N_truncation,Sm,1/4
+St,PGSC0003DMG400012524,C_truncation,Sm,1/4
+St,PGSC0003DMG400025582,C_truncation,Sl;Sp;Ca;Sm(질의 218-230 비정렬);Na(질의 194-230 비정렬);At(질의 193-230 비정렬),6/6
+St,PGSC0003DMG400003706,C_truncation,Sm,1/6
+St,PGSC0003DMG400003706,N_truncation,Ca,1/6
+St,PGSC0003DMG401013782,N_truncation,Sl(질의 1-18 비정렬);Sp(질의 1-12 비정렬);Sm(질의 1-12 비정렬);Na(질의 1-12 비정렬);Ca(질의 1-18 비정렬),5/5
+St,PGSC0003DMG401013782,C_truncation,Ca(질의 167-324 비정렬),1/5
+St,PGSC0003DMG400004005,C_truncation,Na,1/6
+St,PGSC0003DMG400004024,N_truncation,Sl;Sp,2/4
+St,PGSC0003DMG400004024,domain_missing_N,Sp,1/4
+St,PGSC0003DMG400004025,C_truncation,Sp,1/4
+St,PGSC0003DMG400004025,domain_missing_C,Sp,1/4
+St,PGSC0003DMG400014157,N_truncation,Sl;Sp;Sm;Na;Ca,5/5
+St,PGSC0003DMG400014157,domain_missing_N,Sl;Sp;Sm;Na;Ca,5/5
+St,PGSC0003DMG400026046,C_truncation,Ca(질의 217-228 비정렬),1/5
+St,PGSC0003DMG400026046,domain_missing_C,Ca(질의 217-228 비정렬),1/5
+St,PGSC0003DMG400026232,N_truncation,Sl;Sp;Sm;At(질의 1-51 비정렬),4/5
+St,PGSC0003DMG400014309,N_truncation,Sm,1/4
+St,PGSC0003DMG400014598,N_truncation,Sl;Sp;Sm;Ca;Na,5/5
+St,PGSC0003DMG400014598,domain_partial,Sl:133-212(0.49);Sp:133-212(0.49);Sm:133-212(0.49);Ca:133-212(0.49);Na:133-212(0.49),5/5
+St,PGSC0003DMG400014598,C_truncation,Ca(질의 313-522 비정렬),1/5
+St,PGSC0003DMG401015315,N_truncation,Na,1/1
+St,PGSC0003DMG401015315,C_truncation,Na,1/1
+St,PGSC0003DMG401015891,C_truncation,Sl;Ca;Na;Sm;At(질의 96-118 비정렬),5/5
+St,PGSC0003DMG401015891,N_truncation,Ca;Na;Sm;At,4/5
+St,PGSC0003DMG400016003,N_truncation,Sl,1/5
+St,PGSC0003DMG400016006,N_truncation,At,1/6
+St,PGSC0003DMG400016196,N_truncation,Sl(질의 1-13 비정렬);Sp(질의 1-13 비정렬);Sm;Ca(질의 1-16 비정렬);Na(질의 1-15 비정렬),5/5
+St,PGSC0003DMG400016252,N_truncation,Sp;Sl;Sm;Na,4/5
+Ca,T459_32944,C_truncation,At(질의 113-149 비정렬),1/6
+Ca,T459_33483,N_truncation,St;Sp;Sl;Sm,4/4
+Ca,T459_33483,C_truncation,St;Sp;Sl;Sm,4/4
+Ca,T459_34989,C_truncation,Sl;Sp(질의 158-262 비정렬);St(질의 162-262 비정렬);Na(질의 247-262 비정렬),4/4
+Ca,T459_34989,domain_undetected,Sp:84-102;St:84-143,2/4
+Ca,T459_03456,C_truncation,Na;Sm;Sp;St,4/4
+Ca,T459_01732,N_truncation,Na,1/1
+Ca,T459_01732,domain_missing_N,Na,1/1
+Ca,T459_00212,N_truncation,St;Sp(질의 1-79 비정렬),2/2
+Ca,T459_00212,domain_missing_N,St;Sp(질의 1-79 비정렬),2/2
+Ca,T459_00215,domain_undetected,Sm:420-448,1/4
+Ca,T459_01716,C_truncation,Na(질의 274-359 비정렬),1/5
+Ca,T459_01716,domain_missing_C,Na(질의 274-359 비정렬),1/5
+Ca,T459_03261,C_truncation,Sm,1/4
+Ca,T459_03260,C_truncation,At(질의 183-196 비정렬),1/6
+Ca,T459_03273,C_truncation,Sm(질의 174-185 비정렬);Na(질의 174-185 비정렬);St(질의 174-185 비정렬);Sp(질의 174-185 비정렬);Sl(질의 174-185 비정렬);At(질의 174-185 비정렬),6/6
+Ca,T459_05107,N_truncation,Sp,1/5
+Ca,T459_05107,domain_missing_N,Sp,1/5
+Ca,T459_05473,C_truncation,Na,1/6
+Ca,T459_04443,N_truncation,Sp;Sm;Na;At,4/5
+Ca,T459_04443,C_truncation,At,1/5
+Ca,T459_09274,C_truncation,St(질의 138-156 비정렬);Na(질의 137-156 비정렬);Sl(질의 143-156 비정렬);Sm(질의 137-156 비정렬);Sp(질의 143-156 비정렬);At(질의 144-156 비정렬),6/6
+Ca,T459_08927,C_truncation,St;Sl;Sp,3/3
+Ca,T459_08101,N_truncation,At(질의 1-227 비정렬),1/6
+Ca,T459_10571,N_truncation,St(질의 1-64 비정렬),1/6
+Ca,T459_10571,C_truncation,St(질의 236-271 비정렬),1/6
+Ca,T459_07441,N_truncation,Sm;Sp;Sl;Na;At(질의 1-28 비정렬),5/6
+Ca,T459_12633,C_truncation,Sm(질의 274-318 비정렬);St(질의 274-318 비정렬);Sp(질의 274-318 비정렬);Na(질의 270-318 비정렬);Sl(질의 288-318 비정렬);At(질의 285-318 비정렬),6/6
+Ca,T459_11090,N_truncation,St;Sm,2/4
+Ca,T459_13317,C_truncation,Sm,1/6
+Ca,T459_14049,domain_undetected,Sm:120-174,1/2
+Ca,T459_15001,N_truncation,St;Na;Sp(질의 1-15 비정렬);Sm;Sl(질의 1-15 비정렬);At,6/6
+Ca,T459_14806,C_truncation,Na(질의 167-189 비정렬);Sm(질의 166-189 비정렬);St(질의 166-189 비정렬);Sl(질의 166-189 비정렬);Sp(질의 166-189 비정렬);At(질의 168-189 비정렬),6/6
+Ca,T459_13783,C_truncation,St;Sm;Sp,3/3
+Ca,T459_13783,N_truncation,Sp,1/3
+Ca,T459_14985,N_truncation,Sl,1/6
+Ca,T459_17064,C_truncation,At(질의 252-403 비정렬),1/4
+Ca,T459_20202,C_truncation,St(질의 133-144 비정렬);Sm(질의 133-144 비정렬);Sl(질의 133-144 비정렬);Sp(질의 133-144 비정렬),4/4
+Ca,T459_19920,N_truncation,Sm,1/5
+Ca,T459_21905,N_truncation,Sm(질의 1-14 비정렬),1/1
+Ca,T459_21905,domain_missing_N,Sm(질의 1-14 비정렬),1/1
+Ca,T459_21905,C_truncation,Sm,1/1
+Ca,T459_21905,domain_missing_C,Sm,1/1
+Ca,T459_23188,C_truncation,Na,1/2
+Ca,T459_23413,C_truncation,Sp(질의 151-235 비정렬),1/6
+Ca,T459_23413,N_truncation,At(질의 1-100 비정렬),1/6
+Ca,T459_24396,C_truncation,Sp(질의 144-187 비정렬);St(질의 144-187 비정렬);Sl(질의 144-187 비정렬);Sm(질의 116-187 비정렬),4/6
+Ca,T459_25527,C_truncation,Sm,1/5
+Ca,T459_24672,C_truncation,Sm(질의 144-191 비정렬);Na(질의 146-191 비정렬);At(질의 144-191 비정렬),3/3
+Ca,T459_27238,C_truncation,Sm;Sp,2/2
+Ca,T459_26885,C_truncation,Sm(질의 112-132 비정렬),1/2
+Ca,T459_26902,C_truncation,Sm(질의 111-137 비정렬);Sp(질의 111-137 비정렬);Sl(질의 111-137 비정렬);St(질의 111-137 비정렬);Na(질의 111-137 비정렬);At(질의 111-137 비정렬),6/6
+Ca,T459_26888,N_truncation,St(질의 1-52 비정렬);Sl;Sm(질의 1-284 비정렬),3/3
+Ca,T459_26888,domain_undetected,St:92-141,1/3
+Ca,T459_26888,domain_missing_N,Sm(질의 1-284 비정렬),1/3
+Ca,T459_30165,C_truncation,At(질의 110-192 비정렬),1/6
+Ca,T459_29248,C_truncation,Sm;Sp;Sl;At,4/4
+Ca,T459_29248,N_truncation,At,1/4
+Ca,T459_29478,N_truncation,St;Sm;Sp;Na;Sl(질의 1-25 비정렬),5/5
+Ca,T459_30512,N_truncation,Sp;Sm;Sl;Na,4/4
+Ca,T459_29988,C_truncation,St(질의 313-332 비정렬);Sm(질의 316-332 비정렬),2/5
+Sm,Smechr1102045,N_truncation,Sp,1/5
+Sm,Smechr0601249,N_truncation,At(질의 1-22 비정렬),1/5
+Sm,Smechr0800039,C_truncation,St(질의 149-165 비정렬);Sl(질의 149-165 비정렬),2/2
+Sm,Smechr1100683,N_truncation,St;Sp;Sl;Na;At,5/6
+Sm,Smechr0201681,N_truncation,St(질의 1-13 비정렬),1/1
+Sm,Smechr0303408,N_truncation,Ca,1/4
+Sm,Smechr0500239,N_truncation,Sl,1/5
+Sm,Smechr0902540,N_truncation,At(질의 1-90 비정렬),1/6
+Sm,Smechr0502034,N_truncation,Ca(질의 1-13 비정렬),1/4
+Sm,Smechr0103045,N_truncation,Na(질의 1-30 비정렬),1/1
+Sm,Smechr0901425,C_truncation,Sp(질의 151-240 비정렬),1/6
+Sm,Smechr0901425,N_truncation,At(질의 1-100 비정렬),1/6
+Sm,Smechr1002899,C_truncation,Ca,1/4
+Sm,Smechr0500238,N_truncation,Ca(질의 1-84 비정렬),1/6
+Sm,Smechr1200475,C_truncation,Ca(질의 186-251 비정렬),1/3
+Sm,Smechr0300031,N_truncation,Sl,1/5
+Sm,Smechr0104232,N_truncation,Ca,1/5
+Sm,Smechr0202696,N_truncation,Sp,1/4
+Sm,Smechr0202696,domain_missing_N,Sp,1/4
+Sm,Smechr0201684,C_truncation,At(질의 86-155 비정렬),1/5
+Sm,Smechr0103905,N_truncation,Ca,1/2
+Sm,Smechr1100132,C_truncation,Ca(질의 137-154 비정렬),1/1
+Sm,Smechr1000113,N_truncation,Na(질의 1-16 비정렬),1/4
+Sm,Smechr0303164,N_truncation,St,1/1
+Sm,Smechr0303164,C_truncation,St(질의 166-200 비정렬),1/1
+Sm,Smechr0101707,C_truncation,Ca(질의 183-198 비정렬),1/5
+Sm,Smechr0101707,domain_missing_C,Ca(질의 183-198 비정렬),1/5
+Sm,Smechr0700624,N_truncation,At(질의 1-63 비정렬),1/6
+Sm,Smechr0700624,C_truncation,Ca(질의 292-462 비정렬),1/6
+Sm,Smechr0303167,N_truncation,St(질의 1-57 비정렬),1/6
+Sm,Smechr0303167,C_truncation,St(질의 218-252 비정렬),1/6
+Sm,Smechr1102623,N_truncation,St;Ca;Sl;Na,4/5
+Sm,Smechr0802425,N_truncation,Ca(질의 1-15 비정렬),1/3
+Sm,Smechr0802425,domain_missing_N,Ca(질의 1-15 비정렬),1/3
+Sm,Smechr0500241,N_truncation,At(질의 1-18 비정렬),1/6
+Sm,Smechr1002712,C_truncation,Ca(질의 179-282 비정렬),1/5
+Sm,Smechr1102735,N_truncation,Ca(질의 1-12 비정렬),1/2
+Sm,Smechr0900299,C_truncation,St(질의 325-339 비정렬);Sl(질의 324-339 비정렬);Sp(질의 324-339 비정렬);Na(질의 323-339 비정렬);Ca(질의 324-339 비정렬),5/5
+Sm,Smechr0200356,C_truncation,At(질의 396-411 비정렬),1/5
+Sm,Smechr0900892,C_truncation,Na;Ca;St(질의 115-133 비정렬),3/3
+Sm,Smechr0900892,N_truncation,Ca,1/3
+Sm,Smechr0402428,N_truncation,Ca,1/6
+Sm,Smechr0103902,C_truncation,Na(질의 255-337 비정렬),1/5
+Sm,Smechr0103902,domain_missing_C,Na(질의 255-337 비정렬),1/5
+Sm,Smechr1101129,C_truncation,At(질의 97-169 비정렬),1/6
+Sm,Smechr0500171,N_truncation,Sp;Sl;Ca;Na,4/5
+Sm,Smechr0500171,C_truncation,Ca(질의 408-419 비정렬);St,2/5
+Sm,Smechr0302920,C_truncation,Na;At(질의 86-168 비정렬),2/6
+Sm,Smechr0101715,C_truncation,At,1/6
+Sm,Smechr1102611,N_truncation,Sp;Ca(질의 1-36 비정렬),2/5
+Na,A4A49_10361,N_truncation,St(질의 1-42 비정렬),1/6
+Na,A4A49_10361,C_truncation,St(질의 233-259 비정렬),1/6
+Na,A4A49_31769,C_truncation,Ca(질의 121-135 비정렬);Sm;Sl;At,4/4
+Na,A4A49_31769,N_truncation,Sm,1/4
+Na,A4A49_29936,C_truncation,St(질의 283-319 비정렬);Sm(질의 295-319 비정렬),2/5
+Na,A4A49_17585,C_truncation,Sp(질의 151-242 비정렬),1/6
+Na,A4A49_17585,N_truncation,At(질의 1-100 비정렬),1/6
+Na,A4A49_08400,C_truncation,Ca,1/4
+Na,A4A49_10140,N_truncation,Sm,1/5
+Na,A4A49_14253,C_truncation,Sm(질의 281-297 비정렬);St(질의 281-297 비정렬);Sp(질의 281-297 비정렬);Sl(질의 281-297 비정렬),4/4
+Na,A4A49_23010,N_truncation,At,1/4
+Na,A4A49_17427,N_truncation,Sm,1/1
+Na,A4A49_41474,N_truncation,Sp,1/5
+Na,A4A49_41474,domain_missing_N,Sp,1/5
+Na,A4A49_35119,C_truncation,At(질의 95-192 비정렬),1/6
+Na,A4A49_36848,N_truncation,Sp,1/4
+Na,A4A49_37471,N_truncation,Sl(질의 1-19 비정렬);Ca(질의 1-19 비정렬),2/5
+Na,A4A49_57094,C_truncation,Ca(질의 212-222 비정렬),1/5
+Na,A4A49_57094,domain_missing_C,Ca(질의 212-222 비정렬),1/5
+Na,A4A49_42690,N_truncation,St(질의 1-34 비정렬);At(질의 1-34 비정렬),2/2
+Na,A4A49_42690,C_truncation,St(질의 215-265 비정렬);At(질의 188-265 비정렬),2/2
+Na,A4A49_34862,N_truncation,Sl(질의 1-60 비정렬);Sp(질의 1-60 비정렬),2/2
+Na,A4A49_34862,C_truncation,Sl;Sp,2/2
+Na,A4A49_00275,N_truncation,Ca;Sl;Sp;St;Sm,5/5
+Na,A4A49_14482,C_truncation,At(질의 410-425 비정렬),1/5
+Na,A4A49_32641,N_truncation,Sm(질의 1-70 비정렬);St(질의 1-70 비정렬);Ca(질의 1-167 비정렬),3/5
+Na,A4A49_32641,domain_missing_N,Sm(질의 1-70 비정렬);St(질의 1-70 비정렬);Ca(질의 1-167 비정렬),3/5
+Na,A4A49_30236,N_truncation,Ca,1/5
+Na,A4A49_30236,C_truncation,Sp(질의 82-355 비정렬),1/5
+Na,A4A49_36835,N_truncation,Sl,1/5
+Na,A4A49_14321,C_truncation,At(질의 184-275 비정렬),1/6
+Na,A4A49_10642,C_truncation,Ca(질의 461-478 비정렬);St(질의 465-478 비정렬),2/3
+Na,A4A49_05297,C_truncation,Sl(질의 244-302 비정렬);Sp(질의 244-302 비정렬);Sm(질의 244-302 비정렬);Ca(질의 243-302 비정렬);St(질의 243-302 비정렬),5/5
+Na,A4A49_16909,N_truncation,Ca(질의 1-76 비정렬);Sm(질의 1-76 비정렬);Sl(질의 1-76 비정렬);St(질의 1-76 비정렬);Sp(질의 1-76 비정렬),5/5
+Na,A4A49_16909,domain_missing_N,Ca(질의 1-76 비정렬);Sm(질의 1-76 비정렬);Sl(질의 1-76 비정렬);St(질의 1-76 비정렬);Sp(질의 1-76 비정렬),5/5
+Na,A4A49_16909,domain_partial,Ca:79-170(0.38);Sm:79-170(0.38);Sl:79-170(0.38);St:79-170(0.38);Sp:79-170(0.38),5/5
+Na,A4A49_56478,C_truncation,St(질의 233-339 비정렬),1/2
+Na,A4A49_07014,N_truncation,Ca,1/1
+Na,A4A49_05036,N_truncation,Sm,1/5
+Na,A4A49_30862,N_truncation,Sm,1/5
+Na,A4A49_30862,C_truncation,Sm,1/5
+Na,A4A49_20188,N_truncation,At,1/6
+Na,A4A49_36078,N_truncation,At(질의 1-24 비정렬),1/2
+Na,A4A49_08576,C_truncation,Ca(질의 174-264 비정렬),1/3
+Na,A4A49_28363,N_truncation,At(질의 1-62 비정렬),1/6
+Na,A4A49_28363,C_truncation,Ca(질의 331-524 비정렬),1/6
+Na,A4A49_16244,N_truncation,Ca,1/5
+Na,A4A49_28555,C_truncation,Sl(질의 156-214 비정렬),1/1
+Na,A4A49_58558,C_truncation,Sm,1/3
+Na,A4A49_20397,C_truncation,Sm,1/5
+Na,A4A49_20397,N_truncation,Ca(질의 1-12 비정렬),1/5
+Sp,LOC107001895,N_truncation,Na(질의 1-31 비정렬),1/2
+Sp,LOC107002167,C_truncation,Ca,1/5
+Sp,LOC107005404,N_truncation,Ca(질의 1-16 비정렬),1/4
+Sp,LOC107006686,N_truncation,Sm,1/4
+Sp,LOC107008880,C_truncation,At(질의 410-425 비정렬),1/5
+Sp,LOC107009453,C_truncation,Na(질의 280-362 비정렬),1/5
+Sp,LOC107009453,domain_missing_C,Na(질의 280-362 비정렬),1/5
+Sp,LOC107010017,C_truncation,St,1/4
+Sp,LOC107010420,C_truncation,At(질의 86-155 비정렬),1/5
+Sp,LOC107011187,C_truncation,Na,1/6
+Sp,LOC107012718,N_truncation,At(질의 1-17 비정렬),1/4
+Sp,LOC107013528,C_truncation,At(질의 166-250 비정렬),1/3
+Sp,LOC107013619,C_truncation,Na,1/5
+Sp,LOC107013689,N_truncation,St(질의 1-61 비정렬),1/6
+Sp,LOC107013689,C_truncation,St(질의 223-252 비정렬),1/6
+Sp,LOC107013784,N_truncation,Sm,1/4
+Sp,LOC107013911,N_truncation,Ca(질의 1-71 비정렬),1/2
+Sp,LOC107017422,C_truncation,Sm(질의 290-310 비정렬);At(질의 206-310 비정렬),2/6
+Sp,LOC107017422,N_truncation,At(질의 1-35 비정렬),1/6
+Sp,LOC107017425,N_truncation,Ca,1/5
+Sp,LOC107017432,C_truncation,Sm,1/6
+Sp,LOC107017432,N_truncation,Ca,1/6
+Sp,LOC107018233,domain_undetected,Na:205-242,1/3
+Sp,LOC107018880,N_truncation,Sl,1/5
+Sp,LOC107019106,N_truncation,Na(질의 1-135 비정렬),1/4
+Sp,LOC107019106,domain_missing_N,Na(질의 1-135 비정렬),1/4
+Sp,LOC107019150,C_truncation,Ca(질의 494-506 비정렬);St,2/5
+Sp,LOC107019207,C_truncation,Sm,1/3
+Sp,LOC107019207,N_truncation,Na,1/3
+Sp,LOC107024392,N_truncation,At(질의 1-59 비정렬),1/6
+Sp,LOC107024392,C_truncation,Ca(질의 311-474 비정렬),1/6
+Sp,LOC107025083,C_truncation,Ca(질의 207-218 비정렬),1/5
+Sp,LOC107025083,domain_missing_C,Ca(질의 207-218 비정렬),1/5
+Sp,LOC107026010,N_truncation,Sm,1/5
+Sp,LOC107027103,N_truncation,Sm,1/5
+Sp,LOC107027103,C_truncation,Sm,1/5
+Sp,LOC107027406,N_truncation,Sl,1/1
+Sp,LOC107031631,N_truncation,At(질의 1-100 비정렬),1/6
+Sp,LOC107008020,N_truncation,Ca(질의 1-17 비정렬),1/4
+Sp,LOC107016376,N_truncation,Ca,1/5
+Sp,LOC114078472,N_truncation,Na,1/5
+Sp,LOC114078472,domain_missing_N,Na,1/5
+At,AT1G79700,C_truncation,St(질의 236-313 비정렬),1/1
+At,AT1G72570,C_truncation,Na;Sm;Sp,3/3
+At,AT5G44210,C_truncation,St(질의 94-200 비정렬);Na(질의 97-200 비정렬);Sm(질의 91-200 비정렬);Ca(질의 121-200 비정렬),4/4
+At,AT5G19790,N_truncation,Ca(질의 1-20 비정렬),1/6
+At,AT4G34410,N_truncation,Sl(질의 1-22 비정렬),1/6
+At,AT3G23230,N_truncation,Sl,1/6
+At,AT2G23340,C_truncation,Na,1/2
+At,AT1G74930,C_truncation,St(질의 105-195 비정렬),1/2
+At,AT1G63030,N_truncation,Ca,1/2
+At,AT1G63030,C_truncation,Ca(질의 116-181 비정렬),1/2
+At,AT1G28160,C_truncation,Na(질의 114-245 비정렬);Sm(질의 114-245 비정렬);Sp(질의 114-245 비정렬),3/3
+At,AT5G17430,C_truncation,Sp(질의 405-584 비정렬);Sl(질의 405-584 비정렬);Ca(질의 432-584 비정렬),3/5
+At,AT5G61890,N_truncation,Sm,1/6
+At,AT2G38340,C_truncation,Na(질의 135-244 비정렬),1/1
+At,AT4G13040,C_truncation,Sp(질의 181-246 비정렬),1/6
+At,AT5G18560,C_truncation,Na(질의 252-348 비정렬),1/6
+At,AT1G24590,C_truncation,Na(질의 117-306 비정렬);Ca(질의 117-306 비정렬);Sl(질의 116-306 비정렬);St(질의 116-306 비정렬),4/5
+At,AT5G64750,C_truncation,Sm(질의 248-391 비정렬);St(질의 257-391 비정렬),2/5
+At,AT5G13910,C_truncation,Sp(질의 171-211 비정렬);Sl(질의 171-211 비정렬);Ca(질의 169-211 비정렬);St(질의 169-211 비정렬);Sm(질의 171-211 비정렬);Na(질의 95-211 비정렬),6/6
+At,AT1G80580,N_truncation,St(질의 1-76 비정렬),1/6
+At,AT1G80580,C_truncation,St(질의 177-256 비정렬),1/6
+At,AT4G06746,C_truncation,Na(질의 128-150 비정렬),1/4
+At,AT1G43160,N_truncation,Sp(질의 1-59 비정렬),1/1
+At,AT1G43160,C_truncation,Sp(질의 121-192 비정렬),1/1
+At,AT1G75490,C_truncation,St(질의 106-206 비정렬);Sp(질의 130-206 비정렬);Sm(질의 99-206 비정렬);Ca(질의 99-206 비정렬),4/6
+At,AT1G75490,N_truncation,Ca(질의 1-11 비정렬),1/6
+At,AT5G51190,N_truncation,Sm(질의 1-43 비정렬);Na(질의 1-42 비정렬);Ca(질의 1-43 비정렬),3/6
+At,AT1G68550,C_truncation,Ca(질의 300-324 비정렬);Sl(질의 165-324 비정렬),2/6
+At,AT4G37750,C_truncation,Na(질의 496-555 비정렬);Ca(질의 483-555 비정렬);Sp(질의 473-555 비정렬);Sl(질의 492-555 비정렬);Sm(질의 467-555 비정렬);St(질의 467-555 비정렬),6/6
+At,AT5G10510,domain_partial,Na:269-357(0.45);Sl:269-357(0.45);Sm:269-357(0.45);Ca:269-357(0.45);Sp:269-357(0.45),5/5

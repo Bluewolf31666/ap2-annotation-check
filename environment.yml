@@ -1,0 +1,15 @@
+name: ap2check
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - miniprot=0.18
+  - hmmer=3.4
+  - emboss=6.6.0
+  - seqkit=2.14.0
+  - samtools=1.25
+  - minimap2=2.31
+  - blast
+  - biopython=1.88
+  - pysam=0.24.1

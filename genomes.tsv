@@ -1,0 +1,8 @@
+file	species	assembly	source	md5 (uncompressed FASTA as used)
+Sp.fa	Solanum pennellii	SPENNV200 (GCF_001406875.1)	NCBI RefSeq	2f886f64d07297988812cc85d5402245
+Sl.fa	Solanum lycopersicum	SL4.0 (GCA_000188115.5)	Ensembl Plants	68734603ac678cda93d111975f647fc6
+St.fa	Solanum tuberosum	SolTub_3.0 (DM 1-3 516 R44, PGSC v4.03)	Ensembl Plants	bde11f6c753a667e9bbfbafb994212c5
+Sm.fa	Solanum melongena	HQ-1315 reference (SME-HQ)	Li et al. 2021	7b96967c6ddb5369dae87a2067a353ce
+Ca.fa	Capsicum annuum	CM334 ASM51225v2	Ensembl Plants	7641ad535c7101a260c67be192953c9f
+Na.fa	Nicotiana attenuata	NIATTr2 (GCF_001879085.1)	NCBI RefSeq	0ae00f12c2f5741f5ec5a06fe842c7bd
+Ca_alt.fa	Capsicum annuum	UCD10Xv1.1 (GCA_002878395.3)	NCBI GenBank	99866a07e8561f21ae6fcb5c7eda7f03

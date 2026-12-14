@@ -1,0 +1,20 @@
+species	key	curated_call	curated_detail	curated_protein
+St	2:14350685	annotation_error	missing gene (AP2-single), RNA 8/8	St|chr2_14350685_unannotated_AP2single(+VYL)
+St	PGSC0003DMG401021429	annotation_error	split model, RNA 8/8	St|021429_split_merged(Sl-guided,+VYL)
+St	PGSC0003DMG400016197	annotation_error	split model, RNA 8/8	St|016197+016196_split_merged(Sl-guided,+VYL)
+St	PGSC0003DMG401013782	annotation_error	split model, RNA 8/8	St|013782_split_merged(Sl-guided,+VYL)
+St	PGSC0003DMG401009171	annotation_error	split model; structure RNA-corrected by hand (R1 N-term)	St|009171_split_merged_RNAseq_corrected(+R1_Nterm,+VYL)
+St	PGSC0003DMG400006604	annotation_error	5' truncation; 1 residue RNA-corrected by hand	St|PGSC0003DMG400006604_RNAseq_corrected
+St	PGSC0003DMG400028913	annotation_error	5' truncation + VYL microexon placed by hand	St|PGSC0003DMG400028913_restored(Sp/Sm-guided+VYL_microexon)
+St	PGSC0003DMG400014157	annotation_error	intron retention	St|PGSC0003DMG400014157_restored(Sl-guided,+VYL)
+St	3:48247371	annotation_error	missing gene (RAV), no reads	St|chr3_48247371_unannotated_RAV(Sl03g083110-guided)
+Sl	Solyc02g030210	annotation_error	split model, RNA	Sl|Solyc02g030210+030200_restored(+VYL)
+Sl	Solyc03g123430	annotation_error	missing R2 exons; R1 N-term RNA-corrected by hand	Sl|Solyc03g123430_RNAseq_corrected(+R1_Nterm,+VYL)
+Sl	Solyc06g068570	annotation_error	5' truncation (genome only)	Sl|Solyc06g068570_genome_corrected(+R1,+VYL)
+Ca	T459_04443	annotation_error	split model, RNA	Ca|T459_04443+04444_restored(Sp-guided,+VYL)
+Ca	T459_26038	real_degeneration	pseudogene (stop + CT acceptor; identical in UCD10X)	Ca|T459_26037+26038_genome(Sl10g084340-guided;1_inframe_stop_at_R1)
+Ca	T459_34069	real_degeneration	degenerate copy on scaffold1427	
+Ca	T459_08101	annotation_error	assembly-gap-induced (gap -7 nt per UCD10X)	Ca|T459_08101_genome_corrected(gap=-7nt_UCD10X,+R1_Nterm,+VYL)
+Na	A4A49_16909	undetermined	RNA 0/6 introns, antisense junctions	Na|A4A49_16909_restored(Ca17064-guided)
+Na	scaffold04184:27480	annotation_error	missing gene (AP2), weak RNA	Na|scaffold04184_27480_unannotated_AP2(St027502-guided,+VYL)
+Sp	NC_028642.1:49303615	annotation_error	missing gene (AP2), RNA ~0	Sp|chr6_49303615_unannotated_AP2(Sl06g066390-guided)

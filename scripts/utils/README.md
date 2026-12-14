@@ -1,0 +1,3 @@
+- `unzip_split_member.py`, `zip_cd_crc.py`: extract one member from a split zip archive and print its stored CRC32.
+- `compare_restored.py`: compare rebuilt proteins with a reference set.
+- `sensitivity_compare.py`: compare calls between cutoff runs.

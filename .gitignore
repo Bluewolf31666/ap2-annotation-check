@@ -1,0 +1,12 @@
+*.fa
+*.fa.gz
+*.fna
+*.fna.gz
+*.fai
+*.mmi
+*.bam
+*.bai
+work/
+out/
+__pycache__/
+!ref/**/*.fa
