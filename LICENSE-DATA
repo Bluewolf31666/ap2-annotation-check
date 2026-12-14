@@ -1,0 +1,7 @@
+The tables in ref/curated/ and ref/rna/ are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Files in ref/annotation/ and ref/query_proteins.faa are derived from public genome
+annotations (see genomes.tsv) and remain subject to the terms of their sources.
+ref/AP2.hmm is the Pfam PF00847 model (CC0).

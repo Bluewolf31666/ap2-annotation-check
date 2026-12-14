@@ -72,6 +72,10 @@ original annotation files.
 `scripts/` pipeline stages, `scripts/utils/` small helpers, `presets/` gene-family settings, `ref/` frozen inputs,
 `project/` study-specific genome unpacking.
 
+## License
+
+Code: MIT (`LICENSE`). Data tables in `ref/curated/` and `ref/rna/`: CC BY 4.0 (`LICENSE-DATA`).
+
 ## Citation
 
 Manuscript in preparation.
