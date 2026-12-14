@@ -17,7 +17,7 @@ from Bio.Seq import Seq
 
 code, genome_p, s3, ann_dir, query_p, hmm_p, junc_p, tdir, out = sys.argv[1:10]
 BIN = os.environ.get('BIN', os.path.dirname(sys.executable))
-NONDM = set(os.environ.get('NONDM_RUNS', 'St__SRR35978973,St__SRR35978975').split(','))
+NONDM = set(filter(None, os.environ.get('NONDM_RUNS', '').split(',')))
 MIN_READS = 2
 MX_MOTIF = os.environ.get('MICROEXON_MOTIF', '[VI][YF][LM]')   # preset AP2-VYL
 GUIDE_QC = os.environ.get('GUIDE_QC', '1') == '1'

@@ -1,11 +1,11 @@
 """annotated vs verified PF00847 domain classes (hmmsearch i-E < 1e-3).
 incomplete = no domain detected or any domain hit covering < 50% of the 57-position HMM; incomplete80 = same at 80%.
-usage: domclass.py <all.faa (A|sp|gene, M|locus)> <domtbl> <calls tsv> <call column> <out prefix>"""
+usage: 08_domain_classes.py <all.faa (A|sp|gene, M|locus)> <domtbl> <calls tsv> <call column> <out prefix>"""
 import sys, csv, collections
 from Bio import SeqIO
 faa, tbl, calls, col, out = sys.argv[1:6]
 H = collections.defaultdict(list)
-if tbl.endswith('.json'):   # frozen hits (A| from the first run, so borderline i-E values do not move with database size)
+if tbl.endswith('.json'):   # reuse saved hits for annotated proteins (i-E values depend on database size)
     import json; H.update({k: [tuple(x) for x in v] for k, v in json.load(open(tbl)).items()})
 for l in (open(tbl) if not tbl.endswith('.json') else []):
     if l.startswith('#'): continue

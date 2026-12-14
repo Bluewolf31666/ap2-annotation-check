@@ -10,6 +10,6 @@ dependencies:
   - seqkit=2.14.0
   - samtools=1.25
   - minimap2=2.31
-  - blast
+  - blast=2.17.0
   - biopython=1.88
   - pysam=0.24.1

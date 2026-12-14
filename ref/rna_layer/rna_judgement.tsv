@@ -1,0 +1,90 @@
+species	target	v2_call	v2_reason	rna_verdict	detail	aligned_reads	introns_supported	reads_per_intron
+Sp	Sp_LOC107019207	undetermined	split_model? (merge supported by 1 guide species)	annotation_supported (separate transcripts)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1	71	0/1	0
+Sp	Sp_LOC107029486	annotation_error	extra_sequence(intron_retention?);missing_exon	RNA_inconclusive	introns 2/9 reads=[1, 1, 1, 3, 1, 1, 3, 1, 0] alt_junctions=2	29	2/9	1;1;1;3;1;1;3;1;0
+Sp	Sp_LOC107029492	annotation_error	extra_sequence(intron_retention?);missing_exon	RNA_inconclusive	introns 2/9 reads=[1, 1, 1, 3, 1, 1, 3, 1, 0] alt_junctions=2	29	2/9	1;1;1;3;1;1;3;1;0
+Sp	Sp_Sp_L053	undetermined	domain fragment (no domain or < 70% of guide length)	RNA_no_expression	2 reads; keep genome-based call	2	0/0	
+Sp	Sp_Sp_L054	annotation_error	missing_gene	confirmed_expressed_unannotated_gene	101 reads, introns 0/0	101	0/0	
+Sp	Sp_Sp_L055	undetermined	missing_gene;repeated-domain ORF (3 AP2/ERF domains in model	confirmed_expressed_unannotated_gene	20 reads, introns 0/0	20	0/0	
+Sp	Sp_Sp_L056	annotation_error	missing_gene	RNA_inconclusive	99 reads, introns 0/6	99	0/6	0;0;0;0;0;0
+Sp	Sp_Sp_L057	real_degeneration	19 in-frame stop; 1 frameshift; CDS not multiple of 3	review: alternative splicing may bypass defect	99 reads, introns 0/5, alternative junctions 3	99	0/5	0;0;0;0;0
+Sp	Sp_Sp_L058	annotation_error	missing_gene	RNA_no_expression	0 reads; keep genome-based call	0	0/0	
+Sp	Sp_Sp_L059	annotation_error	missing_gene	RNA_no_expression	0 reads; keep genome-based call	0	0/0	
+Sl	Sl_08g076380.3	annotation_error	missing_VYL_microexon(intron fragment in annotation)	RNA_no_expression	0 reads; keep genome-based call	0	0/6	0;0;0;0;0;0
+Sl	Sl_05g051380.4	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=17/21 skip=0 shifted_skip=0	330	8/8	21;27;17;21;24;30;40;50
+Sl	Sl_01g090310.3	undetermined	split_model? (merge supported by 1 guide species)	annotation_supported (separate transcripts)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1	831	0/1	0
+Sl	Sl_06g068570.4	annotation_error	3'_truncation;5'_truncation	confirmed_annotation_error	introns 6/7 reads=[7, 2, 3, 1, 5, 7, 5] alt_junctions=0	30	6/7	7;2;3;1;5;7;5
+Sl	Sl_07g018290.4	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=8/7 skip=0 shifted_skip=0	106	8/8	8;11;5;10;8;7;6;3
+Sl	Sl_12g010490.3	annotation_error	missing_VYL_microexon	RNA_no_expression	0 reads; keep genome-based call	0	0/7	0;0;0;0;0;0;0
+Sl	Sl_11g061750.2	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=8/7 skip=0 shifted_skip=0	172	8/8	11;13;8;7;14;17;12;11
+Sl	Sl_09g007260.4	annotation_error	extra_sequence(intron_retention?);missing_exon	confirmed_annotation_error	introns 8/9 reads=[11, 9, 8, 7, 2, 0, 11, 23, 14] alt_junctions=8	160	8/9	11;9;8;7;2;0;11;23;14
+Sl	Sl_03g124110.2	undetermined	split_model? (merge supported by 1 guide species)	confirmed_joined_transcript (splice sites differ from model; manual check)	joining_introns=2 exact_reads=[0, 0] crossing_reads=[2, 2] model_introns 0/2	4395	0/2	0;0
+Sl	Sl_11g072600.3	annotation_error	missing_exon	confirmed_annotation_error	introns 8/9 reads=[199, 119, 0, 27, 37, 181, 125, 92, 103] alt_junctions=176	1790	8/9	199;119;0;27;37;181;125;92;103
+Sl	Sl_Sl_L073	annotation_error	missing_gene	RNA_inconclusive	19 reads, introns 0/1	19	0/1	0
+Sl	Sl_Sl_L074	annotation_error	missing_exon	RNA_inconclusive	introns 0/1 reads=[0] alt_junctions=0	74	0/1	0
+Sl	Sl_Sl_L075	real_degeneration	5 in-frame stop; 2 frameshift	RNA_no_expression	0 reads; keep genome-based call	0	0/1	0
+St	St_0037316	annotation_error	missing_exon	RNA_no_expression	0 reads; keep genome-based call	0	0/7	0;0;0;0;0;0;0
+St	St_0017134	real_degeneration	3 in-frame stop; 1 frameshift; CDS not multiple of 3	review: alternative splicing may bypass defect	174 reads, introns 0/4, alternative junctions 11	174	0/4	0;0;0;0
+St	St_0008264	undetermined	split_model? (merge supported by 1 guide species)	confirmed_joined_transcript (splice sites differ from model; manual check)	joining_introns=1 exact_reads=[0] crossing_reads=[221] model_introns 0/1	2467	0/1	0
+St	St_0012178	undetermined	split_model? (merge supported by 1 guide species)	annotation_supported (separate transcripts)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/3	30	0/3	0;0;0
+St	St_0012180	undetermined	split_model? (merge supported by 1 guide species)	annotation_supported (separate transcripts)	joining_introns=5 exact_reads=[0, 0, 0, 0, 0] crossing_reads=[0, 0, 0, 0, 0] model_introns 0/6	44	0/6	0;0;0;0;0;0
+St	St_0013587	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=6/8 skip=0 shifted_skip=0	89	6/8	6;1;6;8;5;1;3;5
+St	St_0014598	undetermined	5'_truncation;extra_sequence(intron_retention?);missing_exon	confirmed_annotation_error	introns 8/9 reads=[10, 0, 20, 22, 31, 27, 25, 26, 31] alt_junctions=10	379	8/9	10;0;20;22;31;27;25;26;31
+St	St_0027502	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=3/3 skip=0 shifted_skip=0	268	6/6	4;9;6;3;3;7
+St	St_0016252	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=8/9 skip=0 shifted_skip=0	149	7/8	2;7;9;10;8;9;15;1
+St	St_St_L067	annotation_error	missing_gene	confirmed_expressed_unannotated_gene	10 reads, introns 0/0	10	0/0	
+St	St_St_L068	annotation_error	missing_gene	RNA_no_expression	7 reads; keep genome-based call	7	0/0	
+St	St_St_L069	annotation_error	missing_gene	RNA_no_expression	0 reads; keep genome-based call	0	0/0	
+St	St_St_L070	annotation_error	missing_gene	confirmed_expressed_unannotated_gene	31 reads, introns 1/1	31	1/1	5
+St	St_St_L071	real_degeneration	22 in-frame stop; 1 frameshift; CDS not multiple of 3	RNA_no_expression	0 reads; keep genome-based call	0	0/1	0
+St	St_St_L073	annotation_error	missing_gene	RNA_no_expression	4 reads; keep genome-based call	4	0/0	
+St	St_St_L074	annotation_error	missing_gene	RNA_no_expression	0 reads; keep genome-based call	0	0/1	0
+Sm	Sm_Smechr1100315	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=93/92 skip=0 shifted_skip=0	1066	8/8	60;66;63;74;93;92;79;31
+Sm	Sm_Smechr0200934	annotation_error	extra_sequence(intron_retention?)	confirmed_annotation_error	introns 9/9 reads=[140, 27, 120, 122, 104, 122, 85, 76, 85] alt_junctions=113	1527	9/9	140;27;120;122;104;122;85;76;85
+Sm	Sm_Smechr0101241	annotation_error	missing_VYL_microexon	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	9	0/6	1;0;0;0;0;0
+Sm	Sm_Smechr1100195	annotation_error	missing_VYL_microexon(intron fragment in annotation)	confirmed_annotation_error	include=96/80 skip=0 shifted_skip=0	1342	8/8	127;142;125;122;96;80;62;65
+Sm	Sm_Smechr1000113	annotation_error	extra_sequence(intron_retention?)	RNA_inconclusive	introns 0/0 reads=[] alt_junctions=0	16	0/0	
+Sm	Sm_Smechr0802424	undetermined	split_model? (merge supported by 1 guide species)	annotation_supported (separate transcripts)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/4	220	0/4	0;0;0;0
+Sm	Sm_Smechr0900299	real_degeneration	6 in-frame stop; 1 frameshift; CDS not multiple of 3	review: alternative splicing may bypass defect	442 reads, introns 8/8, alternative junctions 29	442	8/8	72;43;39;32;43;27;22;18
+Sm	Sm_Smechr1201137	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=14/14 skip=0 shifted_skip=0	642	8/8	23;18;14;14;37;43;73;42
+Sm	Sm_Smechr0200356	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=20/23 skip=0 shifted_skip=0	362	8/8	29;22;21;16;14;20;23;19
+Ca	Ca_T459_34069	real_degeneration	10 in-frame stop; 3 frameshift; non-canonical splice AT..AG;	RNA_no_expression	8 reads; keep genome-based call	8	0/10	0;0;0;0;0;0;0;0;0;0
+Ca	Ca_T459_34989	undetermined	split_model? (merge supported by 1 guide species)	annotation_supported (separate transcripts)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1	122	0/1	0
+Ca	Ca_T459_05475	annotation_error	extra_sequence(intron_retention?);missing_exon;needs assumed	confirmed_annotation_error	introns 8/9 reads=[141, 193, 223, 312, 121, 110, 107, 48, 0] alt_junctions=50	1550	8/9	141;193;223;312;121;110;107;48;0
+Ca	Ca_T459_06567	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=10/9 skip=0 shifted_skip=0	253	6/8	12;1;17;15;10;9;12;0
+Ca	Ca_T459_08101	annotation_error	missing_exon;needs assumed assembly-gap length (gap27148787-	confirmed_annotation_error	introns 7/8 reads=[0, 19, 17, 27, 24, 14, 10, 5] alt_junctions=8	69	7/8	0;19;17;27;24;14;10;5
+Ca	Ca_T459_10618	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=2/2 skip=0 shifted_skip=0	49	5/7	0;2;2;0;2;3;2
+Ca	Ca_T459_11255	undetermined	split_model;model QC: intron > 25 kb	annotation_supported (separate transcripts)	joining_introns=2 exact_reads=[0, 0] crossing_reads=[0, 0] model_introns 0/3	376	0/3	0;0;0
+Ca	Ca_T459_14917	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=8/10 skip=0 shifted_skip=0	92	7/8	0;6;8;10;14;11;11;9
+Ca	Ca_T459_14623	real_degeneration	35 in-frame stop; 3 frameshift; CDS not multiple of 3; alt-a	transcribed_pseudogene	182 reads, introns 2/2, alternative junctions 0	182	2/2	28;36
+Ca	Ca_T459_16229	annotation_error	missing_VYL_microexon(intron fragment in annotation)	confirmed_annotation_error	include=97/92 skip=0 shifted_skip=0	1038	8/8	21;62;97;92;108;132;106;50
+Ca	Ca_T459_22132	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=11/9 skip=0 shifted_skip=0	155	6/6	20;15;10;11;9;11
+Ca	Ca_T459_24492	annotation_error	missing_VYL_microexon(intron fragment in annotation)	RNA_no_expression	0 reads; keep genome-based call	0	0/7	0;0;0;0;0;0;0
+Ca	Ca_T459_24396	annotation_error	split_model	confirmed_joined_transcript (splice sites differ from model; manual check)	joining_introns=1 exact_reads=[0] crossing_reads=[70] model_introns 0/1	3024	0/1	0
+Ca	Ca_T459_26038	real_degeneration	1 in-frame stop; non-canonical splice GT..CT; alt-assembly: 	RNA_no_expression	0 reads; keep genome-based call	0	0/8	0;0;0;0;0;0;0;0
+Ca	Ca_T459_28058	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=3/2 skip=0 shifted_skip=0	87	6/8	3;1;5;7;3;2;2;1
+Ca	Ca_T459_26902	undetermined	17 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-a	review: alternative splicing may bypass defect	10458 reads, introns 0/0, alternative junctions 20	10458	0/0	
+Ca	Ca_T459_26888	undetermined	split_model;model QC: intron > 25 kb	confirmed_joined_transcript (splice sites differ from model; manual check)	joining_introns=1 exact_reads=[0] crossing_reads=[2] model_introns 0/2	426	0/2	0;0
+Ca	Ca_T459_29478	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=19/20 skip=0 shifted_skip=0	205	7/9	0;12;22;29;18;19;20;12;0
+Ca	Ca_T459_29304	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=13/11 skip=0 shifted_skip=0	222	8/8	20;32;34;25;13;11;12;6
+Ca	Ca_Ca_L071	real_degeneration	9 in-frame stop; 3 frameshift; alt-assembly: 6/9 disabling d	transcribed_pseudogene	14 reads, introns 1/9, alternative junctions 0	14	1/9	0;0;2;1;1;1;1;0;0
+Ca	Ca_Ca_L072	real_degeneration	1 in-frame stop; alt-assembly: 1/1 disabling defects identic	RNA_no_expression	3 reads; keep genome-based call	3	0/2	0;0
+Ca	Ca_Ca_L073	real_degeneration	30 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-a	review: alternative splicing may bypass defect	3520 reads, introns 0/7, alternative junctions 35	3520	0/7	0;0;0;0;0;0;0
+Na	Na_A4A49_61014	annotation_error	missing_VYL_microexon	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	13	0/8	0;0;0;0;0;0;0;0
+Na	Na_A4A49_00275	undetermined	split_model? (merge supported by 1 guide species)	annotation_supported (separate transcripts)	joining_introns=2 exact_reads=[0, 0] crossing_reads=[0, 0] model_introns 0/3	184	0/3	0;0;0
+Na	Na_A4A49_05297	annotation_error	missing_VYL_microexon	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	41	0/7	0;0;0;0;0;0;0
+Na	Na_A4A49_16909	undetermined	extra_sequence(intron_retention?);missing_exon;RNA tested, i	RNA_inconclusive	introns 0/6 reads=[0, 0, 0, 0, 0, 0] alt_junctions=7	90	0/6	0;0;0;0;0;0
+Na	Na_A4A49_19840	annotation_error	missing_VYL_microexon(intron fragment in annotation)	confirmed_annotation_error	include=18/22 skip=0 shifted_skip=0	1936	8/8	38;46;43;35;18;22;21;25
+Na	Na_A4A49_28555	annotation_error	split_model	annotation_supported (separate transcripts)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1	298	0/1	0
+Na	Na_Na_L058	annotation_error	missing_gene	RNA_no_expression	0 reads; keep genome-based call	0	0/1	0
+Na	Na_Na_L059	real_degeneration	6 in-frame stop; 5 frameshift	review: alternative splicing may bypass defect	28 reads, introns 0/0, alternative junctions 4	28	0/0	
+Os	Os_Os01g0813300	annotation_error	3'_truncation;5'_truncation	confirmed_annotation_error	introns 6/6 reads=[10, 9, 15, 10, 17, 16] alt_junctions=0	212	6/6	10;9;15;10;17;16
+Os	Os_Os02g0614300	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=18/21 skip=0 shifted_skip=0	430	7/7	19;18;21;23;26;32;25
+Os	Os_Os03g0176300	control/check		RNA_inconclusive	include=150/142 skip=1 shifted_skip=0	2623	8/8	244;132;202;190;150;142;143;168
+Os	Os_Os05g0389000	control/check		control_ok	include=161/180 skip=0 shifted_skip=0	2421	5/6	180;161;180;218;5;0
+Os	Os_Os06g0657500	control/check		control_ok	include=16/22 skip=0 shifted_skip=0	630	8/8	10;11;16;22;28;42;37;43
+Os	Os_Os07g0124700	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=24/22 skip=0 shifted_skip=0	484	8/8	7;20;24;22;42;50;41;32
+Os	Os_Os11g0129700	undetermined	VYL_substituted(splice-site shift)	confirmed_annotation_error	include=15/16 skip=0 shifted_skip=0 seed_runs=SRR30559998,SRR13972850,SRR17151219,SRR2295905,SRR5560732	501	6/6	25;21;14;15;16;17
+Os	Os_Os12g0126300	annotation_error	missing_VYL_microexon	confirmed_annotation_error	include=29/28 skip=0 shifted_skip=0	355	6/6	16;15;20;29;28;16
+At	At_AT2G23340	undetermined	split_model? (merge supported by 1 guide species)	RNA_inconclusive	joining_introns=0 exact_reads=[] crossing_reads=[] model_introns 0/1	2710	0/1	0
+At	At_AT3G20840	undetermined	split_model? (merge supported by 1 guide species)	RNA_inconclusive	joining_introns=0 exact_reads=[] crossing_reads=[] model_introns 3/8	3417	3/8	0;0;1;1;4;6;6;0
+At	At_AT5G10510	control/check		partially_supported (manual check)	introns 5/6 reads=[3, 28, 0, 8, 3, 10] alt_junctions=86	365	5/6	3;28;0;8;3;10

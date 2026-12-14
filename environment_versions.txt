@@ -1,9 +1,0 @@
-biopython=1.88
-emboss=6.6.0
-hmmer=3.4
-minimap2=2.31
-miniprot=0.18
-pysam=0.24.1
-python=3.11.18
-samtools=1.25
-seqkit=2.14.0

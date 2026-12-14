@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Stage 6: merge per-species calls, compare with the hand-curated results, write SUMMARY.md (stdout) + tables.
-usage: 06_summarize.py <out_dir> <curated_dir>"""
+usage: 06_summarize.py <out_dir> [curated_dir]"""
 import sys, os, csv, collections, difflib
-O, C = sys.argv[1:3]
-SP = ['Sp', 'Sl', 'St', 'Sm', 'Ca', 'Na']
+O = sys.argv[1]; C = sys.argv[2] if len(sys.argv) > 2 else ''
+SP = [sp for sp in ['Sp', 'Sl', 'St', 'Sm', 'Ca', 'Na'] if os.path.isdir(f'{O}/{sp}')]
 def rd_fa(p):
     d = {}; k = None
     for l in open(p):
@@ -30,8 +30,9 @@ for sp in SP:
     if os.path.exists(p):
         for r in csv.DictReader(open(p), delimiter='\t'):
             if r['filled_model']: alt[r['locus_id']] = r['filled_model']
-cur = rd_fa(f'{C}/restored_genome_curated18.faa')
-exp = list(csv.DictReader(open(f'{C}/expected_calls.tsv'), delimiter='\t'))
+have_cur = os.path.exists(f'{C}/expected_calls.tsv')
+cur = rd_fa(f'{C}/restored_genome_curated18.faa') if have_cur else {}
+exp = [e for e in csv.DictReader(open(f'{C}/expected_calls.tsv'), delimiter='\t') if e['species'] in SP] if have_cur else []
 
 def find(e):
     k = e['key']
@@ -44,38 +45,39 @@ def find(e):
         elif k in (r['annotated_genes'] + ';' + r['genes_spanned_by_model']): return r
     return None
 
-print('# Pipeline v2 rerun: summary\n')
+print('# AP2/ERF annotation check: summary\n')
 print('## 1. Calls per species (all candidate AP2/ERF loci)\n')
 print('| species | loci | annotation_error | undetermined | real_degeneration | consistent |')
 print('|---|---|---|---|---|---|')
 for sp in SP:
     c = collections.Counter(r['call'] for r in rows if r['species'] == sp)
     print(f'| {sp} | {sum(c.values())} | {c["annotation_error"]} | {c["undetermined"]} | {c["real_degeneration"]} | {c["consistent"]} |')
-print('\n## 2. Hand-curated cases: reproduced automatically?\n')
-print('| species | gene / locus | curated call | pipeline call | pipeline locus | protein vs curated | note |')
-print('|---|---|---|---|---|---|---|')
 comp = []
-for e in exp:
-    r = find(e)
-    if not r:
-        print(f'| {e["species"]} | {e["key"]} | {e["curated_call"]} | **not found** | | | {e["curated_detail"]} |'); comp.append((e, None, 'not found')); continue
-    pc = e['curated_protein']
-    ps = alt.get(r['locus_id']) or prot.get(r['locus_id'], '')
-    if pc and pc in cur:
-        cs = cur[pc]
-        if ps == cs: pv = 'identical'
-        else:
-            sm = difflib.SequenceMatcher(None, cs, ps, autojunk=False)
-            diffs = [f'{op} {cs[a1:a2][:15] or "-"}->{ps[b1:b2][:15] or "-"} @{a1}' for op, a1, a2, b1, b2 in sm.get_opcodes() if op != 'equal']
-            pv = f'differs ({len(cs)} vs {len(ps)} aa): ' + '; '.join(diffs[:3])
-    else: pv = '(no curated protein)'
-    same = 'yes' if r['call'] == e['curated_call'] else 'NO'
-    print(f'| {e["species"]} | {e["key"]} | {e["curated_call"]} ({e["curated_detail"]}) | {r["call"]}: {r["error_type"][:120]} | {r["locus_id"]} | {pv} | call match: {same} |')
-    comp.append((e, r, pv))
-n_call = sum(1 for e, r, pv in comp if r and r['call'] == e['curated_call'])
-n_prot = sum(1 for e, r, pv in comp if pv == 'identical')
-n_withprot = sum(1 for e, r, pv in comp if e['curated_protein'])
-print(f'\nCall reproduced: {n_call}/{len(exp)}. Protein identical: {n_prot}/{n_withprot}.\n')
+if exp:
+    print('\n## 2. Hand-curated cases: reproduced automatically?\n')
+    print('| species | gene / locus | curated call | pipeline call | pipeline locus | protein vs curated | note |')
+    print('|---|---|---|---|---|---|---|')
+    for e in exp:
+        r = find(e)
+        if not r:
+            print(f'| {e["species"]} | {e["key"]} | {e["curated_call"]} | **not found** | | | {e["curated_detail"]} |'); comp.append((e, None, 'not found')); continue
+        pc = e['curated_protein']
+        ps = alt.get(r['locus_id']) or prot.get(r['locus_id'], '')
+        if pc and pc in cur:
+            cs = cur[pc]
+            if ps == cs: pv = 'identical'
+            else:
+                sm = difflib.SequenceMatcher(None, cs, ps, autojunk=False)
+                diffs = [f'{op} {cs[a1:a2][:15] or "-"}->{ps[b1:b2][:15] or "-"} @{a1}' for op, a1, a2, b1, b2 in sm.get_opcodes() if op != 'equal']
+                pv = f'differs ({len(cs)} vs {len(ps)} aa): ' + '; '.join(diffs[:3])
+        else: pv = '(no curated protein)'
+        same = 'yes' if r['call'] == e['curated_call'] else 'NO'
+        print(f'| {e["species"]} | {e["key"]} | {e["curated_call"]} ({e["curated_detail"]}) | {r["call"]}: {r["error_type"][:120]} | {r["locus_id"]} | {pv} | call match: {same} |')
+        comp.append((e, r, pv))
+    n_call = sum(1 for e, r, pv in comp if r and r['call'] == e['curated_call'])
+    n_prot = sum(1 for e, r, pv in comp if pv == 'identical')
+    n_withprot = sum(1 for e, r, pv in comp if e['curated_protein'])
+    print(f'\nCall reproduced: {n_call}/{len(exp)}. Protein identical: {n_prot}/{n_withprot}.\n')
 print('## 3. Calls not in the curated list (need a look)\n')
 keys = {id(r) for e, r, pv in comp if r}
 print('| species | locus | call | type | genes | evidence | len (model/annotation) |')

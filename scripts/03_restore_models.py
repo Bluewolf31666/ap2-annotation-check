@@ -109,7 +109,7 @@ def run_miniprot(region_seq, prots):
         open(f'{td}/r.fa', 'w').write('>r\n' + region_seq + '\n')
         open(f'{td}/q.faa', 'w').write(''.join(f'>{k}\n{v}\n' for k, v in prots.items()))
         r = subprocess.run([f'{BIN}/miniprot', '--gff', '--outn=1', '-p', '0.4', f'{td}/r.fa', f'{td}/q.faa'],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, check=True)
     res = {}; cur = None
     for l in r.stdout.split('\n'):
         if not l or l.startswith('#'): continue

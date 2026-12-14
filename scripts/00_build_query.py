@@ -1,7 +1,7 @@
 """Build the AP2/ERF guide/query protein set (query_proteins.faa) from raw annotation files + v1.1 gene lists.
 usage: 00_build_query.py <ann_dir with <sp>/genes.csv> <raw_annotation_dir> <solanaceae_3species_dir> > query_proteins.faa
-Order and choice of sequence follow genome_v1/scripts/build_query.py (Sl, St, At pep.all; Ca = longest translated CDS per
-gene; Sp RefSeq protein.faa, Sm SME-HQ pep, Na NIATTr2 pep.all; transcript from genes.csv)."""
+Sources: Sl, St, At pep.all; Ca longest translated CDS per gene; Sp RefSeq protein.faa; Sm SME-HQ pep; Na NIATTr2 pep.all.
+The transcript used per gene is the one listed in genes.csv."""
 import sys, gzip, csv, re
 from Bio.Seq import Seq
 ann, raw, z3 = sys.argv[1:4]

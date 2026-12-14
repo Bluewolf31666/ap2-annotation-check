@@ -10,29 +10,29 @@ Species: *Solanum pennellii* (Sp), *S. lycopersicum* (Sl), *S. tuberosum* (St), 
 ## Install
 
 ```
-micromamba create -f environment.yml      # or conda/mamba
-micromamba activate ap2check
+bash setup_env.sh            # creates the 'ap2check' environment from environment.yml
+micromamba activate ap2check # or: conda activate ap2check
 ```
 
-Tested with miniprot 0.18, HMMER 3.4, EMBOSS 6.6.0, SeqKit 2.14, samtools 1.25, minimap2 2.31, Python 3.11,
-Biopython 1.88, pysam 0.24 on Linux (4 cores, 15 GB RAM).
+`setup_env.sh` uses micromamba, mamba or conda if one is installed, and otherwise downloads micromamba into `bin/`.
+Tested on Linux with the versions pinned in `environment.yml`.
 
 ## Run
 
-```
-bash run_pipeline.sh <genomes_dir> <work_dir> <out_dir> [species ...]
-```
-
-`genomes_dir` must contain `Sp.fa Sl.fa St.fa Sm.fa Ca.fa Na.fa` (see `genomes.tsv` for sources and MD5).
-For the pepper alternative-assembly check, add `Ca_alt.fa` (UCD10Xv1.1) and optionally a minimap2 index `Ca_alt.mmi`.
-Stages 3-6 take about 30 min for all six species; stages 1-2 (ORF scan and miniprot) take longer and are skipped
-when their outputs already exist in `work_dir`.
-
-Optional per-target RNA verdicts are applied as a separate layer:
+Reproduce the published results:
 
 ```
-RNA_JUDGEMENT=rna_judgement.tsv RNA_TARGETS=targets_all.fa RNA_BAM_DIR=bams/ bash run_pipeline.sh ...
+CONFIG=presets/paper.env bash run_pipeline.sh <genomes_dir> <work_dir> <out_dir>
 ```
+
+`genomes_dir` must contain `Sp.fa Sl.fa St.fa Sm.fa Ca.fa Na.fa` (sources and MD5 in `genomes.tsv`). For the pepper
+alternative-assembly check, add `Ca_alt.fa` (UCD10Xv1.1) and optionally a minimap2 index `Ca_alt.mmi`.
+A full run of all six species takes about 22 min on 4 cores with 15 GB RAM. Stage 1-2 outputs in `work_dir` are
+reused when present. Species can be given as extra arguments to run a subset.
+
+Main outputs in `out_dir`: `all_calls.tsv`, `<sp>/final/classification.tsv`, `<sp>/final/final_models.faa`,
+`ortholog_presence.tsv`, `SUMMARY.md` (includes the comparison with the hand-curated calls), and with the RNA layer
+`calls_after_RNA.tsv`.
 
 ## Stages
 
@@ -42,39 +42,61 @@ RNA_JUDGEMENT=rna_judgement.tsv RNA_TARGETS=targets_all.fa RNA_BAM_DIR=bams/ bas
 | 2b | `02_genome_ap2.py` | candidate loci (unannotated hits, flagged annotated genes) |
 | 3 | `03_restore_models.py` | model rebuild per locus from guides; microexon rescue; ranking |
 | 4 | `04_rna_classify.py` | RNA junction refinement and the call |
-| 4b | `04b_alt_assembly.py` | defects checked in an independent assembly (optional) |
+| 4b | `04b_alt_assembly.py` | defects checked in an independent assembly (when `<sp>_alt.fa` exists) |
 | 5 | `05_ortholog_presence.py` | group presence/absence across genomes |
 | 6 | `06_summarize.py` | summary and comparison with the hand-curated calls |
-| 7 | `07a_gene_reads.py`, `07_rna_layer.py` | per-target RNA verdicts (optional) |
-| - | `08_domain_classes.py`, `09_id_crosswalk.py` | domain-class table and gene ID cross-reference (run separately) |
+| 7 | `07a_gene_reads.py`, `07_rna_layer.py` | per-target RNA verdicts (when `RNA_JUDGEMENT` is set) |
 
-Main outputs in `out_dir`: `all_calls.tsv`, `<sp>/final/classification.tsv`, `<sp>/final/final_models.faa`,
-`ortholog_presence.tsv`, `SUMMARY.md`, and with the RNA layer `calls_after_RNA.tsv`.
+## Options
 
-## Settings
+Set as environment variables. `PRESET` and `CONFIG` files are sourced by `run_pipeline.sh`.
 
-Cutoffs can be changed through environment variables (defaults in brackets): `MIN_GAIN` [8], `VYL_MIN_BITS` [3],
-`INTACT_IDENT` [0.70], `INTACT_COV` [0.90], `MIN_HMM_GAIN` [20], `MAX_INTRON` [25000], `PRESENT_IDENT` [0.75],
-`MAX_LEN_RATIO` [1.4], `MIN_NEWGENE_FRAC` [0.7], `MIN_GENE_READS` [5].
-The microexon rules come from `presets/AP2-VYL.env` (the 9-nt exon encoding the VYL motif of the AP2 R1 domain);
-another gene family needs its own preset.
-`GUIDE_QC=0` and `MODEL_QC=0` switch off the guide and model checks.
+| variable | default | meaning |
+|---|---|---|
+| `PRESET` | `presets/AP2-VYL.env` | gene-family preset: microexon motif and length, guide motif, Pfam HMM |
+| `CONFIG` | none | extra settings file; `presets/paper.env` gives the published run |
+| `BIN` | folder of `hmmsearch` on PATH | where the tools are |
+| `MP_CHUNK_BP` | 600000000 | genome chunk size for miniprot; lower it if memory runs out |
+| `EXTRA_QUERY` | none | extra guide proteins (FASTA, headers `Species\|gene`) |
+| `ALLOW_SELF_GUIDES` | 0 | 1 = use same-species paralogs when fewer than 3 guides align |
+| `GUIDE_QC` | 1 | drop guides lacking the motif most guides carry; non-motif microexons need guides from >= 2 species |
+| `MODEL_QC` | 1 | length cap vs guides, start-Met extension, keep complete annotations |
+| `MOTIF_FREE_MICROEXON` | 0 | 1 = also scan for microexons by domain score only (`MOTIF_FREE_BITS`, 9) |
+| `ALT_INDEX` | `<sp>_alt.mmi` if present | minimap2 index of the alternative assembly |
+| `NONDM_RUNS` | none | RNA runs not from the reference genotype (used for junctions only) |
+| `RNA_JUDGEMENT`, `RNA_TARGETS`, `RNA_BAM_DIR` | none | inputs of the RNA layer (bundled in `ref/rna_layer/`) |
+
+Cutoffs: `MIN_GAIN` 8, `VYL_MIN_BITS` 3, `INTACT_IDENT` 0.70, `INTACT_COV` 0.90, `MIN_HMM_GAIN` 20, `MAX_INTRON`
+25000, `PRESENT_IDENT` 0.75, `MAX_LEN_RATIO` 1.4, `MIN_NEWGENE_FRAC` 0.7, `DUP_OVERLAP` 0.9, `MIN_GENE_READS` 5.
 
 ## Reference inputs (`ref/`)
 
-`query_proteins.faa` (guide set), `AP2.hmm` (Pfam PF00847), `annotation/` (gene coordinates and AP2/ERF gene lists
-per species), `rna/` (RNA junction and coverage tables), `curated/` (hand-curated calls used as a check).
+- `query_proteins.faa`: guide set. `AP2.hmm`: Pfam PF00847.
+- `annotation/<sp>/coords.tsv`: gene, seqid, start, end, strand.
+- `annotation/<sp>/genes.csv`: annotated AP2/ERF genes with transcript, length, domain count and class.
+- `annotation/restore_flags.csv`: structural flags of annotated genes (truncation, missing domain part, no start Met, ...).
+- `rna/`: RNA junction and coverage tables. `rna_layer/`: RNA verdicts, target regions and BAMs (how they were made:
+  `project/rna/`).
+- `curated/`: hand-curated calls used as a check.
+
 `scripts/00_build_query.py` and `scripts/00_coords_from_gff.py` rebuild the guide set and coordinates from the
 original annotation files.
 
-## Layout
+## Limits
 
-`scripts/` pipeline stages, `scripts/utils/` small helpers, `presets/` gene-family settings, `ref/` frozen inputs,
-`project/` study-specific genome unpacking.
+This version reproduces the study's six species. `genes.csv` and `restore_flags.csv` are fixed tables from an
+earlier step of the study, and species lists are written into `02_genome_ap2.py`, `06_summarize.py`, `07_rna_layer.py` and the
+stage-5 loop in `run_pipeline.sh`. A new species or gene family needs these inputs and code edits.
+
+## Other files
+
+`project/`: study-specific helpers, kept as a record. Genome unpacking from the split archives we received, the
+RNA-seq notebook and decision rules, the domain-class table (`08_domain_classes.py`) and the gene ID cross-reference
+(`09_id_crosswalk.py`, needs DM v6.1 and RefSeq BLAST databases). `scripts/utils/`: small helpers.
 
 ## License
 
-Code: MIT (`LICENSE`). Data tables in `ref/curated/` and `ref/rna/`: CC BY 4.0 (`LICENSE-DATA`).
+Code: MIT (`LICENSE`). Data tables in `ref/curated/`, `ref/rna/` and `ref/rna_layer/`: CC BY 4.0 (`LICENSE-DATA`).
 
 ## Citation
 

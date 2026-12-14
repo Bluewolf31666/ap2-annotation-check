@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gene ID cross-reference for the verified AP2/ERF set (annotation with every after-RNA annotation_error locus replaced by its model).
-usage: crosswalk.py <results dir> <query_proteins.faa> <model_fixes dir> <blast dir> <out dir>"""
+usage: 09_id_crosswalk.py <results dir> <query_proteins.faa> <model_fixes dir> <blast dir> <out dir>"""
 import sys, csv, subprocess, collections, os, glob
 from Bio import SeqIO
 res, qfa, fixdir, bdir, out = sys.argv[1:6]
