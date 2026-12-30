@@ -107,4 +107,6 @@ Code: MIT (`LICENSE`). Data tables in `ref/curated/`, `ref/rna/` and `ref/rna_la
 
 ## Citation
 
-Manuscript in preparation.
+Choi, H. H. Annotation errors masquerade as domain defects: gene-level verification of AP2/ERF classification in six Solanaceae genomes. *Research Square* (preprint), posted 20 December 2026. https://doi.org/10.21203/rs.3.rs-12112418/v1 (CC BY 4.0)
+
+Author ORCID: [0000-0003-4248-4587](https://orcid.org/0000-0003-4248-4587)
