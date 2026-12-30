@@ -220,10 +220,10 @@ a:hover { text-decoration: underline; }
 h1 { margin: 0; font-size: clamp(2.1rem, 4.8vw, 3.3rem); line-height: 1.05; letter-spacing: -.03em; color: var(--navy); font-weight: 800; overflow-wrap: anywhere; }
 .tagline { margin: 12px 0 0; font-size: clamp(1.08rem, 2.1vw, 1.35rem); font-weight: 700; color: var(--navy-2); letter-spacing: -.01em; }
 .lead { margin: 16px 0 0; color: var(--slate); font-size: 1.04rem; max-width: 38em; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: .95rem;
+  padding: 10px 15px; border-radius: 10px; font-weight: 700; font-size: .93rem;
   border: 1px solid transparent; text-decoration: none; transition: transform .12s ease, background .12s ease, border-color .12s ease;
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
@@ -336,12 +336,12 @@ p { margin: 0 0 1em; }
 
 /* Code */
 pre {
-  position: relative; margin: 0 0 12px; padding: 14px 16px; overflow-x: auto;
+  position: relative; margin: 0 0 12px; padding: 36px 16px 14px; overflow-x: auto;
   background: #0b1f36; color: #e2e8f0; border-radius: 10px;
   font-family: var(--mono); font-size: .84rem; line-height: 1.55;
   border: 1px solid #0a1a2e; max-width: 100%;
 }
-pre code { font-family: inherit; background: none; padding: 0; color: inherit; font-size: inherit; word-break: normal; }
+pre code { font-family: inherit; background: none; padding: 0; color: inherit; font-size: inherit; word-break: normal; display: block; }
 pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy-btn {
   position: absolute; top: 8px; right: 8px; border: 1px solid rgba(226, 232, 240, .28);
@@ -353,7 +353,7 @@ pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
 code { font-family: var(--mono); font-size: .86em; background: var(--bg-soft-2); color: var(--navy); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
 
 /* Stats */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 16px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 18px; min-width: 0; }
 .stat .num { display: block; font-size: 1.8rem; font-weight: 800; letter-spacing: -.02em; color: var(--navy); line-height: 1.15; }
 .stat .num em { font-style: normal; color: var(--teal-dark); }
@@ -381,6 +381,8 @@ table.species-tbl td.num { text-align: right; font-variant-numeric: tabular-nums
 /* Two-column summary cards */
 .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
 .summary-grid > * { min-width: 0; }
+.summary-grid .table-simple { min-width: 0; }
+.summary-grid .table-simple th, .summary-grid .table-simple td { padding: 8px 12px; }
 
 /* Reproduce */
 .repro-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; align-items: start; }
@@ -481,7 +483,7 @@ blockquote.cite p { margin: 0; }
 .cite-grid > * { min-width: 0; }
 .cite-card h3 { margin-bottom: 4px; font-size: .98rem; }
 .cite-card p.hint { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
-.cite-card pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-top: 42px; margin: 0; }
+.cite-card pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-top: 36px; margin: 0; }
 .author-card { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; margin-top: 20px; }
 .author-card > * { min-width: 0; }
 .author-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: .93rem; color: var(--slate); }
@@ -503,6 +505,7 @@ blockquote.cite p { margin: 0; }
   .grid-3 { grid-template-columns: 1fr; }
   .repro-grid, .summary-grid, .author-card, .cite-grid { grid-template-columns: 1fr; }
   .detail { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 20px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .file-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
@@ -522,8 +525,11 @@ blockquote.cite p { margin: 0; }
   .tab { flex: 1 1 auto; justify-content: center; padding: 9px 10px; font-size: .84rem; }
   .toolbar-top .btn-sm { flex: 1 1 auto; justify-content: center; }
   .detail { grid-template-columns: 1fr; padding: 12px 14px 14px 16px; }
-  .stat .num { font-size: 1.55rem; }
-  pre { font-size: .78rem; padding: 12px 12px; }
+  .stats { gap: 10px; }
+  .stat { padding: 14px 13px; }
+  .stat .num { font-size: 1.4rem; }
+  .stat .label { font-size: .8rem; }
+  pre { font-size: .78rem; padding: 34px 12px 12px; }
   .file-list > div { flex-wrap: wrap; gap: 2px 8px; }
   .file-list code { white-space: normal; overflow-wrap: anywhere; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
@@ -583,7 +589,7 @@ blockquote.cite p { margin: 0; }
 
         <div class="actions">
           <a class="btn btn-primary" href="https://doi.org/10.21203/rs.3.rs-12112418/v1" rel="noopener">Preprint ↗</a>
-          <a class="btn btn-secondary" href="https://github.com/Bluewolf31666/ap2-annotation-check" rel="noopener">GitHub repository ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/Bluewolf31666/ap2-annotation-check" rel="noopener">GitHub repo ↗</a>
           <a class="btn btn-secondary" href="#results">Data &amp; results</a>
           <a class="btn btn-secondary" href="#reproduce">Reproduce</a>
         </div>
@@ -1063,10 +1069,10 @@ blockquote.cite p { margin: 0; }
         <div class="panel">
           <h3>Install &amp; run</h3>
           <p><code>setup_env.sh</code> uses micromamba, mamba or conda if one is installed, and otherwise downloads micromamba into <code>bin/</code>. Tested on Linux with the versions pinned in <code>environment.yml</code>.</p>
-          <pre><code>bash setup_env.sh            # creates the 'ap2check' environment from environment.yml
+          <pre class="wrap"><code>bash setup_env.sh            # creates the 'ap2check' environment from environment.yml
 micromamba activate ap2check # or: conda activate ap2check</code></pre>
           <p style="margin-top:12px">Reproduce the published results with the settings of the published run (<code>presets/paper.env</code>):</p>
-          <pre><code>CONFIG=presets/paper.env bash run_pipeline.sh &lt;genomes_dir&gt; &lt;work_dir&gt; &lt;out_dir&gt;</code></pre>
+          <pre class="wrap"><code>CONFIG=presets/paper.env bash run_pipeline.sh &lt;genomes_dir&gt; &lt;work_dir&gt; &lt;out_dir&gt;</code></pre>
           <p><code>genomes_dir</code> must contain <code>Sp.fa Sl.fa St.fa Sm.fa Ca.fa Na.fa</code> (sources and MD5 in <code>genomes.tsv</code>). For the pepper alternative-assembly check, add <code>Ca_alt.fa</code> (UCD10Xv1.1) and optionally a minimap2 index <code>Ca_alt.mmi</code>. Stage 1–2 outputs in <code>work_dir</code> are reused when present. Species can be given as extra arguments to run a subset.</p>
         </div>
         <div class="panel">
@@ -1080,7 +1086,7 @@ micromamba activate ap2check # or: conda activate ap2check</code></pre>
             <li>with the RNA layer: <code>calls_after_RNA.tsv</code></li>
           </ul>
           <p style="margin-top:12px"><code>presets/paper.env</code> (settings of the published run, sourced after the gene-family preset):</p>
-          <pre><code>export NONDM_RUNS=St__SRR35978973,St__SRR35978975   # potato runs not from the reference genotype (DM): junction counts only
+          <pre class="wrap"><code>export NONDM_RUNS=St__SRR35978973,St__SRR35978975   # potato runs not from the reference genotype (DM): junction counts only
 export RNA_JUDGEMENT=$P/ref/rna_layer/rna_judgement.tsv
 export RNA_TARGETS=$P/ref/rna_layer/targets_all.fa
 export RNA_BAM_DIR=$P/ref/rna_layer</code></pre>
