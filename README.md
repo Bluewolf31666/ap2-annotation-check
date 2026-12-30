@@ -90,6 +90,21 @@ Cutoffs: `MIN_GAIN` 8, `VYL_MIN_BITS` 3, `INTACT_IDENT` 0.70, `INTACT_COV` 0.90,
 `scripts/00_build_query.py` and `scripts/00_coords_from_gff.py` rebuild the guide set and coordinates from the
 original annotation files.
 
+## Data S1 (`ref/DataS1/`)
+
+Final models and tables for the 89 candidate loci that were not called consistent before the RNA layer:
+
+- `DataS1_models.faa`, `DataS1_models.gff3`: final protein models and GFF3 coordinates for the 89 loci —
+  63 `annotation_error`, 13 `undetermined`, 11 `real_degeneration`, 2 `consistent` (after RNA). These are the
+  final models for all 89 loci, not 89 "corrected" models.
+- `DataS1_RNA_and_manual_model_fixes.faa`: 4 sequences (RNA-junction and manual model corrections). For the 4 loci
+  in this file (`Ca_L055`, `St_L056`, `St_L070`, `St_L068`), this file supersedes the corresponding entries in
+  `DataS1_models.faa`.
+- `Table3_annotation_errors_AP2.tsv`: the 49 AP2-type `annotation_error` loci listed in Table 3.
+- `calls_after_RNA.tsv`: calls for all 383 candidate loci before (`call`) and after (`call_after_RNA`) the RNA
+  layer, with `rna_verdict`, `rna_detail` and `error_type` (after RNA: 63 `annotation_error`, 13 `undetermined`,
+  11 `real_degeneration`, 296 `consistent`).
+
 ## Limits
 
 This version reproduces the study's six species. `genes.csv` and `restore_flags.csv` are fixed tables from an
@@ -104,7 +119,7 @@ RNA-seq notebook and decision rules, the domain-class table (`08_domain_classes.
 
 ## License
 
-Code: MIT (`LICENSE`). Data tables in `ref/curated/`, `ref/rna/` and `ref/rna_layer/`: CC BY 4.0 (`LICENSE-DATA`).
+Code: MIT (`LICENSE`). Data tables and Data S1 files in `ref/curated/`, `ref/rna/`, `ref/rna_layer/` and `ref/DataS1/`: CC BY 4.0 (`LICENSE-DATA`).
 
 ## Citation
 

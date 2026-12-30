@@ -1,0 +1,50 @@
+name	species	locus	annotated_genes	error_type	coordinates	len_annotation	len_corrected	domains_annotation	domains_corrected	vyl	rna_verdict	rna_detail	rna_reads
+SpeTOE2Lb	Sp	Sp_L043	LOC107029486	extra_sequence(intron_retention?);missing_exon	NC_028645.1:886591-889286(+)	454	457	2	2		RNA_inconclusive	introns 2/9 reads=[1, 1, 1, 3, 1, 1, 3, 1, 0] alt_junctions=2	2/9 introns, 29 reads
+SpeTOE2L-x	Sp	Sp_L044	LOC107029492	extra_sequence(intron_retention?);missing_exon	NC_028645.1:904519-907214(+)	454	457	2	2		RNA_inconclusive	introns 2/9 reads=[1, 1, 1, 3, 1, 1, 3, 1, 0] alt_junctions=2	2/9 introns, 29 reads
+SpeWRI3Lb	Sp	Sp_L056	(unannotated)	missing_gene	NC_028642.1:49303615-49305365(-)		405		2		RNA_inconclusive	99 reads, introns 0/6	0/6 introns, 99 reads
+SlWRI3Ld	Sl	Sl_L001	Solyc08g076380.3	missing_VYL_microexon(intron fragment in annotation)	CM001071.4:58467949-58469902(-)	435	390	2	2	VYL added	RNA_no_expression	0 reads; keep genome-based call	0/6 introns, 0 reads
+SlAP2S	Sl	Sl_L005	Solyc02g030200.1 + Solyc02g030210.4	split_model	CM001065.4:23888707-23902492(+)	0;350	425	None;1	1		confirmed (RNA rounds 1-2)		join 57 genome-unique reads; VYL junctions 30/31 reads
+SlPLT3L	Sl	Sl_L010	Solyc05g051380.4	missing_VYL_microexon	CM001068.4:61062928-61067139(+)	501	504	2	2	VYL added	confirmed_annotation_error	include=17/21 skip=0 shifted_skip=0	8/8 introns, 330 reads
+SlWRI3Lc	Sl	Sl_L023	Solyc06g068570.4	3'_truncation;5'_truncation	CM001069.4:40135046-40139872(+)	184	315	1	2		confirmed_annotation_error	introns 6/7 reads=[7, 2, 3, 1, 5, 7, 5] alt_junctions=0	6/7 introns, 30 reads
+SlPLT5	Sl	Sl_L051	Solyc07g018290.4	missing_VYL_microexon	CM001070.4:10110636-10114825(-)	468	471	2	2	VYL added	confirmed_annotation_error	include=8/7 skip=0 shifted_skip=0	8/8 introns, 106 reads
+SlAIL1	Sl	Sl_L052	Solyc03g123430.4	missing_VYL_microexon;missing_exon	CM001066.4:64738990-64742856(-)	353	556	1	2	VYL added	confirmed (RNA rounds 1-2)		RNA added 2 exons + VYL (556 aa)
+SlWRI3Le	Sl	Sl_L053	Solyc12g010490.3	missing_VYL_microexon	CM001075.4:3541030-3544564(+)	364	367	2	2	VYL added	RNA_no_expression	0 reads; keep genome-based call	0/7 introns, 0 reads
+SlPLT1/2	Sl	Sl_L061	Solyc11g061750.2	missing_VYL_microexon	CM001074.4:46332684-46336332(+)	548	551	2	2	VYL added	confirmed_annotation_error	include=8/7 skip=0 shifted_skip=0	8/8 introns, 172 reads
+SlTOE2Lb	Sl	Sl_L062	Solyc09g007260.4	extra_sequence(intron_retention?);missing_exon	CM001072.4:875864-878571(+)	455	458	2	2		confirmed_annotation_error	introns 8/9 reads=[11, 9, 8, 7, 2, 0, 11, 23, 14] alt_junctions=8	8/9 introns, 160 reads
+SlAP2d	Sl	Sl_L070	Solyc11g072600.3	missing_exon	CM001074.4:53837622-53840505(-)	481	496	2	2		confirmed_annotation_error	introns 8/9 reads=[199, 119, 0, 27, 37, 181, 125, 92, 103] alt_junctions=176	8/9 introns, 1790 reads
+StWRI3Le	St	St_L004	PGSC0003DMG400037316	missing_exon	12:1896595-1900579(-)	294	365	2	2		RNA_no_expression	0 reads; keep genome-based call	0/7 introns, 0 reads
+StWRI3Lc	St	St_L010	PGSC0003DMG400028913	5'_truncation	6:50242879-50246644(+)	192	311	1	2		confirmed (RNA rounds 1-2)		7/7 introns incl. VYL (SDM3 run)
+StAP2e	St	St_L014	PGSC0003DMG400006604	5'_truncation	6:56089394-56093049(-)	256	475	1	2		confirmed (RNA rounds 1-2)		8/9 introns (one intron 4 bp different, 32 reads)
+StAIL1	St	St_L022	PGSC0003DMG401009171 + PGSC0003DMG402009171	split_model	3:61523367-61527564(-)	214;0	555	1;None	2		confirmed (RNA rounds 1-2)		8/8 introns (RNA-corrected model; SDM3 run)
+StANTL	St	St_L025	PGSC0003DMG401021429 + PGSC0003DMG402021429	split_model	2:42483091-42486319(-)	286;361	642	1;1	2		confirmed (RNA rounds 1-2)		8/8 introns incl. VYL
+StPLT1/2	St	St_L044	PGSC0003DMG400013587	missing_VYL_microexon	11:34012292-34016037(+)	551	554	2	2	VYL added	confirmed_annotation_error	include=6/8 skip=0 shifted_skip=0	6/8 introns, 89 reads
+StPLT5	St	St_L047	PGSC0003DMG401013782 + PGSC0003DMG402013782	split_model	7:12413802-12418326(-)	324;0	460	2;None	2		confirmed (RNA rounds 1-2)		8/8 introns incl. VYL
+StWRI3La	St	St_L052	PGSC0003DMG400014157	5'_truncation	3:57370572-57374805(+)	230	364	1	2		confirmed (RNA rounds 1-2)		6/6 introns incl. VYL
+StPLT3L	St	St_L056	PGSC0003DMG400014598	5'_truncation;extra_sequence(intron_retention?);missing_exon;repeated-domain ORF (2 AP2/ERF domains in model, 3 in annotation)	5:46041550-46046428(+)	522	507	3	2		confirmed_annotation_error	introns 8/9 reads=[10, 0, 20, 22, 31, 27, 25, 26, 31] alt_junctions=10	8/9 introns, 379 reads
+StWRI1	St	St_L058	PGSC0003DMG400027502	missing_VYL_microexon	1:74608384-74612339(-)	434	437	2	2	VYL added	confirmed_annotation_error	include=3/3 skip=0 shifted_skip=0	6/6 introns, 268 reads
+StPLT3	St	St_L064	PGSC0003DMG400016196 + PGSC0003DMG400016197	split_model	11:2203013-2208568(-)	261;289	541	2;1	2		confirmed (RNA rounds 1-2)		8/8 introns incl. VYL
+StBBM	St	St_L066	PGSC0003DMG400016252	missing_VYL_microexon	11:3323492-3327961(-)	512	673	2	2	VYL added	confirmed_annotation_error	include=8/9 skip=0 shifted_skip=0	7/8 introns, 149 reads
+StAP2S	St	St_L072	(unannotated)	missing_gene	2:14350685-14358798(+)		425		1		confirmed (RNA rounds 1-2)		8/8 introns incl. VYL
+SmBBM	Sm	Sm_L019	Smechr1100315	missing_VYL_microexon	E11:3540163-3544711(-)	661	664	2	2	VYL added	confirmed_annotation_error	include=93/92 skip=0 shifted_skip=0	8/8 introns, 1066 reads
+SmAP2b	Sm	Sm_L022	Smechr0200934	extra_sequence(intron_retention?)	E02:52138388-52141033(-)	524	472	2	2		confirmed_annotation_error	introns 9/9 reads=[140, 27, 120, 122, 104, 122, 85, 76, 85] alt_junctions=113	9/9 introns, 1527 reads
+SmWRI1	Sm	Sm_L028	Smechr0101241	missing_VYL_microexon	E01:11874501-11880008(+)	441	444	2	2	VYL added	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	0/6 introns, 9 reads
+SmPLT3	Sm	Sm_L029	Smechr1100195	missing_VYL_microexon(intron fragment in annotation)	E11:2231073-2236452(-)	545	533	2	2	VYL added	confirmed_annotation_error	include=96/80 skip=0 shifted_skip=0	8/8 introns, 1342 reads
+SmPLT1/2	Sm	Sm_L047	Smechr1201137	missing_VYL_microexon	E12:56063020-56068417(+)	541	543	2	2	VYL added	confirmed_annotation_error	include=14/14 skip=0 shifted_skip=0	8/8 introns, 642 reads
+SmAP2S	Sm	Sm_L048	Smechr0200356	missing_VYL_microexon	E02:32818603-32825532(-)	411	414	1	1	VYL added	confirmed_annotation_error	include=20/23 skip=0 shifted_skip=0	8/8 introns, 362 reads
+CaAP2c	Ca	Ca_L022	T459_05475	extra_sequence(intron_retention?);missing_exon;needs assumed assembly-gap length (gap138678800-138678806:+1); alt-assembly: gap filled from independent assembly gives an intact model	2:138678372-138680951(+)	512	537	2	2		confirmed_annotation_error	introns 8/9 reads=[141, 193, 223, 312, 121, 110, 107, 48, 0] alt_junctions=50	8/9 introns, 1550 reads
+CaAP2S	Ca	Ca_L023	T459_04443 + T459_04444	split_model	2:65823944-65842774(-)	353;0	425	1;None	1		confirmed (RNA rounds 1-2)		8/8 introns; join 115 genome-unique reads
+CaANTL	Ca	Ca_L024	T459_06567	missing_VYL_microexon	2:159584724-159587943(-)	640	644	2	2	VYL added	confirmed_annotation_error	include=10/9 skip=0 shifted_skip=0	6/8 introns, 253 reads
+CaAIL1	Ca	Ca_L027	T459_08101	missing_exon;needs assumed assembly-gap length (gap27148787-27148801:+2); alt-assembly: gap filled from independent assembly gives an intact model	3:27148028-27152248(+)	507	571	2	2		confirmed_annotation_error	introns 7/8 reads=[0, 19, 17, 27, 24, 14, 10, 5] alt_junctions=8	7/8 introns, 69 reads
+CaWRI3La	Ca	Ca_L028	T459_10618	missing_VYL_microexon	3:275411586-275415791(+)	359	362	2	2	VYL added	confirmed_annotation_error	include=2/2 skip=0 shifted_skip=0	5/7 introns, 49 reads
+CaPLT3L	Ca	Ca_L036	T459_14917	missing_VYL_microexon	5:197501123-197507124(+)	945	516	2	2	VYL added	confirmed_annotation_error	include=8/10 skip=0 shifted_skip=0	7/8 introns, 92 reads
+CaANT	Ca	Ca_L046	T459_16229	missing_VYL_microexon(intron fragment in annotation)	6:37666516-37669711(+)	655	648	2	2	VYL added	confirmed_annotation_error	include=97/92 skip=0 shifted_skip=0	8/8 introns, 1038 reads
+CaWRI1	Ca	Ca_L050	T459_22132	missing_VYL_microexon	8:138168887-138175035(-)	442	445	2	2	VYL added	confirmed_annotation_error	include=11/9 skip=0 shifted_skip=0	6/6 introns, 155 reads
+CaWRI3Le	Ca	Ca_L054	T459_24492	missing_VYL_microexon(intron fragment in annotation)	9:269505444-269508438(-)	380	374	2	2	VYL added	RNA_no_expression	0 reads; keep genome-based call	0/7 introns, 0 reads
+CaPLT1/2	Ca	Ca_L062	T459_28058	missing_VYL_microexon	11:193442145-193445572(-)	541	543	2	2	VYL added	confirmed_annotation_error	include=3/2 skip=0 shifted_skip=0	6/8 introns, 87 reads
+CaBBM	Ca	Ca_L067	T459_29478	missing_VYL_microexon	12:13038277-13043079(-)	494	637	2	2	VYL added	confirmed_annotation_error	include=19/20 skip=0 shifted_skip=0	7/9 introns, 205 reads
+CaPLT3	Ca	Ca_L069	T459_29304	missing_VYL_microexon	12:6546249-6553160(-)	525	528	2	2	VYL added	confirmed_annotation_error	include=13/11 skip=0 shifted_skip=0	8/8 introns, 222 reads
+NaPLT1/2-2	Na	Na_L007	A4A49_61014	missing_VYL_microexon	scaffold00382:124464-128347(+)	515	518	2	2	VYL added	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	0/8 introns, 13 reads
+NaWRI3Le	Na	Na_L042	A4A49_05297	missing_VYL_microexon	6:240392-243893(-)	302	379	2	2	VYL added	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	0/7 introns, 41 reads
+NaPLT3	Na	Na_L051	A4A49_19840	missing_VYL_microexon(intron fragment in annotation)	9:46416156-46421503(-)	539	529	2	2	VYL added	confirmed_annotation_error	include=18/22 skip=0 shifted_skip=0	8/8 introns, 1936 reads
+A4A49_28555 + 58558	Na	Na_L055	A4A49_58558 + A4A49_28555	split_model	12:8916081-8937296(-)	229;214	338	1;1	2		RNA_inconclusive (separate-transcript test needs >= 5 reads on each gene)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1 | primary reads per gene A4A49_58558:142,A4A49_28555:0	0/1 introns, 298 reads
+NaWRI1	Na	Na_L060	(unannotated)	missing_gene	scaffold04184:27483-32203(+)		441		2		confirmed (RNA rounds 1-2)		3/5 introns; IYL junctions 1 read each

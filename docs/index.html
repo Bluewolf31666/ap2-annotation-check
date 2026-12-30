@@ -777,7 +777,7 @@ blockquote.cite p { margin: 0; }
       <div class="section-head">
         <p class="kicker">Data in this repository</p>
         <h2>Verified summary &amp; species breakdown</h2>
-        <p>Every number below is counted directly from the files in this repository at v1.0.0. The pipeline outputs (<code>all_calls.tsv</code>, <code>SUMMARY.md</code>, …) are produced by a run and are not stored here; the repository holds the reference inputs, the RNA verdicts and the hand-curated check set.</p>
+        <p>Every number below is counted directly from the files in this repository. The pipeline outputs (<code>all_calls.tsv</code>, <code>SUMMARY.md</code>, …) are produced by a run and are not stored here, except the 383-locus calls table <a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/DataS1/calls_after_RNA.tsv" rel="noopener"><code>calls_after_RNA.tsv</code></a>; the repository holds the reference inputs, the RNA verdicts, the hand-curated check set and Data S1 (<code>ref/DataS1/</code>).</p>
       </div>
 
       <div class="stats">
@@ -821,7 +821,20 @@ blockquote.cite p { margin: 0; }
             </tbody>
           </table>
         </div>
-        <p class="table-note">As reported in the preprint for all 383 candidate loci (pipeline output, not stored in this repository). The RNA-layer table below lists 26 <code>confirmed_annotation_error</code> targets in the six species; the preprint's 33/54 (33 confirmed of 54 tested) also includes 4 rice loci and 4 other confirmation types, so the two counts do not contradict each other.</p>
+        <p class="table-note">As reported in the preprint for all 383 candidate loci; the full table is <a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/DataS1/calls_after_RNA.tsv" rel="noopener"><code>ref/DataS1/calls_after_RNA.tsv</code></a> (<code>call_after_RNA</code>: 63 <code>annotation_error</code>, 13 <code>undetermined</code>, 11 <code>real_degeneration</code>, 296 <code>consistent</code>). The RNA-layer table below lists 26 <code>confirmed_annotation_error</code> targets in the six species; the preprint's 33/54 (33 confirmed of 54 tested) also includes 4 rice loci and 4 other confirmation types, so the two counts do not contradict each other.</p>
+      </div>
+
+      <div class="card" id="data-s1" style="margin-top:24px">
+        <h3>Data S1 — final models for 89 loci (after RNA)</h3>
+        <p><code>ref/DataS1/DataS1_models.faa</code> and <code>ref/DataS1/DataS1_models.gff3</code> hold the final protein models and GFF3 coordinates for the 89 candidate loci that were not called consistent before the RNA layer: 63 <code>annotation_error</code>, 13 <code>undetermined</code>, 11 <code>real_degeneration</code>, 2 <code>consistent</code>. These are the final models for all 89 loci, not 89 &ldquo;corrected&rdquo; models. For the 4 loci in <code>DataS1_RNA_and_manual_model_fixes.faa</code> (<code>Ca_L055</code>, <code>St_L056</code>, <code>St_L070</code>, <code>St_L068</code>), that file supersedes the corresponding entries in <code>DataS1_models.faa</code>. <code>Table3_annotation_errors_AP2.tsv</code> lists the Table 3 entries (49 AP2-type loci), and <code>calls_after_RNA.tsv</code> gives the calls for all 383 candidate loci.</p>
+        <div class="file-list" style="margin-top:10px">
+          <div><code>DataS1_models.faa</code><span>89 final models <a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/DataS1/DataS1_models.faa" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/Bluewolf31666/ap2-annotation-check/main/ref/DataS1/DataS1_models.faa" rel="noopener">raw ↗</a></span></div>
+          <div><code>DataS1_models.gff3</code><span>GFF3 coordinates for the 89 loci <a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/DataS1/DataS1_models.gff3" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/Bluewolf31666/ap2-annotation-check/main/ref/DataS1/DataS1_models.gff3" rel="noopener">raw ↗</a></span></div>
+          <div><code>DataS1_RNA_and_manual_model_fixes.faa</code><span>4 fixes that supersede <code>DataS1_models.faa</code> <a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/DataS1/DataS1_RNA_and_manual_model_fixes.faa" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/Bluewolf31666/ap2-annotation-check/main/ref/DataS1/DataS1_RNA_and_manual_model_fixes.faa" rel="noopener">raw ↗</a></span></div>
+          <div><code>Table3_annotation_errors_AP2.tsv</code><span>Table 3 entries (49 loci) <a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/DataS1/Table3_annotation_errors_AP2.tsv" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/Bluewolf31666/ap2-annotation-check/main/ref/DataS1/Table3_annotation_errors_AP2.tsv" rel="noopener">raw ↗</a></span></div>
+          <div><code>calls_after_RNA.tsv</code><span>all 383 loci, before and after RNA <a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/DataS1/calls_after_RNA.tsv" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/Bluewolf31666/ap2-annotation-check/main/ref/DataS1/calls_after_RNA.tsv" rel="noopener">raw ↗</a></span></div>
+        </div>
+        <p class="table-note">Folder on GitHub: <a href="https://github.com/Bluewolf31666/ap2-annotation-check/tree/main/ref/DataS1" rel="noopener"><code>ref/DataS1/</code> ↗</a></p>
       </div>
 
       <h3 style="margin-top:34px">Six Solanaceae genomes</h3>
@@ -1171,8 +1184,9 @@ export RNA_BAM_DIR=$P/ref/rna_layer</code></pre>
         <div><code>ref/rna/</code><span>RNA junction (<code>junctions_hybrid_clean.tsv</code>, 322 rows) and coverage (<code>coverage_wholegenome.tsv</code>, 78 rows, 28 runs) tables; <code>targets_Ca/Na/Sl/Sp/St.fa</code></span></div>
         <div><code>ref/rna_layer/</code><span>RNA verdicts (<code>rna_judgement.tsv</code>, 89 targets), target regions (<code>targets_all.fa</code>) and 18 indexed BAMs (3 runs per species)</span></div>
         <div><code>ref/curated/</code><span>hand-curated calls used as a check: <code>expected_calls.tsv</code> (19 calls), <code>restored_genome_curated18.faa</code> (18 proteins)</span></div>
+        <div><code>ref/DataS1/</code><span>Data S1: final models for 89 loci (<code>DataS1_models.faa</code>, <code>DataS1_models.gff3</code>), 4 superseding RNA/manual fixes (<code>DataS1_RNA_and_manual_model_fixes.faa</code>), Table 3 (<code>Table3_annotation_errors_AP2.tsv</code>) and all 383 locus calls (<code>calls_after_RNA.tsv</code>) — <a href="https://github.com/Bluewolf31666/ap2-annotation-check/tree/main/ref/DataS1" rel="noopener">browse ↗</a></span></div>
         <div><code>project/</code><span>study-specific helpers kept as a record: <code>prepare_genomes_from_uploads.sh</code>, <code>rna/</code> (notebook, decision rules, <code>judge_rna.py</code>, targets metadata), <code>08_domain_classes.py</code>, <code>09_id_crosswalk.py</code>, <code>make_vyl_omission_table.py</code></span></div>
-        <div><code>LICENSE</code>, <code>LICENSE-DATA</code><span>MIT for code; CC BY 4.0 for the data tables in <code>ref/curated/</code>, <code>ref/rna/</code> and <code>ref/rna_layer/</code></span></div>
+        <div><code>LICENSE</code>, <code>LICENSE-DATA</code><span>MIT for code; CC BY 4.0 for the data tables and Data S1 files in <code>ref/curated/</code>, <code>ref/rna/</code>, <code>ref/rna_layer/</code> and <code>ref/DataS1/</code></span></div>
       </div>
 
       <div class="notice" role="note" aria-label="Limits" style="margin-top:22px">
@@ -1248,7 +1262,7 @@ Choi, H. H. (2026). ap2-annotation-check (v1.0.0) [Computer software]. Zenodo. h
           <h3>License</h3>
           <ul class="lic-list">
             <li><strong>Code — MIT</strong> (<a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/LICENSE" rel="noopener"><code>LICENSE</code></a>, Copyright (c) 2026 Bluewolf31666).</li>
-            <li><strong>Data tables — CC BY 4.0</strong> for the tables in <code>ref/curated/</code>, <code>ref/rna/</code> and <code>ref/rna_layer/</code> (<a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/LICENSE-DATA" rel="noopener"><code>LICENSE-DATA</code></a>).</li>
+            <li><strong>Data tables — CC BY 4.0</strong> for the tables and Data S1 files in <code>ref/curated/</code>, <code>ref/rna/</code>, <code>ref/rna_layer/</code> and <code>ref/DataS1/</code> (<a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/LICENSE-DATA" rel="noopener"><code>LICENSE-DATA</code></a>).</li>
             <li><strong>Source-derived files</strong> — <code>ref/annotation/</code> and <code>ref/query_proteins.faa</code> are derived from public genome annotations (see <code>genomes.tsv</code>) and remain subject to the terms of their sources.</li>
             <li><strong><code>ref/AP2.hmm</code></strong> — the Pfam PF00847 model (CC0).</li>
             <li><strong>Preprint</strong> — CC BY 4.0 (Research Square).</li>

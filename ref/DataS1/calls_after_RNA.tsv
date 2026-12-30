@@ -1,0 +1,384 @@
+species	locus_id	annotated_genes	call	call_after_RNA	rna_verdict	rna_detail	error_type
+Sp	Sp_L001	LOC107001635	consistent	consistent			
+Sp	Sp_L002	LOC107001895	consistent	consistent			
+Sp	Sp_L003	LOC107002167	consistent	consistent			
+Sp	Sp_L004	LOC107004194	consistent	consistent			
+Sp	Sp_L005	LOC107004979	consistent	consistent			
+Sp	Sp_L006	LOC107005061	consistent	consistent			
+Sp	Sp_L007	LOC107005404	consistent	consistent			
+Sp	Sp_L008	LOC107006686	consistent	consistent			
+Sp	Sp_L009	LOC107008779	consistent	consistent			
+Sp	Sp_L010	LOC107008880	consistent	consistent			
+Sp	Sp_L011	LOC107008903	consistent	consistent			
+Sp	Sp_L012	LOC107009129	consistent	consistent			
+Sp	Sp_L013	LOC107009453	consistent	consistent			
+Sp	Sp_L014	LOC107010017	consistent	consistent			
+Sp	Sp_L015	LOC107010420	consistent	consistent			
+Sp	Sp_L016	LOC107011187	consistent	consistent			
+Sp	Sp_L017	LOC107012420	consistent	consistent			
+Sp	Sp_L018	LOC107012718	consistent	consistent			
+Sp	Sp_L019	LOC107012745	consistent	consistent			
+Sp	Sp_L020	LOC107012946	consistent	consistent			
+Sp	Sp_L021	LOC107013528	consistent	consistent			
+Sp	Sp_L022	LOC107013619	consistent	consistent			
+Sp	Sp_L023	LOC107013689	consistent	consistent			
+Sp	Sp_L024	LOC107013784	consistent	consistent			
+Sp	Sp_L025	LOC107013911	consistent	consistent			
+Sp	Sp_L026	LOC107015415	consistent	consistent			
+Sp	Sp_L027	LOC107017422	consistent	consistent			
+Sp	Sp_L028	LOC107017425	consistent	consistent			
+Sp	Sp_L029	LOC107017432	consistent	consistent			
+Sp	Sp_L030	LOC107018233	consistent	consistent			
+Sp	Sp_L031	LOC107018402	consistent	consistent			
+Sp	Sp_L032	LOC107018880	consistent	consistent			
+Sp	Sp_L033	LOC107019106	consistent	consistent			
+Sp	Sp_L034	LOC107019150	consistent	consistent			
+Sp	Sp_L035	LOC107019207	undetermined	undetermined	RNA_inconclusive (separate-transcript test needs >= 5 reads on each gene)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1 | primary reads per gene LOC107019106:71,LOC107019207:0	split_model? (merge supported by 1 guide species)
+Sp	Sp_L036	LOC107021744	consistent	consistent			
+Sp	Sp_L037	LOC107023629	consistent	consistent			
+Sp	Sp_L038	LOC107024392	consistent	consistent			
+Sp	Sp_L039	LOC107025083	consistent	consistent			
+Sp	Sp_L040	LOC107026010	consistent	consistent			
+Sp	Sp_L041	LOC107027103	consistent	consistent			
+Sp	Sp_L042	LOC107027406	consistent	consistent			
+Sp	Sp_L043	LOC107029486	annotation_error	annotation_error	RNA_inconclusive	introns 2/9 reads=[1, 1, 1, 3, 1, 1, 3, 1, 0] alt_junctions=2	extra_sequence(intron_retention?);missing_exon
+Sp	Sp_L044	LOC107029492	annotation_error	annotation_error	RNA_inconclusive	introns 2/9 reads=[1, 1, 1, 3, 1, 1, 3, 1, 0] alt_junctions=2	extra_sequence(intron_retention?);missing_exon
+Sp	Sp_L045	LOC107031631	consistent	consistent			
+Sp	Sp_L046	LOC107032366	consistent	consistent			
+Sp	Sp_L047	LOC107004991	consistent	consistent			
+Sp	Sp_L048	LOC107006954	consistent	consistent			
+Sp	Sp_L049	LOC107008020	consistent	consistent			
+Sp	Sp_L050	LOC107016376	consistent	consistent			
+Sp	Sp_L051	LOC107027842	consistent	consistent			
+Sp	Sp_L052	LOC114078472	consistent	consistent			
+Sp	Sp_L053		undetermined	undetermined	RNA_no_expression	2 reads; keep genome-based call	domain fragment (no domain or < 70% of guide length)
+Sp	Sp_L054		annotation_error	annotation_error	confirmed_expressed_unannotated_gene	101 reads, introns 0/0	missing_gene
+Sp	Sp_L055		undetermined	undetermined	confirmed_expressed_unannotated_gene	20 reads, introns 0/0	missing_gene;repeated-domain ORF (3 AP2/ERF domains in model,  in annotation)
+Sp	Sp_L056		annotation_error	annotation_error	RNA_inconclusive	99 reads, introns 0/6	missing_gene
+Sp	Sp_L057		real_degeneration	real_degeneration	review: alternative splicing may bypass defect	99 reads, introns 0/5, alternative junctions 3	19 in-frame stop; 1 frameshift; CDS not multiple of 3
+Sp	Sp_L058		annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_gene
+Sp	Sp_L059		annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_gene
+Sl	Sl_L001	Solyc08g076380.3	annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_VYL_microexon(intron fragment in annotation)
+Sl	Sl_L002	Solyc01g108240.3	consistent	consistent			
+Sl	Sl_L003	Solyc01g065980.4	consistent	consistent			
+Sl	Sl_L004	Solyc01g090560.4	consistent	consistent			
+Sl	Sl_L005	Solyc02g030210.4	annotation_error	annotation_error			split_model
+Sl	Sl_L006	Solyc08g080290.4	consistent	consistent			
+Sl	Sl_L007	Solyc01g008890.4	consistent	consistent			
+Sl	Sl_L008	Solyc12g044390.3	consistent	consistent			
+Sl	Sl_L009	Solyc08g078410.2	consistent	consistent			
+Sl	Sl_L010	Solyc05g051380.4	annotation_error	annotation_error	confirmed_annotation_error	include=17/21 skip=0 shifted_skip=0	missing_VYL_microexon
+Sl	Sl_L011	Solyc08g007820.1	consistent	consistent			
+Sl	Sl_L012	Solyc02g090790.1	consistent	consistent			
+Sl	Sl_L013	Solyc01g090310.3	undetermined	undetermined	RNA_inconclusive (separate-transcript test needs >= 5 reads on each gene)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1 | primary reads per gene Solyc01g090310.3:2,Solyc01g090345.1:7	split_model? (merge supported by 1 guide species)
+Sl	Sl_L014	Solyc12g038450.1	consistent	consistent			
+Sl	Sl_L015	Solyc01g096860.3	consistent	consistent			
+Sl	Sl_L016	Solyc10g076380.2	consistent	consistent			
+Sl	Sl_L017	Solyc06g066390.3	consistent	consistent			
+Sl	Sl_L018	Solyc02g067020.1	consistent	consistent			
+Sl	Sl_L019	Solyc02g064960.3	consistent	consistent			
+Sl	Sl_L020	Solyc10g084340.2	consistent	consistent			
+Sl	Sl_L021	Solyc02g090800.1	consistent	consistent			
+Sl	Sl_L022	Solyc10g080310.3	consistent	consistent			
+Sl	Sl_L023	Solyc06g068570.4	annotation_error	annotation_error	confirmed_annotation_error	introns 6/7 reads=[7, 2, 3, 1, 5, 7, 5] alt_junctions=0	3'_truncation;5'_truncation
+Sl	Sl_L024	Solyc03g093610.1	consistent	consistent			
+Sl	Sl_L025	Solyc01g005630.3	consistent	consistent			
+Sl	Sl_L026	Solyc08g081650.3	consistent	consistent			
+Sl	Sl_L027	Solyc04g049800.3	consistent	consistent			
+Sl	Sl_L028	Solyc08g007835.1	consistent	consistent			
+Sl	Sl_L029	Solyc11g008560.2	consistent	consistent			
+Sl	Sl_L030	Solyc03g114440.1	consistent	consistent			
+Sl	Sl_L031	Solyc02g092050.3	consistent	consistent			
+Sl	Sl_L032	Solyc07g049490.3	consistent	consistent			
+Sl	Sl_L033	Solyc03g119800.3	consistent	consistent			
+Sl	Sl_L034	Solyc04g007000.2	consistent	consistent			
+Sl	Sl_L035	Solyc08g078420.2	consistent	consistent			
+Sl	Sl_L036	Solyc03g044300.3	consistent	consistent			
+Sl	Sl_L037	Solyc12g056590.2	consistent	consistent			
+Sl	Sl_L038	Solyc12g042210.2	consistent	consistent			
+Sl	Sl_L039	Solyc12g049560.2	consistent	consistent			
+Sl	Sl_L040	Solyc04g077490.3	consistent	consistent			
+Sl	Sl_L041	Solyc08g078190.2	consistent	consistent			
+Sl	Sl_L042	Solyc04g014530.1	consistent	consistent			
+Sl	Sl_L043	Solyc02g077360.1	consistent	consistent			
+Sl	Sl_L044	Solyc03g117230.1	consistent	consistent			
+Sl	Sl_L045	Solyc12g005960.3	consistent	consistent			
+Sl	Sl_L046	Solyc04g080910.1	consistent	consistent			
+Sl	Sl_L047	Solyc04g009450.1	consistent	consistent			
+Sl	Sl_L048	Solyc10g078610.1	consistent	consistent			
+Sl	Sl_L049	Solyc10g080650.3	consistent	consistent			
+Sl	Sl_L050	Solyc06g075510.4	consistent	consistent			
+Sl	Sl_L051	Solyc07g018290.4	annotation_error	annotation_error	confirmed_annotation_error	include=8/7 skip=0 shifted_skip=0	missing_VYL_microexon
+Sl	Sl_L052	Solyc03g123430.4	annotation_error	annotation_error			missing_VYL_microexon;missing_exon
+Sl	Sl_L053	Solyc12g010490.3	annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_VYL_microexon
+Sl	Sl_L054	Solyc10g076370.3	consistent	consistent			
+Sl	Sl_L055	Solyc06g035700.1	consistent	consistent			
+Sl	Sl_L056	Solyc04g072900.1	consistent	consistent			
+Sl	Sl_L057	Solyc04g051360.3	consistent	consistent			
+Sl	Sl_L058	Solyc03g117720.3	consistent	consistent			
+Sl	Sl_L059	Solyc11g010710.2	consistent	consistent			
+Sl	Sl_L060	Solyc02g093130.3	consistent	consistent			
+Sl	Sl_L061	Solyc11g061750.2	annotation_error	annotation_error	confirmed_annotation_error	include=8/7 skip=0 shifted_skip=0	missing_VYL_microexon
+Sl	Sl_L062	Solyc09g007260.4	annotation_error	annotation_error	confirmed_annotation_error	introns 8/9 reads=[11, 9, 8, 7, 2, 0, 11, 23, 14] alt_junctions=8	extra_sequence(intron_retention?);missing_exon
+Sl	Sl_L063	Solyc03g124110.2	undetermined	undetermined	confirmed_joined_transcript (splice sites differ from model; manual check)	joining_introns=2 exact_reads=[0, 0] crossing_reads=[2, 2] model_introns 0/2	split_model? (merge supported by 1 guide species)
+Sl	Sl_L064	Solyc02g093150.3	consistent	consistent			
+Sl	Sl_L065	Solyc09g059510.3	consistent	consistent			
+Sl	Sl_L066	Solyc02g077840.2	consistent	consistent			
+Sl	Sl_L067	Solyc01g090370.3	consistent	consistent			
+Sl	Sl_L068	Solyc04g054910.4	consistent	consistent			
+Sl	Sl_L069	Solyc01g090340.3	consistent	consistent			
+Sl	Sl_L070	Solyc11g072600.3	annotation_error	annotation_error	confirmed_annotation_error	introns 8/9 reads=[199, 119, 0, 27, 37, 181, 125, 92, 103] alt_junctions=176	missing_exon
+Sl	Sl_L071	Solyc04g072300.1	consistent	consistent			
+Sl	Sl_L072	Solyc08g081670.3	consistent	consistent			
+Sl	Sl_L073		annotation_error	annotation_error	RNA_inconclusive	19 reads, introns 0/1	missing_gene
+Sl	Sl_L074		annotation_error	annotation_error	RNA_inconclusive	introns 0/1 reads=[0] alt_junctions=0	missing_exon
+Sl	Sl_L075		real_degeneration	real_degeneration	RNA_no_expression	0 reads; keep genome-based call	5 in-frame stop; 2 frameshift
+St	St_L001	PGSC0003DMG400043801	consistent	consistent			
+St	St_L003	PGSC0003DMG400036385	consistent	consistent			
+St	St_L004	PGSC0003DMG400037316	annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_exon
+St	St_L005	PGSC0003DMG400040222	consistent	consistent			
+St	St_L006	PGSC0003DMG400040856	consistent	consistent			
+St	St_L007	PGSC0003DMG400041562	consistent	consistent			
+St	St_L008	PGSC0003DMG400028700	consistent	consistent			
+St	St_L009	PGSC0003DMG400028853	consistent	consistent			
+St	St_L010	PGSC0003DMG400028913	annotation_error	annotation_error			5'_truncation
+St	St_L011	PGSC0003DMG400005621	consistent	consistent			
+St	St_L012	PGSC0003DMG400031294	consistent	consistent			
+St	St_L013	PGSC0003DMG400006482	consistent	consistent			
+St	St_L014	PGSC0003DMG400006604	annotation_error	annotation_error			5'_truncation
+St	St_L015	PGSC0003DMG400017134	real_degeneration	real_degeneration	review: alternative splicing may bypass defect	174 reads, introns 0/4, alternative junctions 11	3 in-frame stop; 1 frameshift; CDS not multiple of 3
+St	St_L016	PGSC0003DMG400007458	consistent	consistent			
+St	St_L017	PGSC0003DMG400017485	consistent	consistent			
+St	St_L018	PGSC0003DMG400008248	consistent	consistent			
+St	St_L020	PGSC0003DMG400008264	undetermined	undetermined	confirmed_joined_transcript (splice sites differ from model; manual check)	joining_introns=1 exact_reads=[0] crossing_reads=[221] model_introns 0/1	split_model? (merge supported by 1 guide species)
+St	St_L021	PGSC0003DMG400008352	consistent	consistent			
+St	St_L022	PGSC0003DMG401009171	annotation_error	annotation_error			split_model
+St	St_L023	PGSC0003DMG400010135	consistent	consistent			
+St	St_L024	PGSC0003DMG400011046	consistent	consistent			
+St	St_L025	PGSC0003DMG401021429;PGSC0003DMG402021429	annotation_error	annotation_error			split_model
+St	St_L027	PGSC0003DMG400022695	consistent	consistent			
+St	St_L028	PGSC0003DMG400023295	consistent	consistent			
+St	St_L029	PGSC0003DMG400000681	consistent	consistent			
+St	St_L030	PGSC0003DMG400023593	consistent	consistent			
+St	St_L031	PGSC0003DMG400023619	consistent	consistent			
+St	St_L032	PGSC0003DMG400023701	consistent	consistent			
+St	St_L033	PGSC0003DMG400012038	consistent	consistent			
+St	St_L034	PGSC0003DMG400012178;PGSC0003DMG400012179	undetermined	undetermined	RNA_inconclusive (separate-transcript test needs >= 5 reads on each gene)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/3 | primary reads per gene PGSC0003DMG400012179:0,PGSC0003DMG400012178:13	split_model? (merge supported by 1 guide species)
+St	St_L036	PGSC0003DMG400012180;PGSC0003DMG400012181	undetermined	undetermined	RNA_inconclusive (separate-transcript test needs >= 5 reads on each gene)	joining_introns=5 exact_reads=[0, 0, 0, 0, 0] crossing_reads=[0, 0, 0, 0, 0] model_introns 0/6 | primary reads per gene PGSC0003DMG400012181:3,PGSC0003DMG400012180:0,PGSC0003DMG400012179:0,PGSC0003DMG400012178:16	split_model? (merge supported by 1 guide species)
+St	St_L038	PGSC0003DMG400024606	consistent	consistent			
+St	St_L039	PGSC0003DMG400002191	consistent	consistent			
+St	St_L040	PGSC0003DMG400012524	consistent	consistent			
+St	St_L041	PGSC0003DMG400002399	consistent	consistent			
+St	St_L042	PGSC0003DMG400025390	consistent	consistent			
+St	St_L043	PGSC0003DMG400025479	consistent	consistent			
+St	St_L044	PGSC0003DMG400013587	annotation_error	annotation_error	confirmed_annotation_error	include=6/8 skip=0 shifted_skip=0	missing_VYL_microexon
+St	St_L045	PGSC0003DMG400025582	consistent	consistent			
+St	St_L046	PGSC0003DMG400003706	consistent	consistent			
+St	St_L047	PGSC0003DMG401013782	annotation_error	annotation_error			split_model
+St	St_L048	PGSC0003DMG400004005	consistent	consistent			
+St	St_L049	PGSC0003DMG400004006	consistent	consistent			
+St	St_L050	PGSC0003DMG400004024	consistent	consistent			
+St	St_L051	PGSC0003DMG400004025	consistent	consistent			
+St	St_L052	PGSC0003DMG400014157	annotation_error	annotation_error			5'_truncation
+St	St_L053	PGSC0003DMG400026046	consistent	consistent			
+St	St_L054	PGSC0003DMG400026232	consistent	consistent			
+St	St_L055	PGSC0003DMG400014309	consistent	consistent			
+St	St_L056	PGSC0003DMG400014598	undetermined	annotation_error	confirmed_annotation_error	introns 8/9 reads=[10, 0, 20, 22, 31, 27, 25, 26, 31] alt_junctions=10	5'_truncation;extra_sequence(intron_retention?);missing_exon;repeated-domain ORF (2 AP2/ERF domains in model, 3 in annotation)
+St	St_L057	PGSC0003DMG400004921	consistent	consistent			
+St	St_L058	PGSC0003DMG400027502	annotation_error	annotation_error	confirmed_annotation_error	include=3/3 skip=0 shifted_skip=0	missing_VYL_microexon
+St	St_L060	PGSC0003DMG400027904	consistent	consistent			
+St	St_L061	PGSC0003DMG401015891	consistent	consistent			
+St	St_L062	PGSC0003DMG400016003	consistent	consistent			
+St	St_L063	PGSC0003DMG400016006	consistent	consistent			
+St	St_L064	PGSC0003DMG400016196;PGSC0003DMG400016197	annotation_error	annotation_error			split_model
+St	St_L066	PGSC0003DMG400016252	annotation_error	annotation_error	confirmed_annotation_error	include=8/9 skip=0 shifted_skip=0	missing_VYL_microexon
+St	St_L067		annotation_error	annotation_error	confirmed_expressed_unannotated_gene	10 reads, introns 0/0	missing_gene
+St	St_L068		annotation_error	annotation_error	RNA_no_expression	7 reads; keep genome-based call	missing_gene
+St	St_L069		annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_gene
+St	St_L070		annotation_error	annotation_error	confirmed_expressed_unannotated_gene	31 reads, introns 1/1	missing_gene
+St	St_L071		real_degeneration	real_degeneration	RNA_no_expression	0 reads; keep genome-based call	22 in-frame stop; 1 frameshift; CDS not multiple of 3
+St	St_L072		annotation_error	annotation_error			missing_gene
+St	St_L073		annotation_error	annotation_error	RNA_no_expression	4 reads; keep genome-based call	missing_gene
+St	St_L074		annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_gene
+Sm	Sm_L001	Smechr1102045	consistent	consistent			
+Sm	Sm_L002	Smechr0601249	consistent	consistent			
+Sm	Sm_L003	Smechr0800039	consistent	consistent			
+Sm	Sm_L004	Smechr1100683	consistent	consistent			
+Sm	Sm_L005	Smechr1000211	consistent	consistent			
+Sm	Sm_L006	Smechr0201681	consistent	consistent			
+Sm	Sm_L007	Smechr0303408	consistent	consistent			
+Sm	Sm_L008	Smechr0500239	consistent	consistent			
+Sm	Sm_L009	Smechr0902540	consistent	consistent			
+Sm	Sm_L010	Smechr0502034	consistent	consistent			
+Sm	Sm_L012	Smechr0901425	consistent	consistent			
+Sm	Sm_L013	Smechr1002899	consistent	consistent			
+Sm	Sm_L014	Smechr0500238	consistent	consistent			
+Sm	Sm_L015	Smechr0303665	consistent	consistent			
+Sm	Sm_L016	Smechr0601869	consistent	consistent			
+Sm	Sm_L017	Smechr0300481	consistent	consistent			
+Sm	Sm_L018	Smechr1200475	consistent	consistent			
+Sm	Sm_L019	Smechr1100315	annotation_error	annotation_error	confirmed_annotation_error	include=93/92 skip=0 shifted_skip=0	missing_VYL_microexon
+Sm	Sm_L020	Smechr0300031	consistent	consistent			
+Sm	Sm_L021	Smechr0104232	consistent	consistent			
+Sm	Sm_L022	Smechr0200934	annotation_error	annotation_error	confirmed_annotation_error	introns 9/9 reads=[140, 27, 120, 122, 104, 122, 85, 76, 85] alt_junctions=113	extra_sequence(intron_retention?)
+Sm	Sm_L023	Smechr0202696	consistent	consistent			
+Sm	Sm_L024	Smechr0402092	consistent	consistent			
+Sm	Sm_L025	Smechr0201684	consistent	consistent			
+Sm	Sm_L026	Smechr0801923	consistent	consistent			
+Sm	Sm_L027	Smechr0103905	consistent	consistent			
+Sm	Sm_L028	Smechr0101241	annotation_error	annotation_error	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	missing_VYL_microexon
+Sm	Sm_L029	Smechr1100195	annotation_error	annotation_error	confirmed_annotation_error	include=96/80 skip=0 shifted_skip=0	missing_VYL_microexon(intron fragment in annotation)
+Sm	Sm_L030	Smechr1100132	consistent	consistent			
+Sm	Sm_L031	Smechr1201535	consistent	consistent			
+Sm	Sm_L032	Smechr0602852	consistent	consistent			
+Sm	Sm_L033	Smechr0602290	consistent	consistent			
+Sm	Sm_L034	Smechr1000113	annotation_error	annotation_error	RNA_inconclusive	introns 0/0 reads=[] alt_junctions=0	extra_sequence(intron_retention?)
+Sm	Sm_L035	Smechr0303164	consistent	consistent			
+Sm	Sm_L036	Smechr0101707	consistent	consistent			
+Sm	Sm_L037	Smechr0802424	undetermined	consistent	annotation_supported (separate transcripts)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/4 | primary reads per gene Smechr0802424:78,Smechr0802425:132	split_model? (merge supported by 1 guide species)
+Sm	Sm_L038	Smechr0700624	consistent	consistent			
+Sm	Sm_L039	Smechr0303167	consistent	consistent			
+Sm	Sm_L040	Smechr1102623	consistent	consistent			
+Sm	Sm_L041	Smechr1002423	consistent	consistent			
+Sm	Sm_L042	Smechr0802425	consistent	consistent			
+Sm	Sm_L043	Smechr0500241	consistent	consistent			
+Sm	Sm_L044	Smechr1002712	consistent	consistent			
+Sm	Sm_L045	Smechr1102735	consistent	consistent			
+Sm	Sm_L046	Smechr0900299	consistent	consistent	review: alternative splicing may bypass defect	442 reads, introns 8/8, alternative junctions 29	
+Sm	Sm_L047	Smechr1201137	annotation_error	annotation_error	confirmed_annotation_error	include=14/14 skip=0 shifted_skip=0	missing_VYL_microexon
+Sm	Sm_L048	Smechr0200356	annotation_error	annotation_error	confirmed_annotation_error	include=20/23 skip=0 shifted_skip=0	missing_VYL_microexon
+Sm	Sm_L049	Smechr0202564	consistent	consistent			
+Sm	Sm_L050	Smechr0900892	consistent	consistent			
+Sm	Sm_L051	Smechr0202663	consistent	consistent			
+Sm	Sm_L052	Smechr0303214	consistent	consistent			
+Sm	Sm_L053	Smechr0402428	consistent	consistent			
+Sm	Sm_L054	Smechr0103902	consistent	consistent			
+Sm	Sm_L055	Smechr1101129	consistent	consistent			
+Sm	Sm_L056	Smechr0500171	consistent	consistent			
+Sm	Sm_L057	Smechr0302920	consistent	consistent			
+Sm	Sm_L058	Smechr0101715	consistent	consistent			
+Sm	Sm_L059	Smechr1102611	consistent	consistent			
+Ca	Ca_L001	T459_32944	consistent	consistent			
+Ca	Ca_L002	T459_33483	consistent	consistent			
+Ca	Ca_L003	T459_34069	real_degeneration	real_degeneration	RNA_no_expression	8 reads; keep genome-based call	10 in-frame stop; 3 frameshift; non-canonical splice AT..AG; alt-assembly: no same-locus region in alternative assembly (best identity 0.982 < 0.99)
+Ca	Ca_L004	T459_34989	undetermined	consistent	annotation_supported (separate transcripts)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1 | primary reads per gene T459_34988:42,T459_34989:47	split_model? (merge supported by 1 guide species)
+Ca	Ca_L005	T459_00937	consistent	consistent			
+Ca	Ca_L006	T459_03456	consistent	consistent			
+Ca	Ca_L008	T459_00212;T459_00215;T459_00214;T459_00213	consistent	consistent			
+Ca	Ca_L009	T459_00211	consistent	consistent			
+Ca	Ca_L010	T459_00185	consistent	consistent			
+Ca	Ca_L012	T459_01716	consistent	consistent			
+Ca	Ca_L014	T459_03261	consistent	consistent			
+Ca	Ca_L015	T459_03260	consistent	consistent			
+Ca	Ca_L017	T459_03273	consistent	consistent			
+Ca	Ca_L018	T459_04590	consistent	consistent			
+Ca	Ca_L020	T459_05107	consistent	consistent			
+Ca	Ca_L021	T459_05473	consistent	consistent			
+Ca	Ca_L022	T459_05475	annotation_error	annotation_error	confirmed_annotation_error	introns 8/9 reads=[141, 193, 223, 312, 121, 110, 107, 48, 0] alt_junctions=50	extra_sequence(intron_retention?);missing_exon;needs assumed assembly-gap length (gap138678800-138678806:+1); alt-assembly: gap filled from independent assembly gives an intact model
+Ca	Ca_L023	T459_04443	annotation_error	annotation_error			split_model
+Ca	Ca_L024	T459_06567	annotation_error	annotation_error	confirmed_annotation_error	include=10/9 skip=0 shifted_skip=0	missing_VYL_microexon
+Ca	Ca_L025	T459_09274	consistent	consistent			
+Ca	Ca_L026	T459_08927	consistent	consistent			
+Ca	Ca_L027	T459_08101	annotation_error	annotation_error	confirmed_annotation_error	introns 7/8 reads=[0, 19, 17, 27, 24, 14, 10, 5] alt_junctions=8	missing_exon;needs assumed assembly-gap length (gap27148787-27148801:+2); alt-assembly: gap filled from independent assembly gives an intact model
+Ca	Ca_L028	T459_10618	annotation_error	annotation_error	confirmed_annotation_error	include=2/2 skip=0 shifted_skip=0	missing_VYL_microexon
+Ca	Ca_L029	T459_10571	consistent	consistent			
+Ca	Ca_L030	T459_07441	consistent	consistent			
+Ca	Ca_L031	T459_12633	consistent	consistent			
+Ca	Ca_L032	T459_11090	consistent	consistent			
+Ca	Ca_L033	T459_11255	undetermined	undetermined	RNA_inconclusive (separate-transcript test needs >= 5 reads on each gene)	joining_introns=2 exact_reads=[0, 0] crossing_reads=[0, 0] model_introns 0/3 | primary reads per gene T459_11254:0,T459_11256:0	split_model;model QC: intron > 25 kb
+Ca	Ca_L034	T459_13317	consistent	consistent			
+Ca	Ca_L035	T459_11694	consistent	consistent			
+Ca	Ca_L036	T459_14917	annotation_error	annotation_error	confirmed_annotation_error	include=8/10 skip=0 shifted_skip=0	missing_VYL_microexon
+Ca	Ca_L037	T459_14049	consistent	consistent			
+Ca	Ca_L038	T459_15001	consistent	consistent			
+Ca	Ca_L039	T459_14623	real_degeneration	real_degeneration	transcribed_pseudogene	182 reads, introns 2/2, alternative junctions 0	35 in-frame stop; 3 frameshift; CDS not multiple of 3; alt-assembly: 31/35 disabling defects identical in independent assembly
+Ca	Ca_L040	T459_14806	consistent	consistent			
+Ca	Ca_L041	T459_13783	consistent	consistent			
+Ca	Ca_L042	T459_14985	consistent	consistent			
+Ca	Ca_L043	T459_17064	consistent	consistent			
+Ca	Ca_L044	T459_18202	consistent	consistent			
+Ca	Ca_L045	T459_17553	consistent	consistent			
+Ca	Ca_L046	T459_16229	annotation_error	annotation_error	confirmed_annotation_error	include=97/92 skip=0 shifted_skip=0	missing_VYL_microexon(intron fragment in annotation)
+Ca	Ca_L047	T459_20202	consistent	consistent			
+Ca	Ca_L048	T459_19920	consistent	consistent			
+Ca	Ca_L049	T459_21905	consistent	consistent			
+Ca	Ca_L050	T459_22132	annotation_error	annotation_error	confirmed_annotation_error	include=11/9 skip=0 shifted_skip=0	missing_VYL_microexon
+Ca	Ca_L051	T459_22814	consistent	consistent			
+Ca	Ca_L052	T459_23188	consistent	consistent			
+Ca	Ca_L053	T459_23413	consistent	consistent			
+Ca	Ca_L054	T459_24492	annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_VYL_microexon(intron fragment in annotation)
+Ca	Ca_L055	T459_24396	annotation_error	annotation_error	confirmed_joined_transcript (splice sites differ from model; manual check)	joining_introns=1 exact_reads=[0] crossing_reads=[70] model_introns 0/1	split_model
+Ca	Ca_L056	T459_26038	real_degeneration	real_degeneration	RNA_no_expression	0 reads; keep genome-based call	1 in-frame stop; non-canonical splice GT..CT; alt-assembly: 2/2 disabling defects identical in independent assembly
+Ca	Ca_L057	T459_25527	consistent	consistent			
+Ca	Ca_L058	T459_24672	consistent	consistent			
+Ca	Ca_L059	T459_28314	consistent	consistent			
+Ca	Ca_L062	T459_28058	annotation_error	annotation_error	confirmed_annotation_error	include=3/2 skip=0 shifted_skip=0	missing_VYL_microexon
+Ca	Ca_L063	T459_26902	undetermined	undetermined	review: alternative splicing may bypass defect	10458 reads, introns 0/0, alternative junctions 20	17 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-assembly: same exon structure is an intact ORF in the independent assembly (defect absent there: assembly error or cultivar difference)
+Ca	Ca_L064	T459_26888	undetermined	undetermined	confirmed_joined_transcript (splice sites differ from model; manual check)	joining_introns=1 exact_reads=[0] crossing_reads=[2] model_introns 0/2	split_model;model QC: intron > 25 kb
+Ca	Ca_L065	T459_30165	consistent	consistent			
+Ca	Ca_L066	T459_29248	consistent	consistent			
+Ca	Ca_L067	T459_29478	annotation_error	annotation_error	confirmed_annotation_error	include=19/20 skip=0 shifted_skip=0	missing_VYL_microexon
+Ca	Ca_L068	T459_30512	consistent	consistent			
+Ca	Ca_L069	T459_29304	annotation_error	annotation_error	confirmed_annotation_error	include=13/11 skip=0 shifted_skip=0	missing_VYL_microexon
+Ca	Ca_L070	T459_29988	consistent	consistent			
+Ca	Ca_L071		real_degeneration	real_degeneration	transcribed_pseudogene	14 reads, introns 1/9, alternative junctions 0	9 in-frame stop; 3 frameshift; alt-assembly: 6/9 disabling defects identical in independent assembly
+Ca	Ca_L072		real_degeneration	real_degeneration	RNA_no_expression	3 reads; keep genome-based call	1 in-frame stop; alt-assembly: 1/1 disabling defects identical in independent assembly
+Ca	Ca_L073		real_degeneration	real_degeneration	review: alternative splicing may bypass defect	3520 reads, introns 0/7, alternative junctions 35	30 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-assembly: 12/30 disabling defects identical in independent assembly
+Na	Na_L001	A4A49_10361	consistent	consistent			
+Na	Na_L003	A4A49_29936	consistent	consistent			
+Na	Na_L004	A4A49_00099	consistent	consistent			
+Na	Na_L005	A4A49_17585	consistent	consistent			
+Na	Na_L006	A4A49_58784	consistent	consistent			
+Na	Na_L007	A4A49_61014	annotation_error	annotation_error	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	missing_VYL_microexon
+Na	Na_L008	A4A49_04523	consistent	consistent			
+Na	Na_L009	A4A49_08400	consistent	consistent			
+Na	Na_L010	A4A49_10140	consistent	consistent			
+Na	Na_L011	A4A49_03231	consistent	consistent			
+Na	Na_L012	A4A49_14253	consistent	consistent			
+Na	Na_L013	A4A49_10848	consistent	consistent			
+Na	Na_L014	A4A49_19373	consistent	consistent			
+Na	Na_L015	A4A49_23010	consistent	consistent			
+Na	Na_L016	A4A49_33107	consistent	consistent			
+Na	Na_L017	A4A49_18219	consistent	consistent			
+Na	Na_L018	A4A49_17427	consistent	consistent			
+Na	Na_L019	A4A49_41474	consistent	consistent			
+Na	Na_L020	A4A49_31033	consistent	consistent			
+Na	Na_L021	A4A49_34987	consistent	consistent			
+Na	Na_L022	A4A49_35119	consistent	consistent			
+Na	Na_L023	A4A49_41243	consistent	consistent			
+Na	Na_L024	A4A49_36848	consistent	consistent			
+Na	Na_L025	A4A49_37471	consistent	consistent			
+Na	Na_L026	A4A49_41272	consistent	consistent			
+Na	Na_L027	A4A49_64911	consistent	consistent			
+Na	Na_L028	A4A49_57094	consistent	consistent			
+Na	Na_L029	A4A49_42690	consistent	consistent			
+Na	Na_L030	A4A49_34862	consistent	consistent			
+Na	Na_L031	A4A49_00275	undetermined	undetermined	RNA_inconclusive (separate-transcript test needs >= 5 reads on each gene)	joining_introns=2 exact_reads=[0, 0] crossing_reads=[0, 0] model_introns 0/3 | primary reads per gene A4A49_00276:0,A4A49_00275:182	split_model? (merge supported by 1 guide species)
+Na	Na_L032	A4A49_13807	consistent	consistent			
+Na	Na_L033	A4A49_14482	consistent	consistent			
+Na	Na_L034	A4A49_28124	consistent	consistent			
+Na	Na_L035	A4A49_32641	consistent	consistent			
+Na	Na_L036	A4A49_12899	consistent	consistent			
+Na	Na_L037	A4A49_32573	consistent	consistent			
+Na	Na_L038	A4A49_30236	consistent	consistent			
+Na	Na_L039	A4A49_36835	consistent	consistent			
+Na	Na_L040	A4A49_14321	consistent	consistent			
+Na	Na_L041	A4A49_10642	consistent	consistent			
+Na	Na_L042	A4A49_05297	annotation_error	annotation_error	RNA_inconclusive	include=0/0 skip=0 shifted_skip=0	missing_VYL_microexon
+Na	Na_L043	A4A49_16909	undetermined	undetermined	RNA_inconclusive	introns 0/6 reads=[0, 0, 0, 0, 0, 0] alt_junctions=7	extra_sequence(intron_retention?);missing_exon;RNA tested, introns supported 0/6
+Na	Na_L044	A4A49_56478	consistent	consistent			
+Na	Na_L045	A4A49_07014	consistent	consistent			
+Na	Na_L046	A4A49_05036	consistent	consistent			
+Na	Na_L047	A4A49_05123	consistent	consistent			
+Na	Na_L048	A4A49_30862	consistent	consistent			
+Na	Na_L049	A4A49_20188	consistent	consistent			
+Na	Na_L050	A4A49_36078	consistent	consistent			
+Na	Na_L051	A4A49_19840	annotation_error	annotation_error	confirmed_annotation_error	include=18/22 skip=0 shifted_skip=0	missing_VYL_microexon(intron fragment in annotation)
+Na	Na_L052	A4A49_08576	consistent	consistent			
+Na	Na_L053	A4A49_28363	consistent	consistent			
+Na	Na_L054	A4A49_16244	consistent	consistent			
+Na	Na_L055	A4A49_28555;A4A49_58558	annotation_error	annotation_error	RNA_inconclusive (separate-transcript test needs >= 5 reads on each gene)	joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1 | primary reads per gene A4A49_58558:142,A4A49_28555:0	split_model
+Na	Na_L057	A4A49_20397	consistent	consistent			
+Na	Na_L058		annotation_error	annotation_error	RNA_no_expression	0 reads; keep genome-based call	missing_gene
+Na	Na_L059		real_degeneration	real_degeneration	review: alternative splicing may bypass defect	28 reads, introns 0/0, alternative junctions 4	6 in-frame stop; 5 frameshift
+Na	Na_L060		annotation_error	annotation_error			missing_gene
