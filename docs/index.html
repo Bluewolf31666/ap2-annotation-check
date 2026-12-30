@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ap2-annotation-check — AP2/ERF annotation error check in six Solanaceae genomes</title>
+<meta name="description" content="Genome-based check of AP2/ERF gene annotations in six Solanaceae genomes: six-frame ORF/PF00847 scans and spliced alignment of 1,276 guide proteins rebuild each locus and sort it into annotation error, real degeneration, undetermined or consistent. Reference tables and a reproducible pipeline (v1.0.0).">
+<meta name="author" content="Hyeon Ho Choi">
+<meta name="keywords" content="ap2-annotation-check, AP2/ERF, Solanaceae, gene annotation, annotation error, microexon, VYL microexon, split gene model, RNA-seq, PF00847, bioinformatics, reproducible research">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F2A4A">
+<link rel="canonical" href="https://bluewolf31666.github.io/ap2-annotation-check/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ap2-annotation-check">
+<meta property="og:title" content="ap2-annotation-check — AP2/ERF annotation error check in six Solanaceae genomes">
+<meta property="og:description" content="Six-frame ORF/PF00847 scans and spliced alignment of 1,276 guide proteins rebuild AP2/ERF loci in six Solanaceae genomes: annotation error, real degeneration, undetermined or consistent.">
+<meta property="og:url" content="https://bluewolf31666.github.io/ap2-annotation-check/">
+<meta property="og:image" content="https://bluewolf31666.github.io/ap2-annotation-check/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ap2-annotation-check: an annotated gene model missing a 9-nt VYL microexon compared with a model rebuilt from the genome">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ap2-annotation-check — AP2/ERF annotation error check in six Solanaceae genomes">
+<meta name="twitter:description" content="Genome-based check of AP2/ERF gene annotations in six Solanaceae genomes. v1.0.0, MIT code, CC BY 4.0 data.">
+<meta name="twitter:image" content="https://bluewolf31666.github.io/ap2-annotation-check/assets/og-image.png">
+<meta name="twitter:image:alt" content="ap2-annotation-check: an annotated gene model missing a 9-nt VYL microexon compared with a model rebuilt from the genome">
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://bluewolf31666.github.io/ap2-annotation-check/#preprint",
+      "headline": "Annotation errors masquerade as domain defects: gene-level verification of AP2/ERF classification in six Solanaceae genomes",
+      "name": "Annotation errors masquerade as domain defects: gene-level verification of AP2/ERF classification in six Solanaceae genomes",
+      "description": "Research Square preprint accompanying the ap2-annotation-check repository: genome-based verification of AP2/ERF gene annotations in six Solanaceae genomes.",
+      "datePublished": "2026-12-20",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Research Square"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "identifier": "10.21203/rs.3.rs-12112418/v1",
+      "sameAs": "https://doi.org/10.21203/rs.3.rs-12112418/v1",
+      "url": "https://doi.org/10.21203/rs.3.rs-12112418/v1",
+      "author": {
+        "@type": "Person",
+        "name": "Hyeon Ho Choi",
+        "sameAs": "https://orcid.org/0000-0003-4248-4587",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Independent researcher, Incheon, Republic of Korea"
+        }
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://bluewolf31666.github.io/ap2-annotation-check/#software",
+      "name": "ap2-annotation-check",
+      "description": "Genome-based check of AP2/ERF gene annotations in six Solanaceae genomes: six-frame ORF/PF00847 scans, spliced alignment of 1,276 guide proteins, model rebuild, RNA junction refinement and locus classification.",
+      "version": "1.0.0",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": ["Python", "Bash"],
+      "operatingSystem": "Linux",
+      "codeRepository": "https://github.com/Bluewolf31666/ap2-annotation-check",
+      "url": "https://bluewolf31666.github.io/ap2-annotation-check/",
+      "sameAs": [
+        "https://github.com/Bluewolf31666/ap2-annotation-check",
+        "https://github.com/Bluewolf31666/ap2-annotation-check/releases/tag/v1.0.0"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hyeon Ho Choi",
+        "sameAs": "https://orcid.org/0000-0003-4248-4587",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Independent researcher, Incheon, Republic of Korea"
+        }
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://bluewolf31666.github.io/ap2-annotation-check/#dataset",
+      "name": "ap2-annotation-check reference tables (v1.0.0)",
+      "description": "Reference inputs of the AP2/ERF annotation check in six Solanaceae genomes: 1,276 guide proteins, PF00847 HMM, annotated AP2/ERF gene lists, structural flags, RNA junction and coverage tables, per-target RNA verdicts (89 targets) and 19 hand-curated calls used as a check.",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": ["https://opensource.org/licenses/MIT", "https://creativecommons.org/licenses/by/4.0/"],
+      "url": "https://bluewolf31666.github.io/ap2-annotation-check/",
+      "codeRepository": "https://github.com/Bluewolf31666/ap2-annotation-check",
+      "keywords": ["AP2/ERF", "Solanaceae", "gene annotation", "microexon", "VYL microexon", "split gene model", "RNA-seq", "PF00847"],
+      "creator": {
+        "@type": "Person",
+        "name": "Hyeon Ho Choi",
+        "sameAs": "https://orcid.org/0000-0003-4248-4587",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Independent researcher, Incheon, Republic of Korea"
+        }
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bluewolf31666.github.io/ap2-annotation-check/#website",
+      "url": "https://bluewolf31666.github.io/ap2-annotation-check/",
+      "name": "ap2-annotation-check",
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --navy: #0F2A4A;
+  --navy-2: #173d66;
+  --ink: #0f172a;
+  --slate: #475569;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-2: #eef2f6;
+  --bg: #ffffff;
+  --bg-soft: #f8fafc;
+  --bg-soft-2: #f1f5f9;
+  --orange: #f97316;
+  --orange-dark: #9a3412;
+  --orange-soft: #fff7ed;
+  --teal: #14b8a6;
+  --teal-dark: #0f766e;
+  --teal-soft: #ecfdfa;
+  --red: #b91c1c;
+  --red-soft: #fef2f2;
+  --blue: #1f5fa8;
+  --blue-soft: #e8f0fb;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 42, 74, .06), 0 8px 24px rgba(15, 42, 74, .06);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; }
+img { height: auto; display: block; }
+
+a { color: var(--teal-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible { outline: 3px solid rgba(20, 184, 166, .55); outline-offset: 2px; border-radius: 6px; }
+
+.container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; background: var(--navy); color: #fff;
+  padding: 8px 14px; border-radius: 8px; z-index: 100;
+}
+.skip-link:focus { left: 12px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; gap: 20px; min-height: 60px; min-width: 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); font-size: 1.05rem; letter-spacing: -.01em; text-decoration: none; flex-shrink: 0; }
+.brand svg { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; }
+.brand:hover { text-decoration: none; }
+.main-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.main-nav::-webkit-scrollbar { display: none; }
+.main-nav a { color: var(--slate); font-size: .92rem; font-weight: 600; padding: 7px 11px; border-radius: 8px; white-space: nowrap; }
+.main-nav a:hover { color: var(--navy); background: var(--bg-soft-2); text-decoration: none; }
+.nav-cta { background: var(--navy) !important; color: #fff !important; }
+.nav-cta:hover { background: var(--navy-2) !important; }
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(20, 184, 166, .14), transparent 60%),
+    radial-gradient(760px 380px at 92% 0%, rgba(249, 115, 22, .11), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner { display: grid; grid-template-columns: 1.06fr .94fr; gap: 44px; align-items: center; padding: 60px 0 56px; }
+.hero-inner > * { min-width: 0; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px;
+  font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--teal-dark); background: var(--teal-soft); border: 1px solid #c6f3ec;
+  padding: 5px 12px; border-radius: 999px;
+}
+.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+h1 { margin: 0; font-size: clamp(2.1rem, 4.8vw, 3.3rem); line-height: 1.05; letter-spacing: -.03em; color: var(--navy); font-weight: 800; overflow-wrap: anywhere; }
+.tagline { margin: 12px 0 0; font-size: clamp(1.08rem, 2.1vw, 1.35rem); font-weight: 700; color: var(--navy-2); letter-spacing: -.01em; }
+.lead { margin: 16px 0 0; color: var(--slate); font-size: 1.04rem; max-width: 38em; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: .95rem;
+  border: 1px solid transparent; text-decoration: none; transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary { background: var(--navy); color: #fff; box-shadow: 0 6px 16px rgba(15, 42, 74, .22); }
+.btn-primary:hover { background: var(--navy-2); }
+.btn-secondary { background: #fff; color: var(--navy); border-color: #cbd5e1; }
+.btn-secondary:hover { border-color: var(--navy-2); background: var(--bg-soft); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.badge {
+  display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  font-size: .8rem; color: var(--slate); background: #fff; border: 1px solid var(--line);
+  padding: 4px 11px; border-radius: 999px; text-decoration: none; line-height: 1.5;
+}
+.badge:hover { border-color: var(--teal); text-decoration: none; color: var(--navy); }
+.badge .b-k { font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-dark); }
+.badge code { font-size: .78rem; background: none; padding: 0; color: var(--ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.facts li { font-size: .82rem; color: var(--slate); background: #fff; border: 1px solid var(--line); padding: 4px 11px; border-radius: 999px; }
+
+.hero-art { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 12px; box-shadow: var(--shadow); }
+.hero-art .schematic { display: block; width: 100%; height: auto; }
+.hero-art figcaption { margin-top: 8px; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.hero-art figcaption b { color: var(--ink); }
+
+/* Inline SVG schematic */
+.schematic text { font-family: var(--font); }
+.s-label { font-size: 13px; font-weight: 800; fill: var(--navy); }
+.s-sub { font-size: 10.5px; fill: var(--muted); }
+.s-backbone { stroke: #cbd5e1; stroke-width: 3; }
+.s-exon { fill: #d7dee6; stroke: #94a3b8; stroke-width: 1.5; }
+.s-miss { fill: #fff7ed; stroke: #f97316; stroke-width: 1.8; stroke-dasharray: 4 3; }
+.s-missline { stroke: #f97316; stroke-width: 1.8; }
+.s-warn { font-size: 11px; font-weight: 700; fill: var(--orange-dark); }
+.s-ok { font-size: 11px; font-weight: 700; fill: var(--teal-dark); }
+.s-vyl { fill: #14b8a6; stroke: #0f766e; stroke-width: 1.5; }
+.s-vyltext { font-size: 11px; font-weight: 800; fill: #fff; letter-spacing: .02em; }
+.s-arrow { font-size: 10.5px; fill: var(--teal-dark); font-weight: 600; }
+.s-chip { fill: #fff7ed; stroke: #f97316; stroke-width: 1.5; }
+.s-chiptext { font-size: 12px; font-weight: 800; fill: var(--orange-dark); }
+
+/* Sections */
+section { padding: 64px 0; }
+section.alt { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-head { max-width: 800px; margin-bottom: 30px; }
+.kicker { margin: 0 0 8px; font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-dark); }
+h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.2; letter-spacing: -.02em; color: var(--navy); }
+h3 { margin: 0; font-size: 1.1rem; color: var(--navy); letter-spacing: -.01em; }
+h4 { margin: 0 0 6px; font-size: .86rem; color: var(--navy); letter-spacing: -.005em; }
+.section-head p { margin: 12px 0 0; color: var(--slate); }
+p { margin: 0 0 1em; }
+.species-line { margin-top: 12px; font-size: .95rem; color: var(--slate); }
+.species-line b { color: var(--ink); }
+
+/* Grids & cards */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > * { min-width: 0; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 22px 20px; box-shadow: 0 1px 2px rgba(15, 42, 74, .04);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.card:hover { border-color: #cbd5e1; box-shadow: var(--shadow); }
+.card p { color: var(--slate); font-size: .95rem; margin: 0 0 10px; }
+.card p:last-child { margin-bottom: 0; }
+.card ul { margin: 8px 0 0; padding-left: 18px; color: var(--slate); font-size: .93rem; }
+.card li { margin-bottom: 6px; }
+.card li:last-child { margin-bottom: 0; }
+
+/* Call classes */
+.cls-card { border-left: 5px solid var(--line); }
+.cls-card.ae { border-left-color: var(--orange); }
+.cls-card.rd { border-left-color: var(--red); }
+.cls-card.ud { border-left-color: #94a3b8; }
+.cls-card.cs { border-left-color: var(--teal); }
+.cls-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.cls-head code { font-weight: 800; font-size: .95rem; }
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; font-size: .71rem; font-weight: 800; letter-spacing: .02em;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; line-height: 1.55;
+}
+.pill-ae { background: var(--orange-soft); color: var(--orange-dark); border-color: #fed7aa; }
+.pill-rd { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+.pill-ud { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.pill-ok { background: var(--teal-soft); color: var(--teal-dark); border-color: #c6f3ec; }
+.pill-ctl { background: #eef2ff; color: #3730a3; border-color: #dbe1ff; }
+.pill-sup { background: var(--blue-soft); color: var(--blue); border-color: #cfe0f7; }
+.pill-warn { background: var(--amber-soft); color: #92400e; border-color: #fde68a; }
+.pill-mut { background: #f8fafc; color: #64748b; border-color: var(--line); }
+
+/* Notice */
+.notice {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--teal-soft); border: 1px solid #c6f3ec; border-left: 5px solid var(--teal);
+  border-radius: var(--radius); padding: 14px 18px; color: #134e4a; font-size: .93rem; margin-top: 20px;
+}
+.notice strong { color: #115e59; }
+.notice p { margin: 0; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.steps > * { min-width: 0; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; }
+.step-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 6px; }
+.stage { font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--teal-dark); background: var(--teal-soft); border: 1px solid #c6f3ec; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.step code.cmd { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--navy); background: var(--bg-soft-2); padding: 2px 7px; border-radius: 6px; overflow-wrap: anywhere; }
+.step p { margin: 0; color: var(--slate); font-size: .9rem; }
+
+/* Code */
+pre {
+  position: relative; margin: 0 0 12px; padding: 14px 16px; overflow-x: auto;
+  background: #0b1f36; color: #e2e8f0; border-radius: 10px;
+  font-family: var(--mono); font-size: .84rem; line-height: 1.55;
+  border: 1px solid #0a1a2e; max-width: 100%;
+}
+pre code { font-family: inherit; background: none; padding: 0; color: inherit; font-size: inherit; word-break: normal; }
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy-btn {
+  position: absolute; top: 8px; right: 8px; border: 1px solid rgba(226, 232, 240, .28);
+  background: rgba(255, 255, 255, .08); color: #e2e8f0; font: 600 .74rem/1 var(--font);
+  padding: 5px 9px; border-radius: 6px; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, .18); }
+.copy-btn.copied { color: #5eead4; border-color: rgba(94, 234, 212, .6); }
+code { font-family: var(--mono); font-size: .86em; background: var(--bg-soft-2); color: var(--navy); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 16px; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 18px; min-width: 0; }
+.stat .num { display: block; font-size: 1.8rem; font-weight: 800; letter-spacing: -.02em; color: var(--navy); line-height: 1.15; }
+.stat .num em { font-style: normal; color: var(--teal-dark); }
+.stat .label { display: block; margin-top: 6px; font-size: .86rem; color: var(--slate); line-height: 1.5; }
+.table-note { margin-top: 14px; font-size: .85rem; color: var(--muted); line-height: 1.55; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.table-simple { min-width: 520px; }
+.table-simple th, .table-simple td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table-simple th { background: var(--bg-soft); color: var(--navy); font-weight: 700; font-size: .82rem; letter-spacing: .01em; }
+.table-simple tr:last-child td { border-bottom: 0; }
+.table-simple td.num, .table-simple th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table-simple tr.total td { font-weight: 700; color: var(--navy); background: var(--bg-soft); }
+table.species-tbl { min-width: 960px; font-size: .86rem; }
+table.species-tbl th, table.species-tbl td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.species-tbl thead th { background: var(--bg-soft); color: var(--navy); font-weight: 700; font-size: .78rem; letter-spacing: .01em; white-space: nowrap; }
+table.species-tbl tr:last-child td { border-bottom: 0; }
+table.species-tbl tr.total td { font-weight: 700; color: var(--navy); background: var(--bg-soft); }
+table.species-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-code { display: inline-block; font-family: var(--mono); font-size: .78rem; font-weight: 800; color: var(--navy); background: var(--bg-soft-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; margin-right: 6px; }
+.sub-line { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; }
+
+/* Two-column summary cards */
+.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.summary-grid > * { min-width: 0; }
+
+/* Reproduce */
+.repro-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; align-items: start; }
+.repro-grid > * { min-width: 0; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.panel h3 { margin-bottom: 8px; }
+.panel p { color: var(--slate); font-size: .93rem; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checklist li { position: relative; padding-left: 24px; color: var(--slate); font-size: .92rem; }
+.checklist li::before { content: ""; position: absolute; left: 2px; top: .48em; width: 9px; height: 5px; border-left: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal); transform: rotate(-45deg); }
+.checklist strong { color: var(--ink); }
+
+.file-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; font-size: .88rem; margin: 6px 0 0; }
+.file-list > div { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
+.file-list code { font-family: var(--mono); font-size: .8rem; color: var(--teal-dark); white-space: nowrap; flex: none; background: none; padding: 0; }
+.file-list span { color: var(--slate); min-width: 0; }
+
+details { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; background: #fff; }
+details summary { cursor: pointer; padding: 12px 0; font-size: .93rem; font-weight: 700; color: var(--navy); }
+details[open] summary { padding-bottom: 8px; border-bottom: 1px solid var(--line-2); }
+details > *:last-child { margin-bottom: 14px; }
+
+/* Explorer */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 4px; background: var(--bg-soft-2); border: 1px solid var(--line); border-radius: 12px; width: fit-content; max-width: 100%; }
+.tab {
+  display: inline-flex; align-items: center; gap: 7px; border: 1px solid transparent; background: transparent; color: var(--slate);
+  font: 700 .9rem/1 var(--font); padding: 10px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.tab:hover { color: var(--navy); background: rgba(255, 255, 255, .72); }
+.tab[aria-selected="true"] { background: #fff; color: var(--navy); border-color: #cbd5e1; box-shadow: 0 1px 2px rgba(15, 42, 74, .1); }
+.tab b { font-weight: 800; color: var(--teal-dark); font-variant-numeric: tabular-nums; }
+.tab-panel[hidden] { display: none !important; }
+.toolbar { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: 0 1px 2px rgba(15, 42, 74, .04); }
+.toolbar-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.search { position: relative; flex: 1 1 260px; min-width: 0; }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; }
+.search input { width: 100%; padding: 10px 12px 10px 36px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; font-size: .9rem; color: var(--ink); background: #fff; }
+.search input:focus { border-color: var(--teal); outline: 3px solid rgba(20, 184, 166, .25); }
+.btn-sm { padding: 9px 13px; font-size: .82rem; border-radius: 9px; }
+.btn-light { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+.btn-light:hover { border-color: var(--navy); background: var(--bg-soft); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.chip-row .chip-label { font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fff; font-size: .78rem; font-weight: 600; color: var(--slate); cursor: pointer; font-family: inherit;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.chip b { font-weight: 800; opacity: .65; font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--teal); color: var(--teal-dark); }
+.chip.active { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+.chip.active b { opacity: .85; }
+.result-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 2px 10px; font-size: .82rem; color: var(--muted); }
+.result-line b { color: var(--ink); }
+table.cases { width: 100%; min-width: 860px; border-collapse: collapse; font-size: .82rem; }
+table.cases.cur { min-width: 780px; }
+table.cases thead th { background: var(--bg-soft); border-bottom: 1px solid var(--line); text-align: left; padding: 9px 10px; font-size: .74rem; letter-spacing: .01em; color: var(--muted); font-weight: 800; white-space: nowrap; }
+table.cases thead th[data-sort] { cursor: pointer; user-select: none; }
+table.cases thead th[data-sort]:hover { color: var(--teal-dark); }
+table.cases thead th.sorted { color: var(--teal-dark); }
+.arrow { font-size: .58rem; margin-left: 3px; opacity: .55; }
+th.sorted .arrow { opacity: 1; }
+table.cases td { padding: 9px 10px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+tr.case-row { cursor: pointer; }
+tr.case-row:hover { background: #f5fbfa; }
+tr.case-row.expanded { background: #ecf8f7; }
+tr.case-row:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+tr.static-row td { vertical-align: top; }
+.case-cell { display: flex; align-items: flex-start; gap: 8px; }
+.chev { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--muted); transition: transform .15s; }
+tr.case-row.expanded .chev { transform: rotate(90deg); color: var(--teal-dark); }
+.target-name { font-family: var(--mono); font-size: .78rem; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+.sp-sub { display: block; font-size: .7rem; color: var(--muted); margin-top: 2px; }
+.num-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: .76rem; font-variant-numeric: tabular-nums; }
+tr.detail-row td { padding: 0; border-bottom: 1px solid var(--line); }
+.detail { padding: 14px 18px 16px 34px; background: #f8fbfc; display: grid; grid-template-columns: 1.05fr 1.15fr .8fr; gap: 18px; border-left: 3px solid var(--teal); }
+.detail > div { min-width: 0; }
+.detail h4 { margin: 0 0 6px; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-dark); }
+.detail p { margin: 0 0 5px; font-size: .8rem; color: var(--slate); overflow-wrap: anywhere; }
+.detail .foot { margin: 0; font-size: .74rem; color: var(--muted); line-height: 1.5; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: .78rem; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; overflow-wrap: anywhere; }
+.empty { padding: 30px 16px; text-align: center; color: var(--muted); font-size: .9rem; }
+.legend-note { margin: 12px 2px 0; font-size: .78rem; color: var(--muted); line-height: 1.55; }
+
+/* Citation & author */
+blockquote.cite {
+  margin: 0; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy);
+  border-radius: 10px; font-size: .95rem; color: var(--slate);
+}
+blockquote.cite p { margin: 0; }
+.cite-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.cite-grid > * { min-width: 0; }
+.cite-card h3 { margin-bottom: 4px; font-size: .98rem; }
+.cite-card p.hint { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
+.cite-card pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-top: 42px; margin: 0; }
+.author-card { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; margin-top: 20px; }
+.author-card > * { min-width: 0; }
+.author-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: .93rem; color: var(--slate); }
+.author-list strong { color: var(--ink); }
+.lic-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: .9rem; color: var(--slate); }
+.lic-list strong { color: var(--ink); }
+
+/* Footer */
+.site-footer { background: var(--navy); color: #cbd5e1; padding: 28px 0; font-size: .86rem; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.site-footer a { color: #5eead4; }
+.site-footer .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; }
+.site-footer .footer-brand svg { width: 24px; height: 24px; border-radius: 6px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 30px; padding: 46px 0 42px; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .repro-grid, .summary-grid, .author-card, .cite-grid { grid-template-columns: 1fr; }
+  .detail { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 20px; }
+  .file-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .container { width: min(1120px, 100% - 28px); }
+  html { scroll-padding-top: 64px; }
+  .brand span { display: none; }
+  .main-nav a { padding: 6px 8px; font-size: .86rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 24px; padding: 36px 0 32px; }
+  .hero-art { order: -1; padding: 10px 10px 8px; }
+  .lead { font-size: 1rem; }
+  .actions .btn { flex: 1 1 100%; justify-content: center; }
+  section { padding: 46px 0; }
+  .grid-2, .grid-3, .steps, .summary-grid { grid-template-columns: 1fr; }
+  .grid-2 > *, .grid-3 > *, .steps > *, .repro-grid > *, .summary-grid > *, .card, .panel, .stat, .step { min-width: 0; }
+  .table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .tabs { width: 100%; }
+  .tab { flex: 1 1 auto; justify-content: center; padding: 9px 10px; font-size: .84rem; }
+  .toolbar-top .btn-sm { flex: 1 1 auto; justify-content: center; }
+  .detail { grid-template-columns: 1fr; padding: 12px 14px 14px 16px; }
+  .stat .num { font-size: 1.55rem; }
+  pre { font-size: .78rem; padding: 12px 12px; }
+  .file-list > div { flex-wrap: wrap; gap: 2px 8px; }
+  .file-list code { white-space: normal; overflow-wrap: anywhere; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .card p, .card li, td, th, .detail p { overflow-wrap: anywhere; }
+  .hero-art figcaption { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="ap2-annotation-check home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="14" fill="#0F2A4A"/>
+        <line x1="7" y1="32" x2="57" y2="32" stroke="#9FB3C2" stroke-width="4" stroke-linecap="round"/>
+        <rect x="9" y="22" width="12" height="20" rx="2" fill="#C8D3DC"/>
+        <rect x="24" y="22" width="5" height="20" rx="1.5" fill="#16A0A0"/>
+        <rect x="32" y="22" width="12" height="20" rx="2" fill="#C8D3DC"/>
+        <rect x="47" y="23" width="8" height="18" rx="2" fill="#C8D3DC"/>
+      </svg>
+      <span>ap2-annotation-check</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Data</a>
+      <a href="#explore">Explore</a>
+      <a href="#reproduce">Reproduce</a>
+      <a href="#citation">Cite</a>
+      <a class="nav-cta" href="https://github.com/Bluewolf31666/ap2-annotation-check" rel="noopener">GitHub&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>v1.0.0 · Six Solanaceae genomes · AP2/ERF · PF00847</p>
+        <h1>ap2-annotation-check</h1>
+        <p class="tagline">Genome-based check of AP2/ERF gene annotations in six Solanaceae genomes</p>
+        <p class="lead">Sorts each candidate AP2/ERF locus into <b>annotation error</b>, <b>real degeneration</b>, <b>undetermined</b> or <b>consistent</b>. Models are rebuilt from the genome using cross-species guide proteins, so the call does not depend on the annotation being checked.</p>
+
+        <div class="badges" aria-label="Badges">
+          <a class="badge" href="https://doi.org/10.21203/rs.3.rs-12112418/v1" rel="noopener"><span class="b-k">Preprint DOI</span> <code>10.21203/rs.3.rs-12112418/v1</code></a>
+          <a class="badge" href="https://github.com/Bluewolf31666/ap2-annotation-check/releases/tag/v1.0.0" rel="noopener"><span class="b-k">Release</span> v1.0.0</a>
+          <a class="badge" href="#citation"><span class="b-k">License</span> MIT code · CC BY 4.0 data</a>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://doi.org/10.21203/rs.3.rs-12112418/v1" rel="noopener">Preprint ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/Bluewolf31666/ap2-annotation-check" rel="noopener">GitHub repository ↗</a>
+          <a class="btn btn-secondary" href="#results">Data &amp; results</a>
+          <a class="btn btn-secondary" href="#reproduce">Reproduce</a>
+        </div>
+
+        <ul class="facts" aria-label="Key facts">
+          <li>6 species + 1 alternative assembly</li>
+          <li>1,276 guide proteins</li>
+          <li>PF00847 HMM</li>
+          <li>9-nt VYL microexon</li>
+          <li>~22 min · 4 cores · 15 GB RAM</li>
+          <li>MIT code · CC BY 4.0 data</li>
+        </ul>
+      </div>
+
+      <figure class="hero-art">
+        <svg class="schematic" viewBox="0 0 560 404" role="img" aria-labelledby="schT schD" xmlns="http://www.w3.org/2000/svg">
+          <title id="schT">AP2/ERF annotation error: a missing 9-nt VYL microexon compared with a model rebuilt from the genome</title>
+          <desc id="schD">Top: the annotated gene model joins two exons and omits a 9-nt VYL microexon in the AP2 R1 domain. Bottom: the model rebuilt from the genome with cross-species guide proteins inserts the 9-nt microexon and the locus is called an annotation error.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#0f766e"/>
+            </marker>
+          </defs>
+
+          <!-- Track A: annotated model -->
+          <text x="24" y="34" class="s-label">Annotated gene model</text>
+          <text x="536" y="34" text-anchor="end" class="s-sub">AP2 R1 domain</text>
+          <line x1="24" y1="88" x2="536" y2="88" class="s-backbone"/>
+          <rect x="36" y="64" width="64" height="48" rx="6" class="s-exon"/>
+          <rect x="124" y="64" width="84" height="48" rx="6" class="s-exon"/>
+          <rect x="252" y="64" width="28" height="48" rx="5" class="s-miss"/>
+          <line x1="257" y1="67" x2="275" y2="109" class="s-missline"/>
+          <rect x="340" y="64" width="84" height="48" rx="6" class="s-exon"/>
+          <rect x="448" y="64" width="76" height="48" rx="6" class="s-exon"/>
+          <text x="266" y="131" text-anchor="middle" class="s-warn">9-nt VYL microexon missing</text>
+
+          <!-- Transition -->
+          <line x1="280" y1="148" x2="280" y2="190" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr)"/>
+          <text x="292" y="175" class="s-arrow">rebuilt from the genome · guide proteins (miniprot)</text>
+
+          <!-- Track B: rebuilt model -->
+          <text x="24" y="221" class="s-label">Model rebuilt from the genome</text>
+          <text x="536" y="221" text-anchor="end" class="s-sub">guides · miniprot · PF00847 score</text>
+          <line x1="24" y1="276" x2="536" y2="276" class="s-backbone"/>
+          <rect x="36" y="252" width="64" height="48" rx="6" class="s-exon"/>
+          <rect x="124" y="252" width="84" height="48" rx="6" class="s-exon"/>
+          <rect x="252" y="252" width="28" height="48" rx="5" class="s-vyl"/>
+          <text x="266" y="281" text-anchor="middle" class="s-vyltext">VYL</text>
+          <rect x="340" y="252" width="84" height="48" rx="6" class="s-exon"/>
+          <rect x="448" y="252" width="76" height="48" rx="6" class="s-exon"/>
+          <text x="266" y="325" text-anchor="middle" class="s-ok">9 nt microexon inserted</text>
+
+          <!-- Call chip -->
+          <rect x="150" y="350" width="260" height="36" rx="18" class="s-chip"/>
+          <text x="280" y="373" text-anchor="middle" class="s-chiptext">call: annotation_error</text>
+        </svg>
+        <figcaption><b>Figure.</b> An annotated model that lacks the 9-nt VYL microexon of the AP2 R1 domain. A model rebuilt from the genome with cross-species guide proteins inserts the microexon and the locus is called an <code>annotation_error</code> (preset <code>presets/AP2-VYL.env</code>).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section id="overview">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Overview</p>
+        <h2>What the check does</h2>
+        <p>Checks AP2/ERF gene models in six Solanaceae genome annotations and sorts each candidate locus into <b>annotation error</b>, <b>real degeneration</b>, <b>undetermined</b> or <b>consistent</b>. Models are rebuilt from the genome using cross-species guide proteins, so the call does not depend on the annotation being checked.</p>
+        <p class="species-line"><b>Species:</b> <i>Solanum pennellii</i> (Sp), <i>S. lycopersicum</i> (Sl), <i>S. tuberosum</i> (St), <i>S. melongena</i> (Sm), <i>Capsicum annuum</i> (Ca), <i>Nicotiana attenuata</i> (Na).</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="cls-card card ae">
+          <div class="cls-head"><span class="pill pill-ae">Call</span><code>annotation_error</code></div>
+          <p>An intact model that merges annotated genes (split model; ≥ 2 guide species), lies outside all annotated genes (missing gene), gains domain sequence over the annotation, or adds the preset microexon.</p>
+        </article>
+        <article class="cls-card card rd">
+          <div class="cls-head"><span class="pill pill-rd">Call</span><code>real_degeneration</code></div>
+          <p>No guide gives an intact model and no complete annotated gene explains the locus.</p>
+        </article>
+        <article class="cls-card card ud">
+          <div class="cls-head"><span class="pill pill-ud">Call</span><code>undetermined</code></div>
+          <p>As an annotation error, but RNA covers the locus and supports &lt; half of the model introns, the model needs an assumed gap length, fails model QC, is a repeated-domain ORF or a domain fragment, or the annotation carries a same-length substitute for the microexon motif.</p>
+        </article>
+        <article class="cls-card card cs">
+          <div class="cls-head"><span class="pill pill-ok">Call</span><code>consistent</code></div>
+          <p>Everything else.</p>
+        </article>
+      </div>
+
+      <div class="notice" role="note" aria-label="RNA layer note">
+        <div>
+          <p><strong>The RNA layer does not rewrite the genome-based calls.</strong> Stage 7 applies one per-target RNA verdict on top of them and writes <code>calls_after_RNA.tsv</code>: <code>annotation_error</code> + separate transcripts → <code>undetermined</code>; <code>undetermined</code> + separate transcripts → <code>consistent</code>; <code>undetermined</code> + confirmed error → <code>annotation_error</code>. “Separate transcripts” counts only when every annotated gene spanned by the model has ≥ 5 primary reads (MAPQ ≥ 1); other verdicts are recorded without changing the call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section id="how" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2>From genome to call, independent of the annotation</h2>
+        <p>A six-frame ORF/HMM scan and spliced alignment of 1,276 guide proteins start from the genome sequence. A model is rebuilt at every candidate locus, refined with RNA junctions, and classified. Optional checks compare an independent assembly and ortholog presence across genomes.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-top"><span class="stage">Stage 1–2</span><code class="cmd">01_genome_scan.sh</code></div>
+          <p>6-frame ORF scan with PF00847; miniprot alignment of the guide set.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="stage">Stage 2b</span><code class="cmd">02_genome_ap2.py</code></div>
+          <p>Candidate loci: unannotated hits and flagged annotated genes.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="stage">Stage 3</span><code class="cmd">03_restore_models.py</code></div>
+          <p>Model rebuild per locus from guides; microexon rescue; ranking.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="stage">Stage 4</span><code class="cmd">04_rna_classify.py</code></div>
+          <p>RNA junction refinement and the call.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="stage">Stage 4b</span><code class="cmd">04b_alt_assembly.py</code></div>
+          <p>Defects checked in an independent assembly (when <code>&lt;sp&gt;_alt.fa</code> exists).</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="stage">Stage 5</span><code class="cmd">05_ortholog_presence.py</code></div>
+          <p>Group presence/absence across genomes.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="stage">Stage 6</span><code class="cmd">06_summarize.py</code></div>
+          <p>Summary and comparison with the hand-curated calls.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="stage">Stage 7</span><code class="cmd">07a_gene_reads.py</code> <code class="cmd">07_rna_layer.py</code></div>
+          <p>Per-target RNA verdicts (when <code>RNA_JUDGEMENT</code> is set).</p>
+        </article>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px">
+        <article class="card">
+          <h3>Microexon preset</h3>
+          <p style="margin-top:6px"><code>presets/AP2-VYL.env</code> — the gene-family preset used for all published runs (AP2/ERF, PF00847).</p>
+          <ul>
+            <li><code>MICROEXON_MOTIF='[VI][YF][LM]'</code> — residues the inserted microexon must encode (Val-Tyr-Leu)</li>
+            <li><code>MICROEXON_LEN=9</code> nt</li>
+            <li><code>GUIDE_MOTIF='[VI][YF][LM]G[GA][YF]D'</code> — R1 context a guide must carry to count as microexon evidence</li>
+            <li><code>PFAM_HMM=ref/AP2.hmm</code> — PF00847 (Pfam, CC0)</li>
+            <li><code>MOTIF_FREE_MICROEXON=0</code>; <code>MOTIF_FREE_BITS=9</code> — domain-score-only scan off by default</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Model rebuild (stage 3)</h3>
+          <p style="margin-top:6px">At each locus the guides are realigned and a model is built from the genome:</p>
+          <ul>
+            <li>realign guides to the locus window with miniprot (4,000 bp flanks)</li>
+            <li>try short AG..GT segments as missing microexons (alignment-score gain ≥ <code>MIN_GAIN</code> 8)</li>
+            <li>add the preset 9-nt VYL exon when it raises the PF00847 score (≥ <code>VYL_MIN_BITS</code> 3) without a stop codon</li>
+            <li>extend to a start Met</li>
+            <li>rank candidates (intact, domain count, microexon support, length vs guides, no gap edit, start Met, length) and keep the best</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Independent &amp; RNA checks</h3>
+          <ul style="margin-top:6px">
+            <li><b>Stage 4b:</b> each stop codon and non-canonical splice site of a <code>real_degeneration</code> model is looked up in an independent assembly (minimap2 <code>asm5</code>, ±10 bp identical = same defect). A defect absent from the other assembly turns the call into <code>undetermined</code>; a filled gap that gives an intact model turns an undetermined gap call into <code>annotation_error</code>. Pepper: <code>Ca_alt.fa</code> (UCD10Xv1.1, GCA_002878395.3).</li>
+            <li><b>Stage 5:</b> a query is present in genome Y if one of its alignments is at its reciprocal best locus or its best alignment has identity ≥ <code>PRESENT_IDENT</code> 0.75.</li>
+            <li><b>RNA rules:</b> a junction is supported if ≥ 2 reads match the model intron exactly; &lt; 10 aligned reads and no supported junction = <code>RNA_no_expression</code> and the genome call is kept — absence of reads is never used as evidence (<code>project/rna/RNA_DECISION_RULES.md</code>).</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DATA & RESULTS ===================== -->
+  <section id="results">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Data in this repository</p>
+        <h2>Verified summary &amp; species breakdown</h2>
+        <p>Every number below is counted directly from the files in this repository at v1.0.0. The pipeline outputs (<code>all_calls.tsv</code>, <code>SUMMARY.md</code>, …) are produced by a run and are not stored here; the repository holds the reference inputs, the RNA verdicts and the hand-curated check set.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="num">6 <em>+ 1</em></span>
+          <span class="label">Solanaceae genomes (Sp, Sl, St, Sm, Ca, Na) plus the pepper alternative assembly UCD10Xv1.1 (<code>Ca_alt.fa</code>)</span>
+        </div>
+        <div class="stat">
+          <span class="num">1,276</span>
+          <span class="label">guide AP2/ERF proteins in <code>ref/query_proteins.faa</code>: 1,131 from the six species + 145 <i>Arabidopsis thaliana</i></span>
+        </div>
+        <div class="stat">
+          <span class="num">1,131</span>
+          <span class="label">annotated AP2/ERF genes across the six <code>ref/annotation/&lt;sp&gt;/genes.csv</code> tables (170–212 per species)</span>
+        </div>
+        <div class="stat">
+          <span class="num">392</span>
+          <span class="label">structural flags of annotated genes in <code>ref/annotation/restore_flags.csv</code> for the six species (422 rows including Arabidopsis)</span>
+        </div>
+        <div class="stat">
+          <span class="num">19</span>
+          <span class="label">hand-curated calls in <code>ref/curated/expected_calls.tsv</code> used as a check; 18 restored proteins in <code>restored_genome_curated18.faa</code></span>
+        </div>
+        <div class="stat">
+          <span class="num">89</span>
+          <span class="label">RNA targets in <code>ref/rna_layer/rna_judgement.tsv</code>: 78 in the six Solanaceae + 8 rice (Os) + 3 Arabidopsis; 18 BAMs (3 runs × 6 species)</span>
+        </div>
+      </div>
+
+      <h3 style="margin-top:34px">Six Solanaceae genomes</h3>
+      <div class="table-wrap" style="margin-top:12px">
+        <table class="species-tbl" aria-label="Species breakdown of the repository tables">
+          <thead>
+            <tr>
+              <th scope="col">Code</th>
+              <th scope="col">Species</th>
+              <th scope="col">Assembly · source (<code>genomes.tsv</code>)</th>
+              <th scope="col" class="num">Annotated genes<br>(<code>genes.csv</code>)</th>
+              <th scope="col" class="num">Guide proteins<br>(<code>query_proteins.faa</code>)</th>
+              <th scope="col" class="num">Structural flags<br>(<code>restore_flags.csv</code>)</th>
+              <th scope="col" class="num">RNA targets<br>(<code>rna_judgement.tsv</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sp-code">Sp</span></td>
+              <td><i>Solanum pennellii</i></td>
+              <td>SPENNV200 (GCF_001406875.1) · NCBI RefSeq</td>
+              <td class="num">170</td>
+              <td class="num">170</td>
+              <td class="num">44</td>
+              <td class="num">10 <span class="sub-line">AE 6 · RD 1 · UD 3</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-code">Sl</span></td>
+              <td><i>Solanum lycopersicum</i> <span class="sub-line">tomato</span></td>
+              <td>SL4.0 (GCA_000188115.5) · Ensembl Plants</td>
+              <td class="num">170</td>
+              <td class="num">170</td>
+              <td class="num">84</td>
+              <td class="num">13 <span class="sub-line">AE 10 · RD 1 · UD 2</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-code">St</span></td>
+              <td><i>Solanum tuberosum</i> <span class="sub-line">potato</span></td>
+              <td>SolTub_3.0 (DM 1-3 516 R44, PGSC v4.03) · Ensembl Plants</td>
+              <td class="num">212</td>
+              <td class="num">212</td>
+              <td class="num">84</td>
+              <td class="num">16 <span class="sub-line">AE 10 · RD 2 · UD 4</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-code">Sm</span></td>
+              <td><i>Solanum melongena</i> <span class="sub-line">eggplant</span></td>
+              <td>HQ-1315 reference (SME-HQ) · Li et al. 2021</td>
+              <td class="num">180</td>
+              <td class="num">180</td>
+              <td class="num">53</td>
+              <td class="num">9 <span class="sub-line">AE 7 · RD 1 · UD 1</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-code">Ca</span></td>
+              <td><i>Capsicum annuum</i> <span class="sub-line">pepper</span></td>
+              <td>CM334 ASM51225v2 · Ensembl Plants<span class="sub-line">alt: UCD10Xv1.1 (GCA_002878395.3) · NCBI GenBank</span></td>
+              <td class="num">197</td>
+              <td class="num">197</td>
+              <td class="num">70</td>
+              <td class="num">22 <span class="sub-line">AE 12 · RD 6 · UD 4</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-code">Na</span></td>
+              <td><i>Nicotiana attenuata</i></td>
+              <td>NIATTr2 (GCF_001879085.1) · NCBI RefSeq</td>
+              <td class="num">202</td>
+              <td class="num">202</td>
+              <td class="num">57</td>
+              <td class="num">8 <span class="sub-line">AE 5 · RD 1 · UD 2</span></td>
+            </tr>
+            <tr class="total">
+              <td colspan="3">Total (six species)</td>
+              <td class="num">1,131</td>
+              <td class="num">1,131</td>
+              <td class="num">392</td>
+              <td class="num">78 <span class="sub-line">AE 50 · RD 12 · UD 16</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">RNA targets are rows of <code>ref/rna_layer/rna_judgement.tsv</code>; AE = <code>annotation_error</code>, RD = <code>real_degeneration</code>, UD = <code>undetermined</code> in the column <code>v2_call</code>. Also in the repository: <i>Arabidopsis thaliana</i> (<code>ref/annotation/At/genes.csv</code>, 145 genes; 145 proteins in the guide set; 30 restore flags) and 11 RNA-layer targets outside the six species (8 rice <code>Os_*</code>, 3 <code>At_*</code>); <code>07_rna_layer.py</code> applies verdicts only to the six Solanaceae. Assemblies, sources and MD5 checksums of the FASTA files as used are in <code>genomes.tsv</code>.</p>
+
+      <div class="summary-grid">
+        <div class="card">
+          <h3>RNA layer verdicts — 78 targets in the six Solanaceae</h3>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="table-simple" aria-label="RNA verdict counts">
+              <thead><tr><th scope="col"><code>rna_verdict</code></th><th scope="col" class="num">Targets</th></tr></thead>
+              <tbody>
+                <tr><td><code>confirmed_annotation_error</code></td><td class="num">26</td></tr>
+                <tr><td><code>RNA_no_expression</code></td><td class="num">17</td></tr>
+                <tr><td><code>RNA_inconclusive</code></td><td class="num">10</td></tr>
+                <tr><td><code>annotation_supported (separate transcripts)</code></td><td class="num">9</td></tr>
+                <tr><td><code>review: alternative splicing may bypass defect</code></td><td class="num">6</td></tr>
+                <tr><td><code>confirmed_expressed_unannotated_gene</code></td><td class="num">4</td></tr>
+                <tr><td><code>confirmed_joined_transcript</code> (splice sites differ from model; manual check)</td><td class="num">4</td></tr>
+                <tr><td><code>transcribed_pseudogene</code></td><td class="num">2</td></tr>
+                <tr class="total"><td>Total</td><td class="num">78</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The other 11 rows of <code>rna_judgement.tsv</code> are targets outside the six species: rice (Os, 8 targets: 5 <code>confirmed_annotation_error</code>, 1 <code>RNA_inconclusive</code>, 2 <code>control_ok</code>) and Arabidopsis (At, 3 targets: 2 <code>RNA_inconclusive</code>, 1 <code>partially_supported (manual check)</code>) — see the explorer below.</p>
+        </div>
+        <div class="card">
+          <h3>Hand-curated check set — 19 calls</h3>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="table-simple" aria-label="Curated call counts">
+              <thead><tr><th scope="col"><code>curated_call</code></th><th scope="col" class="num">Calls</th></tr></thead>
+              <tbody>
+                <tr><td><code>annotation_error</code></td><td class="num">16</td></tr>
+                <tr><td><code>real_degeneration</code></td><td class="num">2</td></tr>
+                <tr><td><code>undetermined</code></td><td class="num">1</td></tr>
+                <tr class="total"><td>Total</td><td class="num">19</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><code>ref/curated/expected_calls.tsv</code>: St 9 · Ca 4 · Sl 3 · Na 2 · Sp 1. 18 of the 19 calls name a restored protein in <code>ref/curated/restored_genome_curated18.faa</code> (18 sequences); <code>T459_34069</code> (Ca, <code>real_degeneration</code>) has none. <code>06_summarize.py</code> compares the run's calls with this set and writes the comparison into <code>SUMMARY.md</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPLORE ===================== -->
+  <section id="explore" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Interactive tables</p>
+        <h2>Explore the checks</h2>
+        <p>Two compact tables from the repository, embedded as they are: the per-target RNA layer verdicts (<code>ref/rna_layer/rna_judgement.tsv</code>, 89 rows) and the hand-curated calls used as a check (<code>ref/curated/expected_calls.tsv</code>, 19 rows). Search, filter by chips, sort by column, and click a row for its full detail.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Table views">
+        <button type="button" class="tab" role="tab" id="tab-rna" aria-controls="panel-rna" aria-selected="true" tabindex="0" data-view="rna">RNA layer <b>89</b></button>
+        <button type="button" class="tab" role="tab" id="tab-cur" aria-controls="panel-cur" aria-selected="false" tabindex="-1" data-view="cur">Curated calls <b>19</b></button>
+      </div>
+
+      <!-- RNA panel -->
+      <div class="tab-panel" id="panel-rna" role="tabpanel" aria-labelledby="tab-rna">
+        <div class="toolbar">
+          <div class="toolbar-top">
+            <div class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+              <input id="rna-q" type="search" placeholder="Search target, call, verdict, reason, detail…" aria-label="Search RNA targets" autocomplete="off">
+            </div>
+            <button class="btn btn-light btn-sm" id="rna-reset" type="button">Reset</button>
+            <a class="btn btn-light btn-sm" href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/rna_layer/rna_judgement.tsv" rel="noopener">rna_judgement.tsv ↗</a>
+          </div>
+          <div class="chip-row" aria-label="Filter by species">
+            <span class="chip-label">Species</span>
+            <div class="chips" id="rna-sp-chips">
+              <button class="chip active" type="button" data-sp="all" aria-pressed="true">All <b>89</b></button>
+              <button class="chip" type="button" data-sp="Sp" aria-pressed="false">Sp <b>10</b></button>
+              <button class="chip" type="button" data-sp="Sl" aria-pressed="false">Sl <b>13</b></button>
+              <button class="chip" type="button" data-sp="St" aria-pressed="false">St <b>16</b></button>
+              <button class="chip" type="button" data-sp="Sm" aria-pressed="false">Sm <b>9</b></button>
+              <button class="chip" type="button" data-sp="Ca" aria-pressed="false">Ca <b>22</b></button>
+              <button class="chip" type="button" data-sp="Na" aria-pressed="false">Na <b>8</b></button>
+              <button class="chip" type="button" data-sp="Os" aria-pressed="false">Os <b>8</b></button>
+              <button class="chip" type="button" data-sp="At" aria-pressed="false">At <b>3</b></button>
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Filter by RNA verdict category">
+            <span class="chip-label">Verdict</span>
+            <div class="chips" id="rna-cat-chips">
+              <button class="chip active" type="button" data-cat="all" aria-pressed="true">All <b>89</b></button>
+              <button class="chip" type="button" data-cat="confirmed" aria-pressed="false">Confirmed error <b>39</b></button>
+              <button class="chip" type="button" data-cat="supported" aria-pressed="false">Annotation supported <b>9</b></button>
+              <button class="chip" type="button" data-cat="none" aria-pressed="false">No expression <b>17</b></button>
+              <button class="chip" type="button" data-cat="inconclusive" aria-pressed="false">Inconclusive / review <b>20</b></button>
+              <button class="chip" type="button" data-cat="other" aria-pressed="false">Other <b>4</b></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-line">
+          <span id="rna-count" aria-live="polite">Showing 89 of 89 targets</span>
+          <span>Aligned reads = RNA-seq reads aligned to the target region · introns supported = model introns with ≥ 2 exact junction reads (all runs pooled)</span>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="RNA layer table" tabindex="0">
+          <table class="cases" id="rna-tbl">
+            <thead>
+              <tr>
+                <th data-sort="sp" scope="col">Species <span class="arrow"></span></th>
+                <th data-sort="t" scope="col">Target <span class="arrow"></span></th>
+                <th data-sort="c" scope="col">Genome call <span class="arrow"></span></th>
+                <th data-sort="v" scope="col">RNA verdict <span class="arrow"></span></th>
+                <th data-sort="n" scope="col" style="text-align:right">Aligned reads <span class="arrow"></span></th>
+                <th data-sort="i" scope="col" style="text-align:right">Introns supported <span class="arrow"></span></th>
+              </tr>
+            </thead>
+            <tbody id="rna-tbody"></tbody>
+          </table>
+        </div>
+        <p class="legend-note">Species: Sp <i>Solanum pennellii</i> · Sl <i>S. lycopersicum</i> · St <i>S. tuberosum</i> · Sm <i>S. melongena</i> · Ca <i>Capsicum annuum</i> · Na <i>Nicotiana attenuata</i> · Os rice · At <i>Arabidopsis thaliana</i>. <b>Genome call</b> is <code>v2_call</code> (the genome-based call recorded for the target; Os/At include <code>control/check</code> rows). <b>RNA verdict</b> is <code>rna_verdict</code>; the raw strings are shown in the expanded row together with <code>v2_reason</code>, <code>detail</code> and <code>reads_per_intron</code>. Verdict categories: <b>Confirmed error</b> = <code>confirmed_*</code>; <b>Annotation supported</b> = <code>annotation_supported*</code>; <b>No expression</b> = <code>RNA_no_expression</code>; <b>Inconclusive / review</b> = <code>RNA_inconclusive</code>, <code>review:*</code>, <code>partially_supported*</code>; <b>Other</b> = <code>transcribed_pseudogene</code>, <code>control_ok</code>.</p>
+      </div>
+
+      <!-- Curated panel -->
+      <div class="tab-panel" id="panel-cur" role="tabpanel" aria-labelledby="tab-cur" hidden>
+        <div class="toolbar">
+          <div class="toolbar-top">
+            <div class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+              <input id="cur-q" type="search" placeholder="Search locus, detail, protein…" aria-label="Search curated calls" autocomplete="off">
+            </div>
+            <button class="btn btn-light btn-sm" id="cur-reset" type="button">Reset</button>
+            <a class="btn btn-light btn-sm" href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/ref/curated/expected_calls.tsv" rel="noopener">expected_calls.tsv ↗</a>
+          </div>
+          <div class="chip-row" aria-label="Filter by species">
+            <span class="chip-label">Species</span>
+            <div class="chips" id="cur-sp-chips">
+              <button class="chip active" type="button" data-sp="all" aria-pressed="true">All <b>19</b></button>
+              <button class="chip" type="button" data-sp="St" aria-pressed="false">St <b>9</b></button>
+              <button class="chip" type="button" data-sp="Ca" aria-pressed="false">Ca <b>4</b></button>
+              <button class="chip" type="button" data-sp="Sl" aria-pressed="false">Sl <b>3</b></button>
+              <button class="chip" type="button" data-sp="Na" aria-pressed="false">Na <b>2</b></button>
+              <button class="chip" type="button" data-sp="Sp" aria-pressed="false">Sp <b>1</b></button>
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Filter by curated call">
+            <span class="chip-label">Call</span>
+            <div class="chips" id="cur-call-chips">
+              <button class="chip active" type="button" data-call="all" aria-pressed="true">All <b>19</b></button>
+              <button class="chip" type="button" data-call="annotation_error" aria-pressed="false">annotation_error <b>16</b></button>
+              <button class="chip" type="button" data-call="real_degeneration" aria-pressed="false">real_degeneration <b>2</b></button>
+              <button class="chip" type="button" data-call="undetermined" aria-pressed="false">undetermined <b>1</b></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-line">
+          <span id="cur-count" aria-live="polite">Showing 19 of 19 calls</span>
+          <span>Hand-curated calls of the study, used as a check on the pipeline (<code>ref/curated/expected_calls.tsv</code>)</span>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Curated calls table" tabindex="0">
+          <table class="cases cur" id="cur-tbl">
+            <thead>
+              <tr>
+                <th data-sort="sp" scope="col">Species <span class="arrow"></span></th>
+                <th data-sort="k" scope="col">Locus / gene key <span class="arrow"></span></th>
+                <th data-sort="c" scope="col">Curated call <span class="arrow"></span></th>
+                <th scope="col">Curated detail</th>
+                <th scope="col">Curated protein</th>
+              </tr>
+            </thead>
+            <tbody id="cur-tbody"></tbody>
+          </table>
+        </div>
+        <p class="legend-note">Keys are gene IDs or genomic positions as written in the table (for example <code>PGSC0003DMG401021429</code>, <code>2:14350685</code>, <code>NC_028642.1:49303615</code>). “Curated protein” names the sequence in <code>ref/curated/restored_genome_curated18.faa</code>; a dash means none is listed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REPRODUCE ===================== -->
+  <section id="reproduce">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Reproduce</p>
+        <h2>Install, run, and verify</h2>
+        <p>Everything runs from <code>run_pipeline.sh</code> with the pinned environment in <code>environment.yml</code>. A full run of all six species takes about 22 min on 4 cores with 15 GB RAM.</p>
+      </div>
+
+      <div class="repro-grid">
+        <div class="panel">
+          <h3>Install &amp; run</h3>
+          <p><code>setup_env.sh</code> uses micromamba, mamba or conda if one is installed, and otherwise downloads micromamba into <code>bin/</code>. Tested on Linux with the versions pinned in <code>environment.yml</code>.</p>
+          <pre><code>bash setup_env.sh            # creates the 'ap2check' environment from environment.yml
+micromamba activate ap2check # or: conda activate ap2check</code></pre>
+          <p style="margin-top:12px">Reproduce the published results with the settings of the published run (<code>presets/paper.env</code>):</p>
+          <pre><code>CONFIG=presets/paper.env bash run_pipeline.sh &lt;genomes_dir&gt; &lt;work_dir&gt; &lt;out_dir&gt;</code></pre>
+          <p><code>genomes_dir</code> must contain <code>Sp.fa Sl.fa St.fa Sm.fa Ca.fa Na.fa</code> (sources and MD5 in <code>genomes.tsv</code>). For the pepper alternative-assembly check, add <code>Ca_alt.fa</code> (UCD10Xv1.1) and optionally a minimap2 index <code>Ca_alt.mmi</code>. Stage 1–2 outputs in <code>work_dir</code> are reused when present. Species can be given as extra arguments to run a subset.</p>
+        </div>
+        <div class="panel">
+          <h3>Inputs, outputs &amp; published-run settings</h3>
+          <p>Main outputs in <code>out_dir</code>:</p>
+          <ul class="checklist">
+            <li><code>all_calls.tsv</code> — every locus call</li>
+            <li><code>&lt;sp&gt;/final/classification.tsv</code>, <code>&lt;sp&gt;/final/final_models.faa</code></li>
+            <li><code>ortholog_presence.tsv</code> — group presence/absence across genomes</li>
+            <li><code>SUMMARY.md</code> — includes the comparison with the hand-curated calls</li>
+            <li>with the RNA layer: <code>calls_after_RNA.tsv</code></li>
+          </ul>
+          <p style="margin-top:12px"><code>presets/paper.env</code> (settings of the published run, sourced after the gene-family preset):</p>
+          <pre><code>export NONDM_RUNS=St__SRR35978973,St__SRR35978975   # potato runs not from the reference genotype (DM): junction counts only
+export RNA_JUDGEMENT=$P/ref/rna_layer/rna_judgement.tsv
+export RNA_TARGETS=$P/ref/rna_layer/targets_all.fa
+export RNA_BAM_DIR=$P/ref/rna_layer</code></pre>
+        </div>
+      </div>
+
+      <h3 style="margin-top:30px">Stages</h3>
+      <div class="table-wrap" style="margin-top:12px">
+        <table class="table-simple" aria-label="Pipeline stages">
+          <thead><tr><th scope="col">Stage</th><th scope="col">Script</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td>1–2</td><td><code>01_genome_scan.sh</code></td><td>6-frame ORF scan with PF00847; miniprot alignment of the guide set</td></tr>
+            <tr><td>2b</td><td><code>02_genome_ap2.py</code></td><td>Candidate loci (unannotated hits, flagged annotated genes)</td></tr>
+            <tr><td>3</td><td><code>03_restore_models.py</code></td><td>Model rebuild per locus from guides; microexon rescue; ranking</td></tr>
+            <tr><td>4</td><td><code>04_rna_classify.py</code></td><td>RNA junction refinement and the call</td></tr>
+            <tr><td>4b</td><td><code>04b_alt_assembly.py</code></td><td>Defects checked in an independent assembly (when <code>&lt;sp&gt;_alt.fa</code> exists)</td></tr>
+            <tr><td>5</td><td><code>05_ortholog_presence.py</code></td><td>Group presence/absence across genomes</td></tr>
+            <tr><td>6</td><td><code>06_summarize.py</code></td><td>Summary and comparison with the hand-curated calls</td></tr>
+            <tr><td>7</td><td><code>07a_gene_reads.py</code>, <code>07_rna_layer.py</code></td><td>Per-target RNA verdicts (when <code>RNA_JUDGEMENT</code> is set)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>Options (environment variables) &amp; cutoffs</summary>
+        <div class="table-wrap" style="margin-top:10px">
+          <table class="table-simple" aria-label="Options">
+            <thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>PRESET</code></td><td><code>presets/AP2-VYL.env</code></td><td>Gene-family preset: microexon motif and length, guide motif, Pfam HMM</td></tr>
+              <tr><td><code>CONFIG</code></td><td>none</td><td>Extra settings file; <code>presets/paper.env</code> gives the published run</td></tr>
+              <tr><td><code>BIN</code></td><td>folder of <code>hmmsearch</code> on PATH</td><td>Where the tools are</td></tr>
+              <tr><td><code>MP_CHUNK_BP</code></td><td><code>600000000</code></td><td>Genome chunk size for miniprot; lower it if memory runs out</td></tr>
+              <tr><td><code>EXTRA_QUERY</code></td><td>none</td><td>Extra guide proteins (FASTA, headers <code>Species|gene</code>)</td></tr>
+              <tr><td><code>ALLOW_SELF_GUIDES</code></td><td><code>0</code></td><td>1 = use same-species paralogs when fewer than 3 guides align</td></tr>
+              <tr><td><code>GUIDE_QC</code></td><td><code>1</code></td><td>Drop guides lacking the motif most guides carry; non-motif microexons need guides from ≥ 2 species</td></tr>
+              <tr><td><code>MODEL_QC</code></td><td><code>1</code></td><td>Length cap vs guides, start-Met extension, keep complete annotations</td></tr>
+              <tr><td><code>MOTIF_FREE_MICROEXON</code></td><td><code>0</code></td><td>1 = also scan for microexons by domain score only (<code>MOTIF_FREE_BITS</code>, 9)</td></tr>
+              <tr><td><code>ALT_INDEX</code></td><td><code>&lt;sp&gt;_alt.mmi</code> if present</td><td>minimap2 index of the alternative assembly</td></tr>
+              <tr><td><code>NONDM_RUNS</code></td><td>none</td><td>RNA runs not from the reference genotype (used for junctions only)</td></tr>
+              <tr><td><code>RNA_JUDGEMENT</code>, <code>RNA_TARGETS</code>, <code>RNA_BAM_DIR</code></td><td>none</td><td>Inputs of the RNA layer (bundled in <code>ref/rna_layer/</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note"><b>Cutoffs:</b> <code>MIN_GAIN</code> 8, <code>VYL_MIN_BITS</code> 3, <code>INTACT_IDENT</code> 0.70, <code>INTACT_COV</code> 0.90, <code>MIN_HMM_GAIN</code> 20, <code>MAX_INTRON</code> 25000, <code>PRESENT_IDENT</code> 0.75, <code>MAX_LEN_RATIO</code> 1.4, <code>MIN_NEWGENE_FRAC</code> 0.7, <code>DUP_OVERLAP</code> 0.9, <code>MIN_GENE_READS</code> 5.</p>
+      </details>
+
+      <h3 style="margin-top:30px">Repository map</h3>
+      <div class="file-list" style="margin-top:10px">
+        <div><code>run_pipeline.sh</code><span>pipeline driver (bash): scan, candidates, rebuild, classify, alt assembly, presence, summary, RNA layer</span></div>
+        <div><code>setup_env.sh</code>, <code>environment.yml</code><span>conda env <code>ap2check</code>: Python 3.11, miniprot 0.18, hmmer 3.4, emboss 6.6.0, seqkit 2.14.0, samtools 1.25, minimap2 2.31, blast 2.17.0, biopython 1.88, pysam 0.24.1 (conda-forge, bioconda)</span></div>
+        <div><code>genomes.tsv</code><span>species, assembly, source and MD5 of the genome FASTA files as used</span></div>
+        <div><code>presets/AP2-VYL.env</code><span>AP2/ERF gene-family preset: 9-nt VYL microexon, guide motif, PF00847 HMM</span></div>
+        <div><code>presets/paper.env</code><span>settings of the published run (NONDM_RUNS, RNA_JUDGEMENT, RNA_TARGETS, RNA_BAM_DIR)</span></div>
+        <div><code>scripts/</code><span>stages 00–07: <code>00_build_query.py</code>, <code>00_coords_from_gff.py</code>, <code>01_genome_scan.sh</code>, <code>02_genome_ap2.py</code>, <code>03_restore_models.py</code>, <code>04_rna_classify.py</code>, <code>04b_alt_assembly.py</code>, <code>05_ortholog_presence.py</code>, <code>06_summarize.py</code>, <code>07a_gene_reads.py</code>, <code>07_rna_layer.py</code>, <code>split_by_size.py</code>, <code>utils/</code></span></div>
+        <div><code>ref/query_proteins.faa</code><span>guide set: 1,276 AP2/ERF proteins (six Solanaceae 1,131 + Arabidopsis 145)</span></div>
+        <div><code>ref/AP2.hmm</code><span>Pfam PF00847 model (CC0)</span></div>
+        <div><code>ref/annotation/&lt;sp&gt;/coords.tsv</code><span>gene, seqid, start, end, strand</span></div>
+        <div><code>ref/annotation/&lt;sp&gt;/genes.csv</code><span>annotated AP2/ERF genes: transcript, length, domain count and class</span></div>
+        <div><code>ref/annotation/restore_flags.csv</code><span>structural flags of annotated genes (N/C truncation, missing domain part, no start Met, fusion, split model, …): 422 rows</span></div>
+        <div><code>ref/rna/</code><span>RNA junction (<code>junctions_hybrid_clean.tsv</code>, 322 rows) and coverage (<code>coverage_wholegenome.tsv</code>, 78 rows, 28 runs) tables; <code>targets_Ca/Na/Sl/Sp/St.fa</code></span></div>
+        <div><code>ref/rna_layer/</code><span>RNA verdicts (<code>rna_judgement.tsv</code>, 89 targets), target regions (<code>targets_all.fa</code>) and 18 indexed BAMs (3 runs per species)</span></div>
+        <div><code>ref/curated/</code><span>hand-curated calls used as a check: <code>expected_calls.tsv</code> (19 calls), <code>restored_genome_curated18.faa</code> (18 proteins)</span></div>
+        <div><code>project/</code><span>study-specific helpers kept as a record: <code>prepare_genomes_from_uploads.sh</code>, <code>rna/</code> (notebook, decision rules, <code>judge_rna.py</code>, targets metadata), <code>08_domain_classes.py</code>, <code>09_id_crosswalk.py</code>, <code>make_vyl_omission_table.py</code></span></div>
+        <div><code>LICENSE</code>, <code>LICENSE-DATA</code><span>MIT for code; CC BY 4.0 for the data tables in <code>ref/curated/</code>, <code>ref/rna/</code> and <code>ref/rna_layer/</code></span></div>
+      </div>
+
+      <div class="notice" role="note" aria-label="Limits" style="margin-top:22px">
+        <div>
+          <p><strong>Limits.</strong> This version reproduces the study's six species. <code>genes.csv</code> and <code>restore_flags.csv</code> are fixed tables from an earlier step of the study, and species lists are written into <code>02_genome_ap2.py</code>, <code>06_summarize.py</code>, <code>07_rna_layer.py</code> and the stage-5 loop in <code>run_pipeline.sh</code>. A new species or gene family needs these inputs and code edits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CITATION ===================== -->
+  <section id="citation" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Citation, license &amp; author</p>
+        <h2>Cite this work</h2>
+      </div>
+
+      <blockquote class="cite">
+        <p>Choi HH (2026). Annotation errors masquerade as domain defects: gene-level verification of AP2/ERF classification in six Solanaceae genomes. Research Square preprint. <a href="https://doi.org/10.21203/rs.3.rs-12112418/v1" rel="noopener">https://doi.org/10.21203/rs.3.rs-12112418/v1</a></p>
+      </blockquote>
+      <p class="table-note">Preprint posted 2026-12-20 · CC BY 4.0 · not peer reviewed. The repository is archived as GitHub release <a href="https://github.com/Bluewolf31666/ap2-annotation-check/releases/tag/v1.0.0" rel="noopener">v1.0.0</a> (2026-12-14).</p>
+
+      <div class="cite-grid">
+        <div class="cite-card">
+          <h3>BibTeX</h3>
+          <p class="hint">Preprint citation</p>
+          <pre><code>@misc{Choi2026AP2ERF,
+  author       = {Choi, Hyeon Ho},
+  title        = {Annotation errors masquerade as domain defects: gene-level verification of AP2/ERF classification in six Solanaceae genomes},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Research Square},
+  doi          = {10.21203/rs.3.rs-12112418/v1},
+  url          = {https://doi.org/10.21203/rs.3.rs-12112418/v1},
+  note         = {Preprint, posted 2026-12-20; not peer reviewed}
+}</code></pre>
+        </div>
+        <div class="cite-card">
+          <h3>APA</h3>
+          <p class="hint">Preprint citation and software citation</p>
+          <pre><code>Choi, H. H. (2026). Annotation errors masquerade as domain defects: gene-level verification of AP2/ERF classification in six Solanaceae genomes [Preprint]. Research Square. https://doi.org/10.21203/rs.3.rs-12112418/v1
+
+Choi, H. H. (2026). ap2-annotation-check (v1.0.0) [Computer software]. GitHub. https://github.com/Bluewolf31666/ap2-annotation-check</code></pre>
+        </div>
+      </div>
+
+      <div class="author-card">
+        <div class="panel">
+          <h3>Author &amp; contact</h3>
+          <ul class="author-list">
+            <li><strong>Hyeon Ho Choi</strong></li>
+            <li>Independent researcher</li>
+            <li>Incheon, Republic of Korea</li>
+            <li>ORCID: <a href="https://orcid.org/0000-0003-4248-4587" rel="noopener">0000-0003-4248-4587</a></li>
+            <li>GitHub: <a href="https://github.com/Bluewolf31666" rel="noopener">Bluewolf31666</a></li>
+          </ul>
+        </div>
+        <div class="panel" id="license">
+          <h3>License</h3>
+          <ul class="lic-list">
+            <li><strong>Code — MIT</strong> (<a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/LICENSE" rel="noopener"><code>LICENSE</code></a>, Copyright (c) 2026 Bluewolf31666).</li>
+            <li><strong>Data tables — CC BY 4.0</strong> for the tables in <code>ref/curated/</code>, <code>ref/rna/</code> and <code>ref/rna_layer/</code> (<a href="https://github.com/Bluewolf31666/ap2-annotation-check/blob/main/LICENSE-DATA" rel="noopener"><code>LICENSE-DATA</code></a>).</li>
+            <li><strong>Source-derived files</strong> — <code>ref/annotation/</code> and <code>ref/query_proteins.faa</code> are derived from public genome annotations (see <code>genomes.tsv</code>) and remain subject to the terms of their sources.</li>
+            <li><strong><code>ref/AP2.hmm</code></strong> — the Pfam PF00847 model (CC0).</li>
+            <li><strong>Preprint</strong> — CC BY 4.0 (Research Square).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="14" fill="#173d66"/>
+        <line x1="7" y1="32" x2="57" y2="32" stroke="#9FB3C2" stroke-width="4" stroke-linecap="round"/>
+        <rect x="9" y="22" width="12" height="20" rx="2" fill="#C8D3DC"/>
+        <rect x="24" y="22" width="5" height="20" rx="1.5" fill="#16A0A0"/>
+        <rect x="32" y="22" width="12" height="20" rx="2" fill="#C8D3DC"/>
+        <rect x="47" y="23" width="8" height="18" rx="2" fill="#C8D3DC"/>
+      </svg>
+      ap2-annotation-check v1.0.0
+    </span>
+    <span>© 2026 Hyeon Ho Choi · Independent researcher, Incheon, Republic of Korea · Code MIT · Data CC BY 4.0</span>
+    <span class="footer-links">
+      <a href="https://github.com/Bluewolf31666/ap2-annotation-check" rel="noopener">GitHub</a>
+      <a href="https://doi.org/10.21203/rs.3.rs-12112418/v1" rel="noopener">Preprint</a>
+      <a href="https://github.com/Bluewolf31666/ap2-annotation-check/releases/tag/v1.0.0" rel="noopener">v1.0.0</a>
+      <a href="https://orcid.org/0000-0003-4248-4587" rel="noopener">ORCID</a>
+    </span>
+  </div>
+</footer>
+
+<script id="rna-data" type="application/json">[{"sp":"Sp","t":"Sp_LOC107019207","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"annotation_supported (separate transcripts)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1","n":71,"i":"0/1","ri":"0"},{"sp":"Sp","t":"Sp_LOC107029486","c":"annotation_error","r":"extra_sequence(intron_retention?);missing_exon","v":"RNA_inconclusive","d":"introns 2/9 reads=[1, 1, 1, 3, 1, 1, 3, 1, 0] alt_junctions=2","n":29,"i":"2/9","ri":"1;1;1;3;1;1;3;1;0"},{"sp":"Sp","t":"Sp_LOC107029492","c":"annotation_error","r":"extra_sequence(intron_retention?);missing_exon","v":"RNA_inconclusive","d":"introns 2/9 reads=[1, 1, 1, 3, 1, 1, 3, 1, 0] alt_junctions=2","n":29,"i":"2/9","ri":"1;1;1;3;1;1;3;1;0"},{"sp":"Sp","t":"Sp_Sp_L053","c":"undetermined","r":"domain fragment (no domain or \u003c 70% of guide length)","v":"RNA_no_expression","d":"2 reads; keep genome-based call","n":2,"i":"0/0","ri":""},{"sp":"Sp","t":"Sp_Sp_L054","c":"annotation_error","r":"missing_gene","v":"confirmed_expressed_unannotated_gene","d":"101 reads, introns 0/0","n":101,"i":"0/0","ri":""},{"sp":"Sp","t":"Sp_Sp_L055","c":"undetermined","r":"missing_gene;repeated-domain ORF (3 AP2/ERF domains in model","v":"confirmed_expressed_unannotated_gene","d":"20 reads, introns 0/0","n":20,"i":"0/0","ri":""},{"sp":"Sp","t":"Sp_Sp_L056","c":"annotation_error","r":"missing_gene","v":"RNA_inconclusive","d":"99 reads, introns 0/6","n":99,"i":"0/6","ri":"0;0;0;0;0;0"},{"sp":"Sp","t":"Sp_Sp_L057","c":"real_degeneration","r":"19 in-frame stop; 1 frameshift; CDS not multiple of 3","v":"review: alternative splicing may bypass defect","d":"99 reads, introns 0/5, alternative junctions 3","n":99,"i":"0/5","ri":"0;0;0;0;0"},{"sp":"Sp","t":"Sp_Sp_L058","c":"annotation_error","r":"missing_gene","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/0","ri":""},{"sp":"Sp","t":"Sp_Sp_L059","c":"annotation_error","r":"missing_gene","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/0","ri":""},{"sp":"Sl","t":"Sl_08g076380.3","c":"annotation_error","r":"missing_VYL_microexon(intron fragment in annotation)","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/6","ri":"0;0;0;0;0;0"},{"sp":"Sl","t":"Sl_05g051380.4","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=17/21 skip=0 shifted_skip=0","n":330,"i":"8/8","ri":"21;27;17;21;24;30;40;50"},{"sp":"Sl","t":"Sl_01g090310.3","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"annotation_supported (separate transcripts)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1","n":831,"i":"0/1","ri":"0"},{"sp":"Sl","t":"Sl_06g068570.4","c":"annotation_error","r":"3'_truncation;5'_truncation","v":"confirmed_annotation_error","d":"introns 6/7 reads=[7, 2, 3, 1, 5, 7, 5] alt_junctions=0","n":30,"i":"6/7","ri":"7;2;3;1;5;7;5"},{"sp":"Sl","t":"Sl_07g018290.4","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=8/7 skip=0 shifted_skip=0","n":106,"i":"8/8","ri":"8;11;5;10;8;7;6;3"},{"sp":"Sl","t":"Sl_12g010490.3","c":"annotation_error","r":"missing_VYL_microexon","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/7","ri":"0;0;0;0;0;0;0"},{"sp":"Sl","t":"Sl_11g061750.2","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=8/7 skip=0 shifted_skip=0","n":172,"i":"8/8","ri":"11;13;8;7;14;17;12;11"},{"sp":"Sl","t":"Sl_09g007260.4","c":"annotation_error","r":"extra_sequence(intron_retention?);missing_exon","v":"confirmed_annotation_error","d":"introns 8/9 reads=[11, 9, 8, 7, 2, 0, 11, 23, 14] alt_junctions=8","n":160,"i":"8/9","ri":"11;9;8;7;2;0;11;23;14"},{"sp":"Sl","t":"Sl_03g124110.2","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"confirmed_joined_transcript (splice sites differ from model; manual check)","d":"joining_introns=2 exact_reads=[0, 0] crossing_reads=[2, 2] model_introns 0/2","n":4395,"i":"0/2","ri":"0;0"},{"sp":"Sl","t":"Sl_11g072600.3","c":"annotation_error","r":"missing_exon","v":"confirmed_annotation_error","d":"introns 8/9 reads=[199, 119, 0, 27, 37, 181, 125, 92, 103] alt_junctions=176","n":1790,"i":"8/9","ri":"199;119;0;27;37;181;125;92;103"},{"sp":"Sl","t":"Sl_Sl_L073","c":"annotation_error","r":"missing_gene","v":"RNA_inconclusive","d":"19 reads, introns 0/1","n":19,"i":"0/1","ri":"0"},{"sp":"Sl","t":"Sl_Sl_L074","c":"annotation_error","r":"missing_exon","v":"RNA_inconclusive","d":"introns 0/1 reads=[0] alt_junctions=0","n":74,"i":"0/1","ri":"0"},{"sp":"Sl","t":"Sl_Sl_L075","c":"real_degeneration","r":"5 in-frame stop; 2 frameshift","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/1","ri":"0"},{"sp":"St","t":"St_0037316","c":"annotation_error","r":"missing_exon","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/7","ri":"0;0;0;0;0;0;0"},{"sp":"St","t":"St_0017134","c":"real_degeneration","r":"3 in-frame stop; 1 frameshift; CDS not multiple of 3","v":"review: alternative splicing may bypass defect","d":"174 reads, introns 0/4, alternative junctions 11","n":174,"i":"0/4","ri":"0;0;0;0"},{"sp":"St","t":"St_0008264","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"confirmed_joined_transcript (splice sites differ from model; manual check)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[221] model_introns 0/1","n":2467,"i":"0/1","ri":"0"},{"sp":"St","t":"St_0012178","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"annotation_supported (separate transcripts)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/3","n":30,"i":"0/3","ri":"0;0;0"},{"sp":"St","t":"St_0012180","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"annotation_supported (separate transcripts)","d":"joining_introns=5 exact_reads=[0, 0, 0, 0, 0] crossing_reads=[0, 0, 0, 0, 0] model_introns 0/6","n":44,"i":"0/6","ri":"0;0;0;0;0;0"},{"sp":"St","t":"St_0013587","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=6/8 skip=0 shifted_skip=0","n":89,"i":"6/8","ri":"6;1;6;8;5;1;3;5"},{"sp":"St","t":"St_0014598","c":"undetermined","r":"5'_truncation;extra_sequence(intron_retention?);missing_exon","v":"confirmed_annotation_error","d":"introns 8/9 reads=[10, 0, 20, 22, 31, 27, 25, 26, 31] alt_junctions=10","n":379,"i":"8/9","ri":"10;0;20;22;31;27;25;26;31"},{"sp":"St","t":"St_0027502","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=3/3 skip=0 shifted_skip=0","n":268,"i":"6/6","ri":"4;9;6;3;3;7"},{"sp":"St","t":"St_0016252","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=8/9 skip=0 shifted_skip=0","n":149,"i":"7/8","ri":"2;7;9;10;8;9;15;1"},{"sp":"St","t":"St_St_L067","c":"annotation_error","r":"missing_gene","v":"confirmed_expressed_unannotated_gene","d":"10 reads, introns 0/0","n":10,"i":"0/0","ri":""},{"sp":"St","t":"St_St_L068","c":"annotation_error","r":"missing_gene","v":"RNA_no_expression","d":"7 reads; keep genome-based call","n":7,"i":"0/0","ri":""},{"sp":"St","t":"St_St_L069","c":"annotation_error","r":"missing_gene","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/0","ri":""},{"sp":"St","t":"St_St_L070","c":"annotation_error","r":"missing_gene","v":"confirmed_expressed_unannotated_gene","d":"31 reads, introns 1/1","n":31,"i":"1/1","ri":"5"},{"sp":"St","t":"St_St_L071","c":"real_degeneration","r":"22 in-frame stop; 1 frameshift; CDS not multiple of 3","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/1","ri":"0"},{"sp":"St","t":"St_St_L073","c":"annotation_error","r":"missing_gene","v":"RNA_no_expression","d":"4 reads; keep genome-based call","n":4,"i":"0/0","ri":""},{"sp":"St","t":"St_St_L074","c":"annotation_error","r":"missing_gene","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/1","ri":"0"},{"sp":"Sm","t":"Sm_Smechr1100315","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=93/92 skip=0 shifted_skip=0","n":1066,"i":"8/8","ri":"60;66;63;74;93;92;79;31"},{"sp":"Sm","t":"Sm_Smechr0200934","c":"annotation_error","r":"extra_sequence(intron_retention?)","v":"confirmed_annotation_error","d":"introns 9/9 reads=[140, 27, 120, 122, 104, 122, 85, 76, 85] alt_junctions=113","n":1527,"i":"9/9","ri":"140;27;120;122;104;122;85;76;85"},{"sp":"Sm","t":"Sm_Smechr0101241","c":"annotation_error","r":"missing_VYL_microexon","v":"RNA_inconclusive","d":"include=0/0 skip=0 shifted_skip=0","n":9,"i":"0/6","ri":"1;0;0;0;0;0"},{"sp":"Sm","t":"Sm_Smechr1100195","c":"annotation_error","r":"missing_VYL_microexon(intron fragment in annotation)","v":"confirmed_annotation_error","d":"include=96/80 skip=0 shifted_skip=0","n":1342,"i":"8/8","ri":"127;142;125;122;96;80;62;65"},{"sp":"Sm","t":"Sm_Smechr1000113","c":"annotation_error","r":"extra_sequence(intron_retention?)","v":"RNA_inconclusive","d":"introns 0/0 reads=[] alt_junctions=0","n":16,"i":"0/0","ri":""},{"sp":"Sm","t":"Sm_Smechr0802424","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"annotation_supported (separate transcripts)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/4","n":220,"i":"0/4","ri":"0;0;0;0"},{"sp":"Sm","t":"Sm_Smechr0900299","c":"real_degeneration","r":"6 in-frame stop; 1 frameshift; CDS not multiple of 3","v":"review: alternative splicing may bypass defect","d":"442 reads, introns 8/8, alternative junctions 29","n":442,"i":"8/8","ri":"72;43;39;32;43;27;22;18"},{"sp":"Sm","t":"Sm_Smechr1201137","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=14/14 skip=0 shifted_skip=0","n":642,"i":"8/8","ri":"23;18;14;14;37;43;73;42"},{"sp":"Sm","t":"Sm_Smechr0200356","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=20/23 skip=0 shifted_skip=0","n":362,"i":"8/8","ri":"29;22;21;16;14;20;23;19"},{"sp":"Ca","t":"Ca_T459_34069","c":"real_degeneration","r":"10 in-frame stop; 3 frameshift; non-canonical splice AT..AG;","v":"RNA_no_expression","d":"8 reads; keep genome-based call","n":8,"i":"0/10","ri":"0;0;0;0;0;0;0;0;0;0"},{"sp":"Ca","t":"Ca_T459_34989","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"annotation_supported (separate transcripts)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1","n":122,"i":"0/1","ri":"0"},{"sp":"Ca","t":"Ca_T459_05475","c":"annotation_error","r":"extra_sequence(intron_retention?);missing_exon;needs assumed","v":"confirmed_annotation_error","d":"introns 8/9 reads=[141, 193, 223, 312, 121, 110, 107, 48, 0] alt_junctions=50","n":1550,"i":"8/9","ri":"141;193;223;312;121;110;107;48;0"},{"sp":"Ca","t":"Ca_T459_06567","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=10/9 skip=0 shifted_skip=0","n":253,"i":"6/8","ri":"12;1;17;15;10;9;12;0"},{"sp":"Ca","t":"Ca_T459_08101","c":"annotation_error","r":"missing_exon;needs assumed assembly-gap length (gap27148787-","v":"confirmed_annotation_error","d":"introns 7/8 reads=[0, 19, 17, 27, 24, 14, 10, 5] alt_junctions=8","n":69,"i":"7/8","ri":"0;19;17;27;24;14;10;5"},{"sp":"Ca","t":"Ca_T459_10618","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=2/2 skip=0 shifted_skip=0","n":49,"i":"5/7","ri":"0;2;2;0;2;3;2"},{"sp":"Ca","t":"Ca_T459_11255","c":"undetermined","r":"split_model;model QC: intron \u003e 25 kb","v":"annotation_supported (separate transcripts)","d":"joining_introns=2 exact_reads=[0, 0] crossing_reads=[0, 0] model_introns 0/3","n":376,"i":"0/3","ri":"0;0;0"},{"sp":"Ca","t":"Ca_T459_14917","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=8/10 skip=0 shifted_skip=0","n":92,"i":"7/8","ri":"0;6;8;10;14;11;11;9"},{"sp":"Ca","t":"Ca_T459_14623","c":"real_degeneration","r":"35 in-frame stop; 3 frameshift; CDS not multiple of 3; alt-a","v":"transcribed_pseudogene","d":"182 reads, introns 2/2, alternative junctions 0","n":182,"i":"2/2","ri":"28;36"},{"sp":"Ca","t":"Ca_T459_16229","c":"annotation_error","r":"missing_VYL_microexon(intron fragment in annotation)","v":"confirmed_annotation_error","d":"include=97/92 skip=0 shifted_skip=0","n":1038,"i":"8/8","ri":"21;62;97;92;108;132;106;50"},{"sp":"Ca","t":"Ca_T459_22132","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=11/9 skip=0 shifted_skip=0","n":155,"i":"6/6","ri":"20;15;10;11;9;11"},{"sp":"Ca","t":"Ca_T459_24492","c":"annotation_error","r":"missing_VYL_microexon(intron fragment in annotation)","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/7","ri":"0;0;0;0;0;0;0"},{"sp":"Ca","t":"Ca_T459_24396","c":"annotation_error","r":"split_model","v":"confirmed_joined_transcript (splice sites differ from model; manual check)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[70] model_introns 0/1","n":3024,"i":"0/1","ri":"0"},{"sp":"Ca","t":"Ca_T459_26038","c":"real_degeneration","r":"1 in-frame stop; non-canonical splice GT..CT; alt-assembly: ","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/8","ri":"0;0;0;0;0;0;0;0"},{"sp":"Ca","t":"Ca_T459_28058","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=3/2 skip=0 shifted_skip=0","n":87,"i":"6/8","ri":"3;1;5;7;3;2;2;1"},{"sp":"Ca","t":"Ca_T459_26902","c":"undetermined","r":"17 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-a","v":"review: alternative splicing may bypass defect","d":"10458 reads, introns 0/0, alternative junctions 20","n":10458,"i":"0/0","ri":""},{"sp":"Ca","t":"Ca_T459_26888","c":"undetermined","r":"split_model;model QC: intron \u003e 25 kb","v":"confirmed_joined_transcript (splice sites differ from model; manual check)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[2] model_introns 0/2","n":426,"i":"0/2","ri":"0;0"},{"sp":"Ca","t":"Ca_T459_29478","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=19/20 skip=0 shifted_skip=0","n":205,"i":"7/9","ri":"0;12;22;29;18;19;20;12;0"},{"sp":"Ca","t":"Ca_T459_29304","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=13/11 skip=0 shifted_skip=0","n":222,"i":"8/8","ri":"20;32;34;25;13;11;12;6"},{"sp":"Ca","t":"Ca_Ca_L071","c":"real_degeneration","r":"9 in-frame stop; 3 frameshift; alt-assembly: 6/9 disabling d","v":"transcribed_pseudogene","d":"14 reads, introns 1/9, alternative junctions 0","n":14,"i":"1/9","ri":"0;0;2;1;1;1;1;0;0"},{"sp":"Ca","t":"Ca_Ca_L072","c":"real_degeneration","r":"1 in-frame stop; alt-assembly: 1/1 disabling defects identic","v":"RNA_no_expression","d":"3 reads; keep genome-based call","n":3,"i":"0/2","ri":"0;0"},{"sp":"Ca","t":"Ca_Ca_L073","c":"real_degeneration","r":"30 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-a","v":"review: alternative splicing may bypass defect","d":"3520 reads, introns 0/7, alternative junctions 35","n":3520,"i":"0/7","ri":"0;0;0;0;0;0;0"},{"sp":"Na","t":"Na_A4A49_61014","c":"annotation_error","r":"missing_VYL_microexon","v":"RNA_inconclusive","d":"include=0/0 skip=0 shifted_skip=0","n":13,"i":"0/8","ri":"0;0;0;0;0;0;0;0"},{"sp":"Na","t":"Na_A4A49_00275","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"annotation_supported (separate transcripts)","d":"joining_introns=2 exact_reads=[0, 0] crossing_reads=[0, 0] model_introns 0/3","n":184,"i":"0/3","ri":"0;0;0"},{"sp":"Na","t":"Na_A4A49_05297","c":"annotation_error","r":"missing_VYL_microexon","v":"RNA_inconclusive","d":"include=0/0 skip=0 shifted_skip=0","n":41,"i":"0/7","ri":"0;0;0;0;0;0;0"},{"sp":"Na","t":"Na_A4A49_16909","c":"undetermined","r":"extra_sequence(intron_retention?);missing_exon;RNA tested, i","v":"RNA_inconclusive","d":"introns 0/6 reads=[0, 0, 0, 0, 0, 0] alt_junctions=7","n":90,"i":"0/6","ri":"0;0;0;0;0;0"},{"sp":"Na","t":"Na_A4A49_19840","c":"annotation_error","r":"missing_VYL_microexon(intron fragment in annotation)","v":"confirmed_annotation_error","d":"include=18/22 skip=0 shifted_skip=0","n":1936,"i":"8/8","ri":"38;46;43;35;18;22;21;25"},{"sp":"Na","t":"Na_A4A49_28555","c":"annotation_error","r":"split_model","v":"annotation_supported (separate transcripts)","d":"joining_introns=1 exact_reads=[0] crossing_reads=[0] model_introns 0/1","n":298,"i":"0/1","ri":"0"},{"sp":"Na","t":"Na_Na_L058","c":"annotation_error","r":"missing_gene","v":"RNA_no_expression","d":"0 reads; keep genome-based call","n":0,"i":"0/1","ri":"0"},{"sp":"Na","t":"Na_Na_L059","c":"real_degeneration","r":"6 in-frame stop; 5 frameshift","v":"review: alternative splicing may bypass defect","d":"28 reads, introns 0/0, alternative junctions 4","n":28,"i":"0/0","ri":""},{"sp":"Os","t":"Os_Os01g0813300","c":"annotation_error","r":"3'_truncation;5'_truncation","v":"confirmed_annotation_error","d":"introns 6/6 reads=[10, 9, 15, 10, 17, 16] alt_junctions=0","n":212,"i":"6/6","ri":"10;9;15;10;17;16"},{"sp":"Os","t":"Os_Os02g0614300","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=18/21 skip=0 shifted_skip=0","n":430,"i":"7/7","ri":"19;18;21;23;26;32;25"},{"sp":"Os","t":"Os_Os03g0176300","c":"control/check","r":"","v":"RNA_inconclusive","d":"include=150/142 skip=1 shifted_skip=0","n":2623,"i":"8/8","ri":"244;132;202;190;150;142;143;168"},{"sp":"Os","t":"Os_Os05g0389000","c":"control/check","r":"","v":"control_ok","d":"include=161/180 skip=0 shifted_skip=0","n":2421,"i":"5/6","ri":"180;161;180;218;5;0"},{"sp":"Os","t":"Os_Os06g0657500","c":"control/check","r":"","v":"control_ok","d":"include=16/22 skip=0 shifted_skip=0","n":630,"i":"8/8","ri":"10;11;16;22;28;42;37;43"},{"sp":"Os","t":"Os_Os07g0124700","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=24/22 skip=0 shifted_skip=0","n":484,"i":"8/8","ri":"7;20;24;22;42;50;41;32"},{"sp":"Os","t":"Os_Os11g0129700","c":"undetermined","r":"VYL_substituted(splice-site shift)","v":"confirmed_annotation_error","d":"include=15/16 skip=0 shifted_skip=0 seed_runs=SRR30559998,SRR13972850,SRR17151219,SRR2295905,SRR5560732","n":501,"i":"6/6","ri":"25;21;14;15;16;17"},{"sp":"Os","t":"Os_Os12g0126300","c":"annotation_error","r":"missing_VYL_microexon","v":"confirmed_annotation_error","d":"include=29/28 skip=0 shifted_skip=0","n":355,"i":"6/6","ri":"16;15;20;29;28;16"},{"sp":"At","t":"At_AT2G23340","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"RNA_inconclusive","d":"joining_introns=0 exact_reads=[] crossing_reads=[] model_introns 0/1","n":2710,"i":"0/1","ri":"0"},{"sp":"At","t":"At_AT3G20840","c":"undetermined","r":"split_model? (merge supported by 1 guide species)","v":"RNA_inconclusive","d":"joining_introns=0 exact_reads=[] crossing_reads=[] model_introns 3/8","n":3417,"i":"3/8","ri":"0;0;1;1;4;6;6;0"},{"sp":"At","t":"At_AT5G10510","c":"control/check","r":"","v":"partially_supported (manual check)","d":"introns 5/6 reads=[3, 28, 0, 8, 3, 10] alt_junctions=86","n":365,"i":"5/6","ri":"3;28;0;8;3;10"}]</script>
+<script id="curated-data" type="application/json">[{"sp":"St","k":"2:14350685","c":"annotation_error","d":"missing gene (AP2-single), RNA 8/8","p":"St|chr2_14350685_unannotated_AP2single(+VYL)"},{"sp":"St","k":"PGSC0003DMG401021429","c":"annotation_error","d":"split model, RNA 8/8","p":"St|021429_split_merged(Sl-guided,+VYL)"},{"sp":"St","k":"PGSC0003DMG400016197","c":"annotation_error","d":"split model, RNA 8/8","p":"St|016197+016196_split_merged(Sl-guided,+VYL)"},{"sp":"St","k":"PGSC0003DMG401013782","c":"annotation_error","d":"split model, RNA 8/8","p":"St|013782_split_merged(Sl-guided,+VYL)"},{"sp":"St","k":"PGSC0003DMG401009171","c":"annotation_error","d":"split model; structure RNA-corrected by hand (R1 N-term)","p":"St|009171_split_merged_RNAseq_corrected(+R1_Nterm,+VYL)"},{"sp":"St","k":"PGSC0003DMG400006604","c":"annotation_error","d":"5' truncation; 1 residue RNA-corrected by hand","p":"St|PGSC0003DMG400006604_RNAseq_corrected"},{"sp":"St","k":"PGSC0003DMG400028913","c":"annotation_error","d":"5' truncation + VYL microexon placed by hand","p":"St|PGSC0003DMG400028913_restored(Sp/Sm-guided+VYL_microexon)"},{"sp":"St","k":"PGSC0003DMG400014157","c":"annotation_error","d":"intron retention","p":"St|PGSC0003DMG400014157_restored(Sl-guided,+VYL)"},{"sp":"St","k":"3:48247371","c":"annotation_error","d":"missing gene (RAV), no reads","p":"St|chr3_48247371_unannotated_RAV(Sl03g083110-guided)"},{"sp":"Sl","k":"Solyc02g030210","c":"annotation_error","d":"split model, RNA","p":"Sl|Solyc02g030210+030200_restored(+VYL)"},{"sp":"Sl","k":"Solyc03g123430","c":"annotation_error","d":"missing R2 exons; R1 N-term RNA-corrected by hand","p":"Sl|Solyc03g123430_RNAseq_corrected(+R1_Nterm,+VYL)"},{"sp":"Sl","k":"Solyc06g068570","c":"annotation_error","d":"5' truncation (genome only)","p":"Sl|Solyc06g068570_genome_corrected(+R1,+VYL)"},{"sp":"Ca","k":"T459_04443","c":"annotation_error","d":"split model, RNA","p":"Ca|T459_04443+04444_restored(Sp-guided,+VYL)"},{"sp":"Ca","k":"T459_26038","c":"real_degeneration","d":"pseudogene (stop + CT acceptor; identical in UCD10X)","p":"Ca|T459_26037+26038_genome(Sl10g084340-guided;1_inframe_stop_at_R1)"},{"sp":"Ca","k":"T459_34069","c":"real_degeneration","d":"degenerate copy on scaffold1427","p":""},{"sp":"Ca","k":"T459_08101","c":"annotation_error","d":"assembly-gap-induced (gap -7 nt per UCD10X)","p":"Ca|T459_08101_genome_corrected(gap=-7nt_UCD10X,+R1_Nterm,+VYL)"},{"sp":"Na","k":"A4A49_16909","c":"undetermined","d":"RNA 0/6 introns, antisense junctions","p":"Na|A4A49_16909_restored(Ca17064-guided)"},{"sp":"Na","k":"scaffold04184:27480","c":"annotation_error","d":"missing gene (AP2), weak RNA","p":"Na|scaffold04184_27480_unannotated_AP2(St027502-guided,+VYL)"},{"sp":"Sp","k":"NC_028642.1:49303615","c":"annotation_error","d":"missing gene (AP2), RNA ~0","p":"Sp|chr6_49303615_unannotated_AP2(Sl06g066390-guided)"}]</script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- copy buttons for code blocks ---------- */
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy to clipboard");
+      btn.addEventListener("click", function () {
+        var code = pre.querySelector("code");
+        var text = code ? code.innerText : pre.innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "Copied";
+          btn.classList.add("copied");
+          setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1600);
+        }).catch(function () {});
+      });
+      pre.appendChild(btn);
+    });
+  }
+
+  /* ---------- data ---------- */
+  var RNA = JSON.parse(document.getElementById("rna-data").textContent || "[]");
+  var CUR = JSON.parse(document.getElementById("curated-data").textContent || "[]");
+
+  var SP_NAME = {
+    Sp: "Solanum pennellii", Sl: "Solanum lycopersicum", St: "Solanum tuberosum",
+    Sm: "Solanum melongena", Ca: "Capsicum annuum", Na: "Nicotiana attenuata",
+    Os: "Oryza sativa (rice)", At: "Arabidopsis thaliana"
+  };
+  var SP_SUB = {
+    Sp: "S. pennellii", Sl: "tomato", St: "potato", Sm: "eggplant",
+    Ca: "pepper", Na: "N. attenuata", Os: "rice · outside the six species", At: "Arabidopsis · outside the six species"
+  };
+
+  var VERDICT = {
+    "confirmed_annotation_error": ["Confirmed annotation error", "ok"],
+    "confirmed_joined_transcript (splice sites differ from model; manual check)": ["Confirmed joined transcript", "ok"],
+    "confirmed_expressed_unannotated_gene": ["Confirmed expressed unannotated gene", "ok"],
+    "annotation_supported (separate transcripts)": ["Annotation supported (separate transcripts)", "sup"],
+    "RNA_no_expression": ["No expression", "mut"],
+    "RNA_inconclusive": ["Inconclusive", "warn"],
+    "review: alternative splicing may bypass defect": ["Review: alternative splicing may bypass defect", "warn"],
+    "transcribed_pseudogene": ["Transcribed pseudogene", "ctl"],
+    "control_ok": ["Control OK", "mut"],
+    "partially_supported (manual check)": ["Partially supported (manual check)", "warn"]
+  };
+  function verdictInfo(v) {
+    return VERDICT[v] || [v || "—", "mut"];
+  }
+  function vcat(v) {
+    if (v.indexOf("confirmed_") === 0) return "confirmed";
+    if (v.indexOf("annotation_supported") === 0) return "supported";
+    if (v === "RNA_no_expression") return "none";
+    if (v === "RNA_inconclusive" || v.indexOf("review:") === 0 || v.indexOf("partially_supported") === 0) return "inconclusive";
+    return "other";
+  }
+  function callClass(c) {
+    if (c === "annotation_error") return "pill-ae";
+    if (c === "real_degeneration") return "pill-rd";
+    if (c === "undetermined") return "pill-ud";
+    if (c === "control/check") return "pill-ctl";
+    if (c === "consistent") return "pill-ok";
+    return "pill-mut";
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function spCell(sp) {
+    return '<span class="sp-code">' + esc(sp) + '</span><span class="sp-sub">' + esc(SP_NAME[sp] || sp) + '</span>';
+  }
+  function fracVal(f) {
+    if (!f) return -1;
+    var p = String(f).split("/");
+    var a = parseInt(p[0], 10), b = parseInt(p[1], 10);
+    if (isNaN(a) || isNaN(b)) return -1;
+    return b > 0 ? a / b : -1;
+  }
+
+  /* =========================================================
+     RNA LAYER TABLE
+     ========================================================= */
+  var rnaState = { q: "", sp: "all", cat: "all", sort: "file", dir: 1, open: {} };
+  var rnaTbody = document.getElementById("rna-tbody");
+  var rnaCount = document.getElementById("rna-count");
+  var rnaQ = document.getElementById("rna-q");
+  var rnaChips = Array.prototype.slice.call(document.querySelectorAll("#rna-sp-chips .chip"));
+  var rnaCatChips = Array.prototype.slice.call(document.querySelectorAll("#rna-cat-chips .chip"));
+  var rnaHeads = Array.prototype.slice.call(document.querySelectorAll("#rna-tbl th[data-sort]"));
+
+  RNA.forEach(function (r, i) { r._i = i; r._cat = vcat(r.v); });
+
+  var rnaSort = {
+    file: function (r) { return r._i; },
+    sp: function (r) { return r._i; },
+    t: function (r) { return String(r.t).toLowerCase(); },
+    c: function (r) { return r.c; },
+    v: function (r) { return verdictInfo(r.v)[0]; },
+    n: function (r) { return typeof r.n === "number" ? r.n : -1; },
+    i: function (r) { return fracVal(r.i); }
+  };
+
+  function rnaMatch(r) {
+    if (rnaState.sp !== "all" && r.sp !== rnaState.sp) return false;
+    if (rnaState.cat !== "all" && r._cat !== rnaState.cat) return false;
+    if (rnaState.q) {
+      var needle = rnaState.q.toLowerCase();
+      var hay = [r.sp, SP_NAME[r.sp] || "", r.t, r.c, r.r || "", r.v, r.d || "", r.i || ""].join(" ").toLowerCase();
+      if (hay.indexOf(needle) === -1) return false;
+    }
+    return true;
+  }
+
+  function rnaDetail(r) {
+    var vi = verdictInfo(r.v);
+    return '<tr class="detail-row"><td colspan="6"><div class="detail">' +
+      '<div><h4>Genome-based call · v2_call</h4>' +
+        '<p><span class="pill ' + callClass(r.c) + '">' + esc(r.c) + '</span></p>' +
+        '<p class="foot">v2_reason: ' + (r.r ? esc(r.r) : "—") + '</p></div>' +
+      '<div><h4>RNA verdict · rna_verdict</h4>' +
+        '<p><span class="pill pill-' + vi[1] + '">' + esc(vi[0]) + '</span></p>' +
+        '<p class="foot">raw: <code>' + esc(r.v) + '</code></p>' +
+        '<p class="foot">detail: ' + (r.d ? esc(r.d) : "—") + '</p></div>' +
+      '<div><h4>Reads</h4><dl class="kv">' +
+        '<dt>Aligned reads</dt><dd>' + (r.n === null || r.n === undefined ? "—" : esc(r.n)) + '</dd>' +
+        '<dt>Introns supported</dt><dd>' + (r.i ? esc(r.i) : "—") + '</dd>' +
+        '<dt>Reads per intron</dt><dd>' + (r.ri ? esc(r.ri) : "—") + '</dd>' +
+      '</dl></div></div></td></tr>';
+  }
+
+  function rnaRow(r) {
+    var idx = r._i;
+    var isOpen = !!rnaState.open[idx];
+    var vi = verdictInfo(r.v);
+    return '<tr class="case-row' + (isOpen ? " expanded" : "") + '" data-i="' + idx + '" tabindex="0" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+      '<td>' + spCell(r.sp) + '</td>' +
+      '<td><div class="case-cell"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span class="target-name">' + esc(r.t) + '</span></div></div></td>' +
+      '<td><span class="pill ' + callClass(r.c) + '">' + esc(r.c) + '</span></td>' +
+      '<td><span class="pill pill-' + vi[1] + '">' + esc(vi[0]) + '</span></td>' +
+      '<td class="num-cell">' + (r.n === null || r.n === undefined ? "—" : esc(r.n)) + '</td>' +
+      '<td class="num-cell">' + (r.i ? esc(r.i) : "—") + '</td></tr>' +
+      (isOpen ? rnaDetail(r) : "");
+  }
+
+  function sortList(list, key, dir) {
+    var f = rnaSort[key] || rnaSort.file;
+    if (key === "sp") { f = rnaSort.file; }
+    return list.slice().sort(function (a, b) {
+      var x = f(a), y = f(b);
+      if (typeof x === "string") {
+        var c = x.localeCompare(y);
+        return c !== 0 ? c * dir : a._i - b._i;
+      }
+      if (x === y) return a._i - b._i;
+      return (x < y ? -1 : 1) * dir;
+    });
+  }
+
+  function renderRna() {
+    var rows = RNA.filter(rnaMatch);
+    rows = sortList(rows, rnaState.sort, rnaState.dir);
+    if (!rows.length) {
+      rnaTbody.innerHTML = '<tr><td colspan="6" class="empty">No targets match these filters. Try a different search or press Reset.</td></tr>';
+    } else {
+      rnaTbody.innerHTML = rows.map(rnaRow).join("");
+    }
+    rnaCount.textContent = "Showing " + rows.length + " of " + RNA.length + " targets";
+    rnaHeads.forEach(function (th) {
+      var key = th.getAttribute("data-sort");
+      var arrow = th.querySelector(".arrow");
+      if (key === rnaState.sort) {
+        th.classList.add("sorted");
+        th.setAttribute("aria-sort", rnaState.dir > 0 ? "ascending" : "descending");
+        if (arrow) arrow.textContent = rnaState.dir > 0 ? "▲" : "▼";
+      } else {
+        th.classList.remove("sorted");
+        th.removeAttribute("aria-sort");
+        if (arrow) arrow.textContent = "";
+      }
+    });
+  }
+
+  function toggleRnaRow(tr) {
+    var i = tr.getAttribute("data-i");
+    if (rnaState.open[i]) delete rnaState.open[i]; else rnaState.open[i] = true;
+    renderRna();
+    var again = rnaTbody.querySelector('tr.case-row[data-i="' + i + '"]');
+    if (again) again.focus();
+  }
+  rnaTbody.addEventListener("click", function (e) {
+    var tr = e.target.closest ? e.target.closest("tr.case-row") : null;
+    if (tr) toggleRnaRow(tr);
+  });
+  rnaTbody.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest ? e.target.closest("tr.case-row") : null;
+    if (!tr) return;
+    e.preventDefault();
+    toggleRnaRow(tr);
+  });
+  rnaQ.addEventListener("input", function () { rnaState.q = rnaQ.value.trim(); renderRna(); });
+  rnaChips.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rnaState.sp = btn.getAttribute("data-sp");
+      rnaChips.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderRna();
+    });
+  });
+  rnaCatChips.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rnaState.cat = btn.getAttribute("data-cat");
+      rnaCatChips.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderRna();
+    });
+  });
+  rnaHeads.forEach(function (th) {
+    th.addEventListener("click", function () {
+      var key = th.getAttribute("data-sort");
+      if (rnaState.sort === key) rnaState.dir = -rnaState.dir;
+      else { rnaState.sort = key; rnaState.dir = 1; }
+      renderRna();
+    });
+  });
+  document.getElementById("rna-reset").addEventListener("click", function () {
+    rnaState = { q: "", sp: "all", cat: "all", sort: "file", dir: 1, open: {} };
+    rnaQ.value = "";
+    rnaChips.forEach(function (b) { var on = b.getAttribute("data-sp") === "all"; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    rnaCatChips.forEach(function (b) { var on = b.getAttribute("data-cat") === "all"; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    renderRna();
+  });
+
+  /* =========================================================
+     CURATED CALLS TABLE
+     ========================================================= */
+  var curState = { q: "", sp: "all", call: "all", sort: "file", dir: 1 };
+  var curTbody = document.getElementById("cur-tbody");
+  var curCount = document.getElementById("cur-count");
+  var curQ = document.getElementById("cur-q");
+  var curSpChips = Array.prototype.slice.call(document.querySelectorAll("#cur-sp-chips .chip"));
+  var curCallChips = Array.prototype.slice.call(document.querySelectorAll("#cur-call-chips .chip"));
+  var curHeads = Array.prototype.slice.call(document.querySelectorAll("#cur-tbl th[data-sort]"));
+
+  CUR.forEach(function (r, i) { r._i = i; });
+
+  var curSort = {
+    file: function (r) { return r._i; },
+    sp: function (r) { return r._i; },
+    k: function (r) { return String(r.k).toLowerCase(); },
+    c: function (r) { return r.c; }
+  };
+
+  function curMatch(r) {
+    if (curState.sp !== "all" && r.sp !== curState.sp) return false;
+    if (curState.call !== "all" && r.c !== curState.call) return false;
+    if (curState.q) {
+      var needle = curState.q.toLowerCase();
+      var hay = [r.sp, SP_NAME[r.sp] || "", r.k, r.c, r.d || "", r.p || ""].join(" ").toLowerCase();
+      if (hay.indexOf(needle) === -1) return false;
+    }
+    return true;
+  }
+
+  function curRow(r) {
+    return '<tr class="static-row">' +
+      '<td>' + spCell(r.sp) + '</td>' +
+      '<td><span class="target-name">' + esc(r.k) + '</span></td>' +
+      '<td><span class="pill ' + callClass(r.c) + '">' + esc(r.c) + '</span></td>' +
+      '<td>' + esc(r.d) + '</td>' +
+      '<td>' + (r.p ? '<span class="mono">' + esc(r.p) + '</span>' : '<span class="muted">—</span>') + '</td></tr>';
+  }
+
+  function renderCur() {
+    var rows = CUR.filter(curMatch);
+    var f = curSort[curState.sort] || curSort.file;
+    if (curState.sort === "sp") f = curSort.file;
+    rows = rows.slice().sort(function (a, b) {
+      var x = f(a), y = f(b);
+      if (typeof x === "string") {
+        var c = x.localeCompare(y);
+        return c !== 0 ? c * curState.dir : a._i - b._i;
+      }
+      if (x === y) return a._i - b._i;
+      return (x < y ? -1 : 1) * curState.dir;
+    });
+    if (!rows.length) {
+      curTbody.innerHTML = '<tr><td colspan="5" class="empty">No calls match these filters. Try a different search or press Reset.</td></tr>';
+    } else {
+      curTbody.innerHTML = rows.map(curRow).join("");
+    }
+    curCount.textContent = "Showing " + rows.length + " of " + CUR.length + " calls";
+    curHeads.forEach(function (th) {
+      var key = th.getAttribute("data-sort");
+      var arrow = th.querySelector(".arrow");
+      if (key === curState.sort) {
+        th.classList.add("sorted");
+        th.setAttribute("aria-sort", curState.dir > 0 ? "ascending" : "descending");
+        if (arrow) arrow.textContent = curState.dir > 0 ? "▲" : "▼";
+      } else {
+        th.classList.remove("sorted");
+        th.removeAttribute("aria-sort");
+        if (arrow) arrow.textContent = "";
+      }
+    });
+  }
+
+  curQ.addEventListener("input", function () { curState.q = curQ.value.trim(); renderCur(); });
+  curSpChips.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      curState.sp = btn.getAttribute("data-sp");
+      curSpChips.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderCur();
+    });
+  });
+  curCallChips.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      curState.call = btn.getAttribute("data-call");
+      curCallChips.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderCur();
+    });
+  });
+  curHeads.forEach(function (th) {
+    th.addEventListener("click", function () {
+      var key = th.getAttribute("data-sort");
+      if (curState.sort === key) curState.dir = -curState.dir;
+      else { curState.sort = key; curState.dir = 1; }
+      renderCur();
+    });
+  });
+  document.getElementById("cur-reset").addEventListener("click", function () {
+    curState = { q: "", sp: "all", call: "all", sort: "file", dir: 1 };
+    curQ.value = "";
+    curSpChips.forEach(function (b) { var on = b.getAttribute("data-sp") === "all"; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    curCallChips.forEach(function (b) { var on = b.getAttribute("data-call") === "all"; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    renderCur();
+  });
+
+  /* =========================================================
+     VIEW TABS
+     ========================================================= */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = { rna: document.getElementById("panel-rna"), cur: document.getElementById("panel-cur") };
+  function setView(name, focusTab) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-view") === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+      if (on && focusTab) t.focus();
+    });
+    Object.keys(panels).forEach(function (k) {
+      if (k === name) panels[k].removeAttribute("hidden");
+      else panels[k].setAttribute("hidden", "");
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { setView(t.getAttribute("data-view"), false); });
+    t.addEventListener("keydown", function (e) {
+      var idx = tabs.indexOf(t);
+      var next = -1;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next >= 0) { e.preventDefault(); setView(tabs[next].getAttribute("data-view"), true); }
+    });
+  });
+
+  /* ---------- initial render ---------- */
+  renderRna();
+  renderCur();
+})();
+</script>
+</body>
+</html>

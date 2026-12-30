@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bluewolf31666.github.io/ap2-annotation-check/sitemap.xml

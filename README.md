@@ -1,5 +1,12 @@
 # ap2-annotation-check
 
+[![DOI](https://img.shields.io/badge/DOI-10.21203%2Frs.3.rs--12112418%2Fv1-0f7c7c)](https://doi.org/10.21203/rs.3.rs-12112418/v1)
+[![GitHub release](https://img.shields.io/github/v/release/Bluewolf31666/ap2-annotation-check?label=release&color=0f7c7c)](https://github.com/Bluewolf31666/ap2-annotation-check/releases/tag/v1.0.0)
+[![Website](https://img.shields.io/badge/website-bluewolf31666.github.io-0f7c7c)](https://bluewolf31666.github.io/ap2-annotation-check/)
+[![Licenses](https://img.shields.io/badge/licenses-MIT%20(code)%20%C2%B7%20CC%20BY%204.0%20(data)-5f7384)](LICENSE-DATA)
+
+Project website: [bluewolf31666.github.io/ap2-annotation-check](https://bluewolf31666.github.io/ap2-annotation-check/) — overview, interactive tables of the RNA-layer verdicts and the hand-curated calls, verified data summary and reproducibility details.
+
 Checks AP2/ERF gene models in six Solanaceae genome annotations and sorts each candidate locus into
 **annotation error**, **real degeneration**, **undetermined** or **consistent**. Models are rebuilt from the genome
 using cross-species guide proteins, so the call does not depend on the annotation being checked.
