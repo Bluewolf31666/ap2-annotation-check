@@ -1,6 +1,7 @@
 # ap2-annotation-check
 
 [![DOI](https://img.shields.io/badge/DOI-10.21203%2Frs.3.rs--12112418%2Fv1-0f7c7c)](https://doi.org/10.21203/rs.3.rs-12112418/v1)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25186565.svg)](https://doi.org/10.5281/zenodo.25186565)
 [![GitHub release](https://img.shields.io/github/v/release/Bluewolf31666/ap2-annotation-check?label=release&color=0f7c7c)](https://github.com/Bluewolf31666/ap2-annotation-check/releases/tag/v1.0.0)
 [![Website](https://img.shields.io/badge/website-bluewolf31666.github.io-0f7c7c)](https://bluewolf31666.github.io/ap2-annotation-check/)
 [![Licenses](https://img.shields.io/badge/licenses-MIT%20(code)%20%C2%B7%20CC%20BY%204.0%20(data)-5f7384)](LICENSE-DATA)
@@ -108,5 +109,7 @@ Code: MIT (`LICENSE`). Data tables in `ref/curated/`, `ref/rna/` and `ref/rna_la
 ## Citation
 
 Choi, H. H. Annotation errors masquerade as domain defects: gene-level verification of AP2/ERF classification in six Solanaceae genomes. *Research Square* (preprint), posted 20 December 2026. https://doi.org/10.21203/rs.3.rs-12112418/v1 (CC BY 4.0)
+
+Software (v1.0.0, archived release): Choi, H. H. (2026). ap2-annotation-check (v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25186565 (MIT)
 
 Author ORCID: [0000-0003-4248-4587](https://orcid.org/0000-0003-4248-4587)
