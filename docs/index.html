@@ -952,7 +952,7 @@ blockquote.cite p { margin: 0; }
               </tbody>
             </table>
           </div>
-          <p class="table-note"><code>ref/curated/expected_calls.tsv</code>: St 9 · Ca 4 · Sl 3 · Na 2 · Sp 1. 18 of the 19 calls name a restored protein in <code>ref/curated/restored_genome_curated18.faa</code> (18 sequences); <code>T459_34069</code> (Ca, <code>real_degeneration</code>) has none. <code>06_summarize.py</code> compares the run's calls with this set and writes the comparison into <code>SUMMARY.md</code>.</p>
+          <p class="table-note"><code>ref/curated/expected_calls.tsv</code>: St 9 · Ca 4 · Sl 3 · Na 2 · Sp 1. 18 of the 19 calls name a restored protein in <code>ref/curated/restored_genome_curated18.faa</code> (18 sequences); <code>T459_34069</code> (Ca, <code>real_degeneration</code>) has none. <code>06_summarize.py</code> compares the run's calls with this set and writes the comparison into <code>SUMMARY.md</code>. The set is not independent of the pipeline: the same team made it while developing the pipeline and compared against it, so it shows that the automated rules reproduce the hand calls (19/19), not that the calls are correct; external support is the RNA layer, the alternative assembly and RefSeq.</p>
         </div>
       </div>
     </div>
@@ -1179,19 +1179,20 @@ export RNA_BAM_DIR=$P/ref/rna_layer</code></pre>
         <div><code>ref/query_proteins.faa</code><span>guide set: 1,276 AP2/ERF proteins (six Solanaceae 1,131 + Arabidopsis 145)</span></div>
         <div><code>ref/AP2.hmm</code><span>Pfam PF00847 model (CC0)</span></div>
         <div><code>ref/annotation/&lt;sp&gt;/coords.tsv</code><span>gene, seqid, start, end, strand</span></div>
-        <div><code>ref/annotation/&lt;sp&gt;/genes.csv</code><span>annotated AP2/ERF genes: transcript, length, domain count and class</span></div>
-        <div><code>ref/annotation/restore_flags.csv</code><span>structural flags of annotated genes (N/C truncation, missing domain part, no start Met, fusion, split model, …): 422 rows</span></div>
+        <div><code>ref/annotation/&lt;sp&gt;/genes.csv</code><span>annotated AP2/ERF genes: transcript, length, domain count and class — output of the earlier protein-only step (pipeline v1.1) archived in <code>project/v1.1/</code></span></div>
+        <div><code>ref/annotation/restore_flags.csv</code><span>structural flags of annotated genes (N/C truncation, missing domain part, no start Met, fusion, split model, …): 422 rows — output of the same protein-only step; in this pipeline the flags only select which annotated genes are compared with the alignments in stage 2b and do not set a call</span></div>
         <div><code>ref/rna/</code><span>RNA junction (<code>junctions_hybrid_clean.tsv</code>, 322 rows) and coverage (<code>coverage_wholegenome.tsv</code>, 78 rows, 28 runs) tables; <code>targets_Ca/Na/Sl/Sp/St.fa</code></span></div>
         <div><code>ref/rna_layer/</code><span>RNA verdicts (<code>rna_judgement.tsv</code>, 89 targets), target regions (<code>targets_all.fa</code>) and 18 indexed BAMs (3 runs per species)</span></div>
         <div><code>ref/curated/</code><span>hand-curated calls used as a check: <code>expected_calls.tsv</code> (19 calls), <code>restored_genome_curated18.faa</code> (18 proteins)</span></div>
         <div><code>ref/DataS1/</code><span>Data S1: final models for 89 loci (<code>DataS1_models.faa</code>, <code>DataS1_models.gff3</code>), 4 superseding RNA/manual fixes (<code>DataS1_RNA_and_manual_model_fixes.faa</code>), Table 3 (<code>Table3_annotation_errors_AP2.tsv</code>) and all 383 locus calls (<code>calls_after_RNA.tsv</code>) — <a href="https://github.com/Bluewolf31666/ap2-annotation-check/tree/main/ref/DataS1" rel="noopener">browse ↗</a></span></div>
-        <div><code>project/</code><span>study-specific helpers kept as a record: <code>prepare_genomes_from_uploads.sh</code>, <code>rna/</code> (notebook, decision rules, <code>judge_rna.py</code>, targets metadata), <code>08_domain_classes.py</code>, <code>09_id_crosswalk.py</code>, <code>make_vyl_omission_table.py</code></span></div>
+        <div><code>project/</code><span>study-specific helpers kept as a record: <code>prepare_genomes_from_uploads.sh</code>, <code>rna/</code> (notebook, decision rules, <code>judge_rna.py</code>, targets metadata), <code>08_domain_classes.py</code>, <code>09_id_crosswalk.py</code>, <code>make_vyl_omission_table.py</code>, <code>v1.1/</code></span></div>
+        <div><code>project/v1.1/</code><span>archived record of the earlier protein-only step that produced <code>ref/annotation/</code>: <code>ap2_pipeline.py</code>, <code>restore.py</code>, <code>config_v1.1.json</code>, <code>restore_config_v1.1.json</code>, <code>reference/ref_At_domains_v1.1.fasta</code> (not re-run from raw files for this release) — <a href="https://github.com/Bluewolf31666/ap2-annotation-check/tree/main/project/v1.1" rel="noopener">browse ↗</a></span></div>
         <div><code>LICENSE</code>, <code>LICENSE-DATA</code><span>MIT for code; CC BY 4.0 for the data tables and Data S1 files in <code>ref/curated/</code>, <code>ref/rna/</code>, <code>ref/rna_layer/</code> and <code>ref/DataS1/</code></span></div>
       </div>
 
       <div class="notice" role="note" aria-label="Limits" style="margin-top:22px">
         <div>
-          <p><strong>Limits.</strong> This version reproduces the study's six species. <code>genes.csv</code> and <code>restore_flags.csv</code> are fixed tables from an earlier step of the study, and species lists are written into <code>02_genome_ap2.py</code>, <code>06_summarize.py</code>, <code>07_rna_layer.py</code> and the stage-5 loop in <code>run_pipeline.sh</code>. A new species or gene family needs these inputs and code edits.</p>
+          <p><strong>Limits.</strong> This version reproduces the study's six species. <code>genes.csv</code> and <code>restore_flags.csv</code> are fixed outputs of the earlier, protein-only step of the study, archived as a record in <code>project/v1.1/</code> (byte-identical to that step's output; not re-run from raw files for this release); the flags only select which annotated genes are compared in stage 2b and do not set a call, and species lists are written into <code>02_genome_ap2.py</code>, <code>06_summarize.py</code>, <code>07_rna_layer.py</code> and the stage-5 loop in <code>run_pipeline.sh</code>. A new species or gene family needs these inputs and code edits.</p>
         </div>
       </div>
     </div>
