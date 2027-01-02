@@ -1,0 +1,46 @@
+{
+ "out_dir": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/restore",
+ "species": [
+  {
+   "code": "Sl",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/whole_proteome_SlSt/Sl/pep.fa",
+   "genes_csv": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/out/Sl/genes.csv",
+   "gff3": "/mnt/user-data/attachments/9cc41672-483a-5b73-8fbf-eb95104662f4/2624a5a0-Solanum_lycopersicum_gca000188115v5cm.SL4.0.63.gff3.gz"
+  },
+  {
+   "code": "St",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/whole_proteome_SlSt/St/pep.fa",
+   "genes_csv": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/out/St/genes.csv",
+   "gff3": "/mnt/user-data/attachments/9cc41672-483a-5b73-8fbf-eb95104662f4/dc2571b6-Solanum_tuberosum.SolTub_3.0.63.gff3.gz"
+  },
+  {
+   "code": "Ca",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/validation_whole_proteome/Ca_in/pep.fa",
+   "genes_csv": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/out/Ca/genes.csv",
+   "gff3": "/mnt/user-data/attachments/9cc41672-483a-5b73-8fbf-eb95104662f4/21d8fb37-Capsicum_annuum.ASM51225v2.63.chr.gff3.gz"
+  },
+  {
+   "code": "Sm",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/Sm/input/pep.fa",
+   "genes_csv": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/out/Sm/genes.csv",
+   "gff3": "/mnt/user-data/outputs/phase2_generalization/Sm/input/genes.gff3"
+  },
+  {
+   "code": "Na",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/Na/input/pep.fa",
+   "genes_csv": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/out/Na/genes.csv",
+   "gff3": "/mnt/user-data/outputs/phase2_generalization/Na/input/genes.gff3"
+  },
+  {
+   "code": "Sp",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/Sp/input/pep.fa",
+   "genes_csv": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/out/Sp/genes.csv",
+   "gff3": "/mnt/user-data/outputs/phase2_generalization/Sp/input/genes.gff3"
+  },
+  {
+   "code": "At",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/whole_proteome_At/At/pep.fa",
+   "genes_csv": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/out/At/genes.csv"
+  }
+ ]
+}

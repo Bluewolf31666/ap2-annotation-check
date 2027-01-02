@@ -1,0 +1,51 @@
+{
+ "out_dir": "/mnt/user-data/outputs/phase2_generalization/v1.1_all7/out",
+ "ref": "/mnt/user-data/outputs/pipeline_v1/reference/ref_At_domains_v1.1.fasta",
+ "species": [
+  {
+   "code": "Sl",
+   "name": "Solanum lycopersicum SL4.0 (pep.all r63)",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/whole_proteome_SlSt/Sl/pep.fa",
+   "gene": "/mnt/user-data/uploads/mart_export__5_.txt",
+   "gff3": "/mnt/user-data/attachments/9cc41672-483a-5b73-8fbf-eb95104662f4/2624a5a0-Solanum_lycopersicum_gca000188115v5cm.SL4.0.63.gff3.gz"
+  },
+  {
+   "code": "St",
+   "name": "Solanum tuberosum SolTub_3.0 (pep.all r63)",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/whole_proteome_SlSt/St/pep.fa",
+   "gene": "/mnt/user-data/uploads/mart_export__6_.txt",
+   "gff3": "/mnt/user-data/attachments/9cc41672-483a-5b73-8fbf-eb95104662f4/dc2571b6-Solanum_tuberosum.SolTub_3.0.63.gff3.gz"
+  },
+  {
+   "code": "Ca",
+   "name": "Capsicum annuum CM334 (pep.all r63)",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/validation_whole_proteome/Ca_in/pep.fa",
+   "gene": "/mnt/user-data/uploads/mart_export__4_.txt",
+   "gff3": "/mnt/user-data/attachments/9cc41672-483a-5b73-8fbf-eb95104662f4/21d8fb37-Capsicum_annuum.ASM51225v2.63.chr.gff3.gz"
+  },
+  {
+   "code": "Sm",
+   "name": "Solanum melongena HQ-1315",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/Sm/input/pep.fa",
+   "gff3": "/mnt/user-data/outputs/phase2_generalization/Sm/input/genes.gff3"
+  },
+  {
+   "code": "Na",
+   "name": "Nicotiana attenuata NIATTr2",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/Na/input/pep.fa",
+   "gff3": "/mnt/user-data/outputs/phase2_generalization/Na/input/genes.gff3"
+  },
+  {
+   "code": "Sp",
+   "name": "Solanum pennellii SPENNV200",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/Sp/input/pep.fa",
+   "gff3": "/mnt/user-data/outputs/phase2_generalization/Sp/input/genes.gff3"
+  },
+  {
+   "code": "At",
+   "name": "Arabidopsis TAIR10 (pep.all r63)",
+   "pep": "/mnt/user-data/outputs/phase2_generalization/whole_proteome_At/At/pep.fa"
+  }
+ ],
+ "top1_margin": 0.1
+}

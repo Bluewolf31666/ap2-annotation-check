@@ -81,11 +81,35 @@ Cutoffs: `MIN_GAIN` 8, `VYL_MIN_BITS` 3, `INTACT_IDENT` 0.70, `INTACT_COV` 0.90,
 
 - `query_proteins.faa`: guide set. `AP2.hmm`: Pfam PF00847.
 - `annotation/<sp>/coords.tsv`: gene, seqid, start, end, strand.
-- `annotation/<sp>/genes.csv`: annotated AP2/ERF genes with transcript, length, domain count and class.
-- `annotation/restore_flags.csv`: structural flags of annotated genes (truncation, missing domain part, no start Met, ...).
+- `annotation/<sp>/genes.csv` and `annotation/restore_flags.csv` come from an earlier, protein-only step of the
+  study (pipeline v1.1): `ap2_pipeline.py` classifies every annotated PF00847 protein against Arabidopsis reference
+  domains (`genes.csv`), and `restore.py` flags annotated models whose structure disagrees with reciprocal-best
+  orthologs in the other species (split model, N/C truncation, missing domain part, undetected or partial domain,
+  ERF fusion, no start Met). Inputs were whole proteomes and GFF3 of the same releases as `genomes.tsv`.
+  The files in `ref/` are byte-identical to that step's output. The scripts and configs are in `project/v1.1/`
+  as a record (`ap2_pipeline.py`, `restore.py`, `config_v1.1.json`, `restore_config_v1.1.json`,
+  `reference/ref_At_domains_v1.1.fasta`; paths in the configs point to the original working folders); they were not
+  re-run from raw files for this release.
+- In this pipeline those flags only decide which annotated genes are compared with the cross-species alignments
+  (stage 2b: AP2-type genes plus any flagged gene). They do not set a call.
 - `rna/`: RNA junction and coverage tables. `rna_layer/`: RNA verdicts, target regions and BAMs (how they were made:
   `project/rna/`).
-- `curated/`: hand-curated calls used as a check.
+- `curated/`: `expected_calls.tsv` lists the 19 loci that were examined by hand before the pipeline was written
+  (December 2026); `restored_genome_curated18.faa` holds the 18 hand-made proteins. The 19 loci are the candidates
+  from the protein-only step above plus unannotated AP2 loci from the annotation-independent genome scan, each
+  checked on the genome sequence and, where reads existed, with public RNA-seq. Calls used these rules:
+  - annotation error: an intact model exists in the genome (0 frameshifts, 0 in-frame stops, identity >= 0.70 and
+    query coverage >= 90% to a guide from another species) that differs from the annotation; for split models,
+    RNA junctions joining the two genes where available;
+  - real degeneration: stop codons or frameshifts that are also present in an independent assembly (UCD10Xv1.1 for
+    pepper) or in a copy with no reads;
+  - undetermined: genome and RNA evidence disagree (e.g. only antisense junctions).
+
+  The list is not independent of the pipeline: the same team made it, and the pipeline was developed while comparing
+  against it. It shows that the automated rules reproduce the hand calls (19/19), not that the calls are correct;
+  external support is the RNA layer, the alternative assembly and RefSeq (Table S, independent validation).
+  Note: the three call rules above summarize how the recorded cases were decided; the underlying records do not
+  contain them as a pre-written list, except the "intact" criterion.
 
 `scripts/00_build_query.py` and `scripts/00_coords_from_gff.py` rebuild the guide set and coordinates from the
 original annotation files.
@@ -107,15 +131,18 @@ Final models and tables for the 89 candidate loci that were not called consisten
 
 ## Limits
 
-This version reproduces the study's six species. `genes.csv` and `restore_flags.csv` are fixed tables from an
-earlier step of the study, and species lists are written into `02_genome_ap2.py`, `06_summarize.py`, `07_rna_layer.py` and the
-stage-5 loop in `run_pipeline.sh`. A new species or gene family needs these inputs and code edits.
+This version reproduces the study's six species. `annotation/<sp>/genes.csv` and `annotation/restore_flags.csv` are
+fixed outputs of the earlier, protein-only step of the study (pipeline v1.1; scripts and configs in `project/v1.1/`,
+not re-run from raw files for this release), and species lists are written into `02_genome_ap2.py`,
+`06_summarize.py`, `07_rna_layer.py` and the stage-5 loop in `run_pipeline.sh`. A new species or gene family
+needs these inputs and code edits.
 
 ## Other files
 
 `project/`: study-specific helpers, kept as a record. Genome unpacking from the split archives we received, the
-RNA-seq notebook and decision rules, the domain-class table (`08_domain_classes.py`) and the gene ID cross-reference
-(`09_id_crosswalk.py`, needs DM v6.1 and RefSeq BLAST databases). `scripts/utils/`: small helpers.
+RNA-seq notebook and decision rules, the domain-class table (`08_domain_classes.py`), the gene ID cross-reference
+(`09_id_crosswalk.py`, needs DM v6.1 and RefSeq BLAST databases) and the v1.1 protein-only scripts and configs
+(`project/v1.1/`, which produced `ref/annotation/`). `scripts/utils/`: small helpers.
 
 ## License
 
